@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+/* Configuration du theme Tailwind v4 avec typographie fluide clamp() et tokens i-tech */
+@theme inline {
+  /* Couleurs principales et surfaces */
+  --color-sky-cyan: #34C1FA;
+  --color-pure-white: #FFFFFF;
+  --color-obsidian-black: #0A0A0A;
+  --color-warm-grey-light: #F4F5F6;
+  --color-warm-grey-border: #D9DCDF;
+  --color-warm-grey-muted: #6B7075;
+  --color-primary-95: #E2F3FF;
+  --color-primary-90: #C2E8FF;
+  --color-primary-40: #006688;
+  --color-primary-10: #001E2B;
+  --color-neutral-10: #171C20;
+  --color-neutral-20: #2C3135;
+  --color-neutral-70: #A7ACB1;
+  --color-error: #BA1A1A;
+
+  /* Tokens mode clair */
+  --color-light-primary: #34C1FA;
+  --color-light-on-primary: #0A0A0A;
+  --color-light-primary-container: #E2F3FF;
+  --color-light-on-primary-container: #001E2B;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #F4F5F6;
+  --color-light-on-surface: #0A0A0A;
+  --color-light-on-surface-variant: #5A5F64;
+  --color-light-outline: #D9DCDF;
+  --color-light-outline-strong: #6B7075;
+
+  /* Tokens mode sombre */
+  --color-dark-primary: #34C1FA;
+  --color-dark-on-primary: #0A0A0A;
+  --color-dark-primary-container: #004D67;
+  --color-dark-on-primary-container: #E2F3FF;
+  --color-dark-surface: #0A0A0A;
+  --color-dark-surface-container: #171C20;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-on-surface-variant: #A7ACB1;
+  --color-dark-outline: #2C3135;
+  --color-dark-outline-strong: #6B7075;
+
+  /* Rayons de bordure */
+  --radius-none: 0px;
+  --radius-card: 0px;
+  --radius-media: 0px;
+
+  /* Espacements et gouttieres */
+  --spacing-gutter-xs: 8px;
+  --spacing-gutter-sm: 16px;
+  --spacing-gutter-md: 24px;
+  --spacing-gutter-lg: 32px;
+  --spacing-gutter-xl: 48px;
+  --spacing-page-margin: 64px;
+  --spacing-page-margin-mobile: 24px;
+  --spacing-section: 120px;
+  --spacing-section-mobile: 64px;
+
+  /* Polices typographiques */
+  --font-display: var(--font-wix-madefor-display), sans-serif;
+  --font-headline: var(--font-wix-madefor-display), sans-serif;
+  --font-title: var(--font-instrument-sans), sans-serif;
+  --font-body: var(--font-instrument-sans), sans-serif;
+  --font-label: var(--font-instrument-sans), sans-serif;
+  --font-mono: var(--font-source-code-pro), monospace;
+
+  /* Tailles typographiques fluides avec clamp() */
+  --text-display-xl: clamp(2.5rem, 8.8vw, 9rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 300;
+
+  --text-display-xl-mobile: clamp(2.15rem, 8vw, 3.25rem);
+  --text-display-xl-mobile--line-height: 1.08;
+  --text-display-xl-mobile--letter-spacing: -0.025em;
+  --text-display-xl-mobile--font-weight: 400;
+
+  --text-display-lg: clamp(2.25rem, 6.2vw, 6rem);
+  --text-display-lg--line-height: 1.05;
+  --text-display-lg--letter-spacing: -0.028em;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: clamp(2rem, 7vw, 2.75rem);
+  --text-display-lg-mobile--line-height: 1.12;
+  --text-display-lg-mobile--letter-spacing: -0.02em;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-display-md: clamp(1.85rem, 4.2vw, 4rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-display-md--font-weight: 400;
+
+  --text-display-md-mobile: clamp(1.65rem, 5.5vw, 2.25rem);
+  --text-display-md-mobile--line-height: 1.18;
+  --text-display-md-mobile--letter-spacing: -0.02em;
+  --text-display-md-mobile--font-weight: 400;
+
+  --text-headline-lg: clamp(1.75rem, 3.2vw, 3rem);
+  --text-headline-lg--line-height: 1.14;
+  --text-headline-lg--letter-spacing: -0.022em;
+  --text-headline-lg--font-weight: 500;
+
+  --text-headline-lg-mobile: clamp(1.5rem, 4.5vw, 2rem);
+  --text-headline-lg-mobile--line-height: 1.2;
+  --text-headline-lg-mobile--letter-spacing: -0.018em;
+  --text-headline-lg-mobile--font-weight: 500;
+
+  --text-headline-md: clamp(1.45rem, 2.4vw, 2.25rem);
+  --text-headline-md--line-height: 1.18;
+  --text-headline-md--letter-spacing: -0.02em;
+  --text-headline-md--font-weight: 500;
+
+  --text-headline-md-mobile: clamp(1.3rem, 3.8vw, 1.75rem);
+  --text-headline-md-mobile--line-height: 1.24;
+  --text-headline-md-mobile--letter-spacing: -0.015em;
+  --text-headline-md-mobile--font-weight: 500;
+
+  --text-title-lg: clamp(1.25rem, 1.6vw, 1.5rem);
+  --text-title-lg--line-height: 1.33;
+  --text-title-lg--letter-spacing: -0.012em;
+  --text-title-lg--font-weight: 500;
+
+  --text-title-md: 20px;
+  --text-title-md--line-height: 28px;
+  --text-title-md--letter-spacing: -0.2px;
+  --text-title-md--font-weight: 500;
+
+  --text-body-lg: clamp(1rem, 1.2vw, 1.125rem);
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 1.8px;
+  --text-label-sm--font-weight: 500;
+
+  /* Courbes d animation */
+  --ease-hover-sweep: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-text-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-image-wipe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-page-transition: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-cursor-morph: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+@utility duration-hover-sweep {
+  transition-duration: 320ms;
+}
+
+@utility duration-page-transition {
+  transition-duration: 650ms;
+}
+
+@utility duration-cursor-morph {
+  transition-duration: 240ms;
+}
+
+/* Halo cyan et halo doux animes dans le hero (transform uniquement) */
+.hero-blob-cyan {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 193, 250, 0.22) 0%,
+    rgba(52, 193, 250, 0.06) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  animation: ambientFloatA 18s ease-in-out infinite;
+}
+
+.hero-blob-soft {
+  background: linear-gradient(
+    135deg,
+    rgba(226, 243, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  animation: ambientFloatB 22s ease-in-out infinite;
+}
+
+.hero-blobs-paused .hero-blob-cyan,
+.hero-blobs-paused .hero-blob-soft {
+  animation-play-state: paused;
+}
+
+@keyframes ambientFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-32px, 24px, 0) scale(1.06); }
+}
+
+@keyframes ambientFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -20px, 0) scale(1.08); }
+}
+
+/* Bandeau defilant horizontal des 4 domaines */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Balayage cyan de gauche a droite sur les boutons (transform uniquement) */
+.btn-cyan-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-cyan-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #34C1FA;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-cyan-sweep:hover:not(:disabled)::before {
+    transform: scaleX(1);
+  }
+}
+
+/* Soulignement anime en #34C1FA pour les liens */
+.link-underline-cyan {
+  position: relative;
+}
+
+.link-underline-cyan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: #34C1FA;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline-cyan.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-underline-cyan:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Carte interactive : elevation 4px au survol desktop + tap feedback sur tactile */
+.card-interactive {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translateY(-4px);
+    border-color: #34C1FA;
+  }
+}
+
+.card-interactive:active {
+  transform: scale(0.99);
+}
+
+/* Ligne projet sur l accueil (fond bleu clair #E2F3FF) */
+.work-row-soft {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.work-row-soft::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #E2F3FF;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.work-row-soft:hover::before,
+.work-row-soft.is-active::before {
+  transform: scaleX(1);
+}
+
+/* Grille blueprint pour le domaine A */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(52, 193, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 193, 250, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Effet de translation sur la liste editoriale des services */
+.service-item {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-item:hover {
+    transform: translateX(8px);
+  }
+}
+
+/* Effet de zoom doux dans la galerie sombre */
+.gallery-card-img {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-card:hover .gallery-card-img {
+    transform: scale(1.03);
+  }
+}
+
+/* Respect de la preference de mouvement reduit partout */
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob-cyan,
+  .hero-blob-soft,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .btn-cyan-sweep::before,
+  .link-underline-cyan::after,
+  .card-interactive,
+  .work-row-soft::before,
+  .service-item,
+  .gallery-card-img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
