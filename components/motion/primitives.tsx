@@ -16,6 +16,8 @@ import {
   MOTION_EASE,
   MOTION_STAGGER,
   MOTION_VIEWPORT,
+  mobileRevealVariants,
+  mobileStaggerItemVariants,
   reducedFadeVariants,
   revealVariants,
   staggerContainerVariants,
@@ -55,12 +57,17 @@ export function Reveal({
   immediate = false,
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 767px)");
 
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: prefersReduced ? 0 : 18 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{
+          opacity: 0,
+          y: prefersReduced ? 0 : isMobile ? 30 : 18,
+          scale: prefersReduced || !isMobile ? 1 : 0.98,
+        }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{
           duration: prefersReduced ? MOTION_DURATIONS.fast : MOTION_DURATIONS.base,
           delay,
@@ -75,7 +82,13 @@ export function Reveal({
 
   return (
     <motion.div
-      variants={prefersReduced ? reducedFadeVariants : revealVariants}
+      variants={
+        prefersReduced
+          ? reducedFadeVariants
+          : isMobile
+            ? mobileRevealVariants
+            : revealVariants
+      }
       initial="hidden"
       whileInView="visible"
       viewport={MOTION_VIEWPORT}
@@ -100,15 +113,32 @@ export function SlideReveal({
   delay?: number;
 }) {
   const prefersReduced = useReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const offset = direction === "left" ? -28 : 28;
 
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: offset }}
-      whileInView={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
+      initial={
+        prefersReduced
+          ? { opacity: 0 }
+          : isMobile
+            ? { opacity: 0, y: 30, scale: 0.98 }
+            : { opacity: 0, x: offset }
+      }
+      whileInView={
+        prefersReduced
+          ? { opacity: 1 }
+          : isMobile
+            ? { opacity: 1, y: 0, scale: 1 }
+            : { opacity: 1, x: 0 }
+      }
       viewport={MOTION_VIEWPORT}
       transition={{
-        duration: prefersReduced ? MOTION_DURATIONS.fast : MOTION_DURATIONS.base,
+        duration: prefersReduced
+          ? MOTION_DURATIONS.fast
+          : isMobile
+            ? 0.68
+            : MOTION_DURATIONS.base,
         delay,
         ease: MOTION_EASE,
       }}
@@ -273,12 +303,12 @@ export function ScrollZoomMedia({
   const y = useTransform(smooth, [0, 1], [-12, 12]);
 
   if (prefersReduced || !desktopFine) {
-    return <div className={className}>{children}</div>;
+    return <div ref={ref} className={`relative ${className}`}>{children}</div>;
   }
 
   return (
-    <div ref={ref} className={`overflow-hidden ${className}`}>
-      <motion.div style={{ scale, y }} className="w-full h-full">
+    <div ref={ref} className={`relative overflow-hidden ${className}`}>
+      <motion.div style={{ scale, y }} className="relative w-full h-full">
         {children}
       </motion.div>
     </div>
@@ -298,6 +328,7 @@ export function Stagger({
   immediate?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 767px)");
 
   return (
     <motion.div
@@ -309,7 +340,9 @@ export function Stagger({
               visible: {
                 transition: {
                   delayChildren: delay,
-                  staggerChildren: MOTION_STAGGER.base,
+                  staggerChildren: isMobile
+                    ? MOTION_STAGGER.mobile
+                    : MOTION_STAGGER.base,
                 },
               },
             }
@@ -333,10 +366,17 @@ export function StaggerItem({
   className?: string;
 }) {
   const prefersReduced = useReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 767px)");
 
   return (
     <motion.div
-      variants={prefersReduced ? reducedFadeVariants : staggerItemVariants}
+      variants={
+        prefersReduced
+          ? reducedFadeVariants
+          : isMobile
+            ? mobileStaggerItemVariants
+            : staggerItemVariants
+      }
       className={className}
     >
       {children}
@@ -412,7 +452,7 @@ export function Parallax({
   const y = useTransform(smooth, [0, 1], [-offset, offset]);
 
   if (prefersReduced || !desktopFine) {
-    return <div className={className}>{children}</div>;
+    return <div ref={ref} className={className}>{children}</div>;
   }
 
   return (
@@ -445,7 +485,7 @@ export function ScrollDrift({
   const x = useTransform(smooth, [0, 1], [-distance, distance]);
 
   if (prefersReduced || !desktopFine) {
-    return <div className={className}>{children}</div>;
+    return <div ref={ref} className={className}>{children}</div>;
   }
 
   return (

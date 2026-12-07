@@ -115,8 +115,9 @@ function WorksGalleryContent() {
       )}
 
       {!activeProject ? (
-        /* VUE 1 : GALERIE SOMBRE EN CARTES D IMAGES (1 COLONNE MOBILE, 2 COLONNES DESKTOP) */
-        <div id="works-gallery-view" className="relative py-gutter-xl lg:py-section">
+        <>
+          {/* VUE 1 : GALERIE SOMBRE EN CARTES D IMAGES (1 COLONNE MOBILE, 2 COLONNES DESKTOP) */}
+          <div id="works-gallery-view" className="relative py-gutter-xl lg:py-section">
           {/* En-tete avec filtre deroulant */}
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin mb-gutter-xl">
             <Reveal immediate>
@@ -256,7 +257,8 @@ function WorksGalleryContent() {
             </Stagger>
             <div id="gallery-bottom" />
           </div>
-        </div>
+          </div>
+        </>
       ) : (
         /* VUE 2 : ETUDE DE CAS DETAILLEE */
         <article id="case-study-view" className="bg-light-surface text-light-on-surface">
@@ -313,16 +315,8 @@ function WorksGalleryContent() {
                 </div>
                 <div className="lg:col-span-4 flex lg:justify-end">
                   <Link
-                    href={`/contact?domain=${
-                      activeProject.domainKey === "infrastructure"
-                        ? "A"
-                        : activeProject.domainKey === "software"
-                        ? "B"
-                        : activeProject.domainKey === "digital"
-                        ? "C"
-                        : "D"
-                    }`}
-                    className="btn-cyan-sweep min-h-[44px] rounded-none bg-obsidian-black text-pure-white px-gutter-lg py-gutter-sm font-label text-label-lg inline-flex items-center gap-gutter-xs hover:text-obsidian-black active:scale-[0.97] transition-colors duration-hover-sweep"
+                    href="/contact"
+                    className="btn-cyan-sweep min-h-[44px] rounded-none bg-sky-cyan text-obsidian-black border border-sky-cyan px-gutter-lg py-gutter-sm font-label text-label-lg inline-flex items-center gap-gutter-xs hover:bg-obsidian-black hover:text-pure-white hover:border-obsidian-black active:scale-[0.97] transition-colors duration-hover-sweep"
                   >
                     <span>{t.works.visitProject}</span>
                     <Icon name="north_east" className="w-5 h-5" />

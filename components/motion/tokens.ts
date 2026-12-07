@@ -19,6 +19,7 @@ export const MOTION_STAGGER = {
   fast: 0.05,
   base: 0.08,
   slow: 0.12,
+  mobile: 0.11,
 } as const;
 
 // Options par defaut pour l apparition au scroll
@@ -35,6 +36,20 @@ export const revealVariants: Variants = {
     y: 0,
     transition: {
       duration: MOTION_DURATIONS.base,
+      ease: MOTION_EASE,
+    },
+  },
+};
+
+// Variantes mobiles : entree verticale plus marquee, sans debordement lateral.
+export const mobileRevealVariants: Variants = {
+  hidden: { opacity: 0, y: 32, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.68,
       ease: MOTION_EASE,
     },
   },
@@ -67,6 +82,19 @@ export const staggerItemVariants: Variants = {
     y: 0,
     transition: {
       duration: MOTION_DURATIONS.base,
+      ease: MOTION_EASE,
+    },
+  },
+};
+
+export const mobileStaggerItemVariants: Variants = {
+  hidden: { opacity: 0, y: 28, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.62,
       ease: MOTION_EASE,
     },
   },

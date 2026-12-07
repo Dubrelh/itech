@@ -1,21 +1,25 @@
 "use client";
 
-// Page d accueil : Hero anime, cartes projets en colonne sur mobile, preview crossfade desktop, Stagger & Parallax
-import { useRef, useState } from "react";
+// Page d accueil : hero anime, galerie de projets et sections adaptatives
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
 import { PROJECTS } from "@/lib/data";
 import { BLUR_DATA_URL } from "@/lib/blur";
 import { useLanguage } from "@/components/LanguageProvider";
 import { CustomCursor } from "@/components/CustomCursor";
-import { Icon } from "@/components/Icon";
 import {
   ImageReveal,
-  MOTION_DURATIONS,
   MOTION_EASE,
   Magnetic,
-  Parallax,
   Reveal,
   ScrollDrift,
   ScrollZoomMedia,
@@ -25,6 +29,31 @@ import {
   TextReveal,
 } from "@/components/motion";
 
+function AnimatedCount({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const prefersReduced = useReducedMotion();
+  const count = useMotionValue(0);
+  const display = useTransform(count, (latest) => Math.round(latest).toString());
+
+  useEffect(() => {
+    if (!inView) return;
+    if (prefersReduced) {
+      count.set(value);
+      return;
+    }
+
+    const animation = animate(0, value, {
+      duration: 1.4,
+      ease: MOTION_EASE,
+      onUpdate: (latest) => count.set(latest),
+    });
+    return () => animation.stop();
+  }, [count, inView, prefersReduced, value]);
+
+  return <motion.span ref={ref}>{display}</motion.span>;
+}
+
 export default function HomePage() {
   const { lang, t } = useLanguage();
   const prefersReduced = useReducedMotion();
@@ -32,10 +61,7 @@ export default function HomePage() {
   const heroRef = useRef<HTMLElement | null>(null);
   const heroInView = useInView(heroRef, { amount: 0.05 });
 
-  // Les 3 projets mis en avant sur la page d accueil
   const featuredWorks = PROJECTS.slice(0, 3);
-  const [activeWorkIdx, setActiveWorkIdx] = useState(0);
-  const activeWork = featuredWorks[activeWorkIdx];
 
   return (
     <main id="top" className="flex-1 overflow-x-clip">
@@ -44,10 +70,25 @@ export default function HomePage() {
       {/* SECTION HERO */}
       <section
         ref={heroRef}
-        className={`relative overflow-hidden bg-light-surface pt-gutter-xl pb-section-mobile lg:pt-section lg:pb-section border-b border-warm-grey-border ${
+        className={`relative flex min-h-[680px] items-center overflow-hidden bg-light-surface py-section-mobile lg:min-h-[calc(100svh-5rem)] lg:py-section border-b border-warm-grey-border ${
           !heroInView || prefersReduced ? "hero-blobs-paused" : ""
         }`}
       >
+        <div
+          className="absolute right-0 top-0 h-[78%] w-[92%] sm:h-full sm:w-[82%] lg:inset-y-0 lg:h-auto lg:w-[64%]"
+          aria-hidden="true"
+        >
+          <Image
+            src="/images/iteh%20background.png"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1024px) 90vw, 65vw"
+            className="hero-tech-image object-cover object-[72%_center]"
+          />
+          <div className="hero-tech-overlay absolute inset-0" />
+        </div>
+
         {/* Halos d ambiance cyan et bleu doux (transform uniquement, mis en pause hors ecran) */}
         <div
           aria-hidden="true"
@@ -58,47 +99,23 @@ export default function HomePage() {
           className="hero-blob-soft pointer-events-none absolute bottom-0 left-1/4 w-[360px] h-[360px] lg:w-[480px] lg:h-[480px] hidden sm:block"
         />
 
-        <div className="relative z-10 max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
-            <div className="lg:col-span-10">
-              <Reveal immediate>
-                <span className="font-mono text-label-sm uppercase text-warm-grey-muted block mb-gutter-md">
-                  {t.home.heroEyebrow}
-                </span>
-              </Reveal>
-
-              {/* Titre LCP : masque fluide sur chaque segment */}
-              <h1 className="font-display text-display-xl-mobile md:text-display-lg lg:text-display-xl text-light-on-surface text-balance mb-gutter-lg">
-                <TextReveal
-                  as="span"
-                  text={t.home.heroH1Pre}
-                  immediate
-                  className="inline"
-                />
-                <motion.span
-                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: MOTION_DURATIONS.base,
-                    delay: 0.06,
-                    ease: MOTION_EASE,
-                  }}
-                  className="bg-sky-cyan text-obsidian-black px-2 inline-block"
-                >
+            <div className="lg:col-span-9">
+              {/* Titre principal avec le mot cle mis en couleur */}
+              <h1 className="font-display text-display-xl-mobile md:text-display-lg text-light-on-surface text-balance mb-gutter-lg">
+                {t.home.heroH1Pre}
+                {" "}
+                <span className="text-sky-cyan">
                   {t.home.heroH1Accent}
-                </motion.span>
-                <TextReveal
-                  as="span"
-                  text={t.home.heroH1Post}
-                  immediate
-                  delay={0.1}
-                  className="inline"
-                />
+                </span>
+                {" "}
+                {t.home.heroH1Post}
               </h1>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg mt-gutter-md items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg mt-gutter-md items-center max-w-5xl">
             <Reveal immediate delay={0.14} className="lg:col-span-6 lg:col-start-1">
               <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
                 {t.home.heroSub}
@@ -160,7 +177,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 01 — PROJETS PHARES (CARTES EN COLONNE MOBILE + LISTE & PREVIEW DESKTOP) */}
+      {/* PROJETS PHARES */}
       <section
         id="works"
         className="bg-light-surface py-section-mobile lg:py-section border-b border-warm-grey-border"
@@ -168,11 +185,6 @@ export default function HomePage() {
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg mb-gutter-xl items-end">
             <div className="lg:col-span-5">
-              <Reveal>
-                <span className="font-mono text-label-sm uppercase text-warm-grey-muted block mb-gutter-xs">
-                  {t.home.worksIdx}
-                </span>
-              </Reveal>
               <TextReveal
                 as="h2"
                 text={t.home.worksTitle}
@@ -186,130 +198,47 @@ export default function HomePage() {
             </SlideReveal>
           </div>
 
-          {/* Cartes projets alignees en colonne unique sur mobile */}
-          <Stagger className="lg:hidden grid grid-cols-1 gap-gutter-lg">
+          <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-section-mobile">
             {featuredWorks.map((work, idx) => (
               <StaggerItem key={work.id}>
                 <Link
                   href={`/works?project=${work.id}`}
-                  className="card-interactive block rounded-card bg-warm-grey-light border border-warm-grey-border p-4 flex flex-col gap-3"
+                  data-cursor="View"
+                  className="gallery-card card-interactive group flex w-full flex-col items-center gap-gutter-md text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-cyan"
                 >
-                  <ImageReveal className="rounded-media overflow-hidden aspect-[16/10] bg-obsidian-black relative">
-                    <Image
-                      src={work.image}
-                      alt={work.imageAlt}
-                      fill
-                      sizes="100vw"
-                      placeholder="blur"
-                      blurDataURL={BLUR_DATA_URL}
-                      className="object-cover"
-                    />
+                  <ImageReveal
+                    delay={idx < 2 ? idx * 0.08 : 0}
+                    className="relative w-full aspect-[16/10] overflow-hidden border border-warm-grey-border bg-warm-grey-light transition-colors group-hover:border-sky-cyan"
+                  >
+                    <ScrollZoomMedia className="w-full h-full">
+                      <Image
+                        src={work.image}
+                        alt={work.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                        placeholder="blur"
+                        blurDataURL={BLUR_DATA_URL}
+                        className="gallery-card-img object-cover"
+                      />
+                    </ScrollZoomMedia>
                   </ImageReveal>
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="font-mono text-label-sm uppercase text-primary-40">
-                      0{idx + 1} / {work.shortTag[lang]}
-                    </span>
-                    <Icon name="arrow_forward" className="w-4 h-4 text-obsidian-black" />
+                  <div className="flex flex-col items-center gap-1">
+                    <h3 className="font-mono text-label-lg uppercase tracking-wider text-light-on-surface transition-colors group-hover:text-sky-cyan">
+                      {work.title}
+                    </h3>
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      {work.client[lang].replace(/^CLIENT\s*:\s*/i, "")} ·{" "}
+                      {work.domainLabel[lang]}
+                    </p>
                   </div>
-                  <h3 className="font-display text-headline-md-mobile text-light-on-surface">
-                    {work.title}
-                  </h3>
                 </Link>
               </StaggerItem>
             ))}
           </Stagger>
-
-          {/* Liste interactive + apercu crossfade & parallax sur desktop */}
-          <div className="hidden lg:grid grid-cols-12 gap-gutter-xl items-start">
-            <Stagger className="col-span-7 border-t border-warm-grey-border">
-              {featuredWorks.map((work, idx) => {
-                const isActive = idx === activeWorkIdx;
-                return (
-                  <StaggerItem key={work.id}>
-                    <Link
-                      href={`/works?project=${work.id}`}
-                      data-cursor="View"
-                      onMouseEnter={() => setActiveWorkIdx(idx)}
-                      onFocus={() => setActiveWorkIdx(idx)}
-                      className={`work-row-soft ${
-                        isActive ? "is-active" : ""
-                      } group block border-b border-warm-grey-border py-gutter-lg px-gutter-sm transition-colors duration-hover-sweep`}
-                    >
-                      <div className="flex items-center justify-between gap-gutter-md">
-                        <div>
-                          <span className="font-mono text-label-sm uppercase text-primary-40 block mb-gutter-xs">
-                            0{idx + 1} / {work.shortTag[lang]}
-                          </span>
-                          <h3 className="font-display text-display-md text-light-on-surface group-hover:translate-x-2 transition-transform duration-hover-sweep ease-hover-sweep">
-                            {work.title}
-                          </h3>
-                        </div>
-                        <Icon
-                          name="arrow_forward"
-                          className="w-6 h-6 text-obsidian-black shrink-0 group-hover:translate-x-1 transition-transform duration-hover-sweep"
-                        />
-                      </div>
-                    </Link>
-                  </StaggerItem>
-                );
-              })}
-            </Stagger>
-
-            <Parallax offset={20} className="col-span-5">
-              <ImageReveal>
-                <article className="rounded-card bg-warm-grey-light border border-warm-grey-border p-gutter-md flex flex-col gap-gutter-sm">
-                  <Link
-                    href={`/works?project=${activeWork.id}`}
-                    className="rounded-media overflow-hidden aspect-[16/10] bg-obsidian-black relative block"
-                  >
-                    <ScrollZoomMedia className="w-full h-full">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={activeWork.id}
-                          initial={
-                            prefersReduced
-                              ? { opacity: 0 }
-                              : { opacity: 0, scale: 1.05 }
-                          }
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={
-                            prefersReduced
-                              ? { opacity: 0 }
-                              : { opacity: 0, scale: 0.98 }
-                          }
-                          transition={{
-                            duration: MOTION_DURATIONS.fast,
-                            ease: MOTION_EASE,
-                          }}
-                          className="relative w-full h-full"
-                        >
-                          <Image
-                            src={activeWork.image}
-                            alt={activeWork.imageAlt}
-                            fill
-                            sizes="40vw"
-                            placeholder="blur"
-                            blurDataURL={BLUR_DATA_URL}
-                            className="object-cover"
-                          />
-                        </motion.div>
-                      </AnimatePresence>
-                    </ScrollZoomMedia>
-                  </Link>
-                  <div className="flex items-center justify-between pt-gutter-xs">
-                    <span className="font-mono text-label-sm uppercase text-warm-grey-muted">
-                      {activeWork.homeCaption[lang]}
-                    </span>
-                    <span className="w-2 h-2 bg-sky-cyan inline-block" aria-hidden="true" />
-                  </div>
-                </article>
-              </ImageReveal>
-            </Parallax>
-          </div>
         </div>
       </section>
 
-      {/* 02 — GRILLE DES 4 PILIERS DE SERVICES */}
+      {/* GRILLE DES 4 PILIERS DE SERVICES */}
       <section
         id="services"
         className="bg-light-surface-dim py-section-mobile lg:py-section border-b border-warm-grey-border"
@@ -317,11 +246,6 @@ export default function HomePage() {
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg mb-gutter-xl items-end">
             <div className="lg:col-span-6">
-              <Reveal>
-                <span className="font-mono text-label-sm uppercase text-warm-grey-muted block mb-gutter-xs">
-                  {t.home.servicesIdx}
-                </span>
-              </Reveal>
               <TextReveal
                 as="h2"
                 text={t.home.servicesTitle}
@@ -373,16 +297,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03 — CHIFFRES CLES */}
+      {/* CHIFFRES CLES */}
       <section
         id="clients"
         className="bg-light-surface py-section-mobile lg:py-section border-b border-warm-grey-border"
       >
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <Reveal className="mb-gutter-xl flex items-center justify-between gap-gutter-md">
-            <span className="font-mono text-label-sm uppercase text-warm-grey-muted block">
-              {t.home.statsIdx}
-            </span>
             <Link
               href="/clients"
               className="link-underline-cyan inline-flex items-center min-h-[44px] font-label text-label-lg text-obsidian-black hover:text-primary-40 transition-colors"
@@ -393,8 +314,9 @@ export default function HomePage() {
 
           <Stagger className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-warm-grey-border divide-y md:divide-y-0 md:divide-x divide-warm-grey-border">
             <StaggerItem className="py-gutter-xl md:pr-gutter-xl">
-              <div className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface tabular-nums mb-gutter-xs">
-                12<span className="text-primary-40">+</span>
+              <div className="font-display text-display-lg-mobile lg:text-display-lg text-sky-cyan tabular-nums mb-gutter-xs">
+                <AnimatedCount value={7} />
+                <span className="text-primary-40">+</span>
               </div>
               <p className="font-body text-body-lg text-light-on-surface-variant">
                 {t.home.statYears}
@@ -402,27 +324,29 @@ export default function HomePage() {
             </StaggerItem>
 
             <StaggerItem className="py-gutter-xl md:px-gutter-xl">
-              <div className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface tabular-nums mb-gutter-xs">
-                148
+              <div className="font-display text-display-lg-mobile lg:text-display-lg text-sky-cyan tabular-nums mb-gutter-xs">
+                <AnimatedCount value={150} />
+                <span className="text-primary-40">+</span>
               </div>
               <p className="font-body text-body-lg text-light-on-surface-variant">
-                {t.home.statProjects}
+                {t.home.statClients}
               </p>
             </StaggerItem>
 
             <StaggerItem className="py-gutter-xl md:pl-gutter-xl">
-              <div className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface tabular-nums mb-gutter-xs">
-                64<span className="text-primary-40">+</span>
+              <div className="font-display text-display-lg-mobile lg:text-display-lg text-sky-cyan tabular-nums mb-gutter-xs">
+                <AnimatedCount value={300} />
+                <span className="text-primary-40">+</span>
               </div>
               <p className="font-body text-body-lg text-light-on-surface-variant">
-                {t.home.statClients}
+                {t.home.statProjects}
               </p>
             </StaggerItem>
           </Stagger>
         </div>
       </section>
 
-      {/* 04 — SECTION CTA NOIRE */}
+      {/* SECTION CTA */}
       <section
         id="contact"
         className="bg-dark-surface text-dark-on-surface py-section-mobile lg:py-section border-b border-dark-outline"
@@ -430,11 +354,6 @@ export default function HomePage() {
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
             <div className="lg:col-span-8">
-              <Reveal>
-                <span className="font-mono text-label-sm uppercase text-sky-cyan block mb-gutter-md">
-                  {t.home.ctaIdx}
-                </span>
-              </Reveal>
               <TextReveal
                 as="h2"
                 mode="words"

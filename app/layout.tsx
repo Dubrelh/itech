@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MotionRoot, SmoothScrollProvider } from "@/components/motion";
@@ -30,27 +31,30 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "i-tech — Digital Backbone & Enterprise Technology",
+  title: "ITECH SERVICES SARL | Solutions informatiques au Cameroun",
   description:
-    "i-tech services SARL (Douala & Yaoundé) — IT infrastructure, custom software, digital presence, and brand identity across Central Africa.",
+    "ITECH SERVICES SARL accompagne entreprises et particuliers au Cameroun : équipements informatiques, installation, maintenance, réseaux, Internet et sécurité.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="light"
       className={`scroll-smooth ${wixDisplay.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
     >
       <body className="bg-light-surface text-light-on-surface font-body antialiased selection:bg-sky-cyan selection:text-obsidian-black overflow-x-clip">
         <MotionRoot>
           <SmoothScrollProvider>
-            <LanguageProvider>
-              <div className="min-h-dvh flex flex-col">
-                <SiteHeader />
-                <div className="flex-1 flex flex-col">{children}</div>
-                <SiteFooter />
-              </div>
-            </LanguageProvider>
+            <ThemeProvider>
+              <LanguageProvider>
+                <div className="min-h-dvh flex flex-col">
+                  <SiteHeader />
+                  <div className="flex-1 flex flex-col">{children}</div>
+                  <SiteFooter />
+                </div>
+              </LanguageProvider>
+            </ThemeProvider>
           </SmoothScrollProvider>
         </MotionRoot>
       </body>

@@ -8,6 +8,8 @@ import {
   DOMAIN_B_SERVICES,
   DOMAIN_C_SERVICES,
   DOMAIN_D_SERVICES,
+  COMPANY_CONTACT,
+  PRODUCT_CATEGORIES,
 } from "@/lib/data";
 import { BLUR_DATA_URL } from "@/lib/blur";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -41,7 +43,6 @@ export default function ServicesPage() {
   const editorialSections = [
     {
       id: "domain-a",
-      idxLabel: t.services.editorial.domainAIdx,
       title: t.services.editorial.domainATitle,
       sub: t.services.editorial.domainASub,
       items: DOMAIN_A_SERVICES,
@@ -50,7 +51,6 @@ export default function ServicesPage() {
     },
     {
       id: "domain-b",
-      idxLabel: t.services.editorial.domainBIdx,
       title: t.services.editorial.domainBTitle,
       sub: t.services.editorial.domainBSub,
       items: DOMAIN_B_SERVICES,
@@ -59,7 +59,6 @@ export default function ServicesPage() {
     },
     {
       id: "domain-c",
-      idxLabel: t.services.editorial.domainCIdx,
       title: t.services.editorial.domainCTitle,
       sub: t.services.editorial.domainCSub,
       items: DOMAIN_C_SERVICES,
@@ -68,7 +67,6 @@ export default function ServicesPage() {
     },
     {
       id: "domain-d",
-      idxLabel: t.services.editorial.domainDIdx,
       title: t.services.editorial.domainDTitle,
       sub: t.services.editorial.domainDSub,
       items: DOMAIN_D_SERVICES,
@@ -77,7 +75,7 @@ export default function ServicesPage() {
     },
   ];
 
-  const subscribeLabel = lang === "fr" ? "Souscrire" : "Subscribe";
+  const requestLabel = lang === "fr" ? "Souscrire" : "Subscribe";
 
   return (
     <main id="services-top" className="flex-1 bg-light-surface overflow-x-clip">
@@ -101,11 +99,6 @@ export default function ServicesPage() {
               {/* Colonne editoriale principale */}
               <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
                 <div>
-                  <Reveal immediate={sec.headingTag === "h1"}>
-                    <span className="font-mono text-label-sm uppercase text-primary-40 block mb-gutter-sm">
-                      {sec.idxLabel}
-                    </span>
-                  </Reveal>
                   {sec.headingTag === "h1" ? (
                     <TextReveal
                       as="h1"
@@ -140,7 +133,7 @@ export default function ServicesPage() {
                             onClick={() =>
                               setModalState({
                                 open: true,
-                                domainLabel: `${sec.idxLabel} — ${sec.title.toUpperCase()}`,
+                                domainLabel: sec.title,
                                 serviceName: item.title[lang],
                               })
                             }
@@ -154,7 +147,7 @@ export default function ServicesPage() {
                               />
                             </span>
                             <span className="font-mono text-label-sm uppercase text-warm-grey-muted group-hover:text-primary-40 shrink-0">
-                              {subscribeLabel}
+                              {requestLabel}
                             </span>
                           </button>
                         </li>
@@ -177,13 +170,13 @@ export default function ServicesPage() {
                       </div>
                       <svg viewBox="0 0 360 120" className="w-full h-auto" fill="none" aria-hidden="true">
                         <line x1="40" y1="60" x2="180" y2="25" stroke="#34C1FA" strokeWidth="1.5" />
-                        <line x1="40" y1="60" x2="180" y2="95" stroke="#2C3135" strokeWidth="1.5" />
+                        <line x1="40" y1="60" x2="180" y2="95" stroke="var(--color-dark-outline)" strokeWidth="1.5" />
                         <line x1="180" y1="25" x2="320" y2="60" stroke="#34C1FA" strokeWidth="1.5" />
                         <line x1="180" y1="95" x2="320" y2="60" stroke="#34C1FA" strokeWidth="1.5" />
-                        <rect x="30" y="50" width="20" height="20" fill="#0A0A0A" stroke="#34C1FA" strokeWidth="1.5" />
+                        <rect x="30" y="50" width="20" height="20" fill="var(--color-dark-surface)" stroke="#34C1FA" strokeWidth="1.5" />
                         <rect x="170" y="15" width="20" height="20" fill="#34C1FA" />
-                        <rect x="170" y="85" width="20" height="20" fill="#0A0A0A" stroke="#FFFFFF" strokeWidth="1.5" />
-                        <rect x="310" y="50" width="20" height="20" fill="#0A0A0A" stroke="#34C1FA" strokeWidth="1.5" />
+                        <rect x="170" y="85" width="20" height="20" fill="var(--color-dark-surface)" stroke="var(--color-dark-on-surface)" strokeWidth="1.5" />
+                        <rect x="310" y="50" width="20" height="20" fill="var(--color-dark-surface)" stroke="#34C1FA" strokeWidth="1.5" />
                       </svg>
                     </SlideReveal>
                   )}
@@ -277,6 +270,52 @@ export default function ServicesPage() {
           </div>
         </section>
       ))}
+
+      <section
+        id="products"
+        className="bg-light-surface-dim py-section-mobile lg:py-section border-b border-warm-grey-border"
+      >
+        <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg mb-gutter-xl items-end">
+            <TextReveal
+              as="h2"
+              text={t.services.productsTitle}
+              className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface lg:col-span-6"
+            />
+            <Reveal className="font-body text-body-md text-light-on-surface-variant text-pretty lg:col-span-6">
+              {t.services.productsSub}
+            </Reveal>
+          </div>
+
+          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            {PRODUCT_CATEGORIES.map((product) => (
+              <StaggerItem key={product.id}>
+                <article className="h-full border border-warm-grey-border bg-pure-white p-gutter-md flex flex-col gap-gutter-sm">
+                  <Icon name={product.icon} className="w-7 h-7 text-primary-40" />
+                  <h3 className="font-headline text-title-lg text-light-on-surface">
+                    {product.title[lang]}
+                  </h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    {product.description[lang]}
+                  </p>
+                </article>
+              </StaggerItem>
+            ))}
+          </Stagger>
+
+          <Reveal className="mt-gutter-xl flex justify-center">
+            <a
+              href={COMPANY_CONTACT.shopUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-cyan-sweep inline-flex items-center gap-gutter-xs min-h-[44px] bg-sky-cyan px-gutter-md py-gutter-sm font-label text-label-lg text-obsidian-black hover:bg-obsidian-black hover:text-pure-white transition-colors"
+            >
+              <span>{t.services.storeCta}</span>
+              <Icon name="north_east" className="w-5 h-5" />
+            </a>
+          </Reveal>
+        </div>
+      </section>
     </main>
   );
 }

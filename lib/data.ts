@@ -4,6 +4,16 @@ export type Lang = "en" | "fr";
 
 export type DomainKey = "infrastructure" | "software" | "digital" | "brand";
 
+export const COMPANY_CONTACT = {
+  address: "4730 Immeuble TAYOU",
+  city: "Douala, Cameroun",
+  phone: "+237 659 597 891",
+  email: "contact@itechservices.cm",
+  shopUrl: "https://www.shopitech.cm/",
+  weekdays: "08:00 – 18:00 WAT",
+  saturday: "09:00 – 15:00 WAT",
+} as const;
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -27,24 +37,25 @@ export interface ServiceItemData {
   icon: string;
   title: Record<Lang, string>;
   description: Record<Lang, string>;
-  plateLabel?: string;
 }
 
 export interface ClientItem {
   id: string;
   name: string;
-  location: Record<Lang, string>;
+  logo: string;
   description: Record<Lang, string>;
-  tags: Record<Lang, string[]>;
 }
 
-export interface TeamMember {
+export interface ProductCategory {
   id: string;
-  name: string;
-  role: Record<Lang, string>;
-  image?: string;
-  alt: string;
-  tags: string[];
+  icon: string;
+  title: Record<Lang, string>;
+  description: Record<Lang, string>;
+}
+
+export interface ExpertiseHighlight {
+  title: Record<Lang, string>;
+  description: Record<Lang, string>;
 }
 
 // Liste complete des 6 projets presentes dans Works, Works Gallery et Home
@@ -530,7 +541,6 @@ export const DOMAIN_D_SERVICES: ServiceItemData[] = [
   {
     id: "d-guidelines",
     icon: "palette",
-    plateLabel: "PLATE 01 — SYSTEM",
     title: {
       en: "Brand guidelines",
       fr: "Chartes graphiques & guidelines",
@@ -543,7 +553,6 @@ export const DOMAIN_D_SERVICES: ServiceItemData[] = [
   {
     id: "d-logo",
     icon: "shapes",
-    plateLabel: "PLATE 02 — MARK",
     title: {
       en: "Logo design",
       fr: "Création de logotype",
@@ -556,7 +565,6 @@ export const DOMAIN_D_SERVICES: ServiceItemData[] = [
   {
     id: "d-identity",
     icon: "layers",
-    plateLabel: "PLATE 03 — IDENTITY",
     title: {
       en: "Brand image",
       fr: "Image de marque & papeterie",
@@ -569,7 +577,6 @@ export const DOMAIN_D_SERVICES: ServiceItemData[] = [
   {
     id: "d-marketing",
     icon: "campaign",
-    plateLabel: "PLATE 04 — COLLATERAL",
     title: {
       en: "Marketing visuals",
       fr: "Visuels marketing & campagnes",
@@ -581,121 +588,183 @@ export const DOMAIN_D_SERVICES: ServiceItemData[] = [
   },
 ];
 
-// Liste des 5 clients phares sur la page Clients
-export const CLIENTS: ClientItem[] = [
+export const PRODUCT_CATEGORIES: ProductCategory[] = [
   {
-    id: "douala-maritime",
-    name: "Douala Maritime",
-    location: {
-      en: "MARITIME LOGISTICS · DOUALA",
-      fr: "LOGISTIQUE MARITIME · DOUALA",
-    },
+    id: "network-equipment",
+    icon: "hub",
+    title: { en: "Network equipment", fr: "Équipements réseau" },
     description: {
-      en: "Engineered a 10Gbps single-mode fiber ring connecting 14 port terminal buildings, paired with centralized IP surveillance and biometric gate control.",
-      fr: "Conception d’une boucle fibre monomode 10Gbps reliant 14 bâtiments portuaires, couplée à la vidéosurveillance IP et au contrôle d’accès biométrique.",
-    },
-    tags: {
-      en: ["Fiber Backbone", "Electronic Security", "Cisco Core"],
-      fr: ["Dorsale Fibre", "Sécurité Électronique", "Cœur Cisco"],
+      en: "Routers, switches, Wi-Fi access points and professional telecommunications equipment.",
+      fr: "Routeurs, switches, points d’accès Wi-Fi et équipements de télécommunication professionnels.",
     },
   },
   {
-    id: "trans-cemac",
-    name: "Trans-CEMAC Pay",
-    location: {
-      en: "FINTECH · CEMAC REGION",
-      fr: "FINTECH · ZONE CEMAC",
-    },
+    id: "computers",
+    icon: "devices",
+    title: { en: "Computers & peripherals", fr: "Ordinateurs & périphériques" },
     description: {
-      en: "Architected and shipped their bilingual merchant settlement portal, real-time webhook APIs, and technical SEO foundation across six Central African markets.",
-      fr: "Architecture et déploiement de leur portail marchand bilingue, API webhooks temps réel et socle SEO technique sur six marchés d’Afrique Centrale.",
-    },
-    tags: {
-      en: ["Web Platform", "API Engineering", "Technical SEO"],
-      fr: ["Plateforme Web", "Ingénierie API", "SEO Technique"],
+      en: "Computers, printers and accessories for businesses and individuals.",
+      fr: "Ordinateurs, imprimantes et accessoires pour professionnels et particuliers.",
     },
   },
   {
-    id: "equatorial-solar",
-    name: "Equatorial Solar",
-    location: {
-      en: "RENEWABLE ENERGY · YAOUNDÉ",
-      fr: "ÉNERGIE RENOUVELABLE · YAOUNDÉ",
-    },
+    id: "radio-equipment",
+    icon: "wifi",
+    title: { en: "Radio equipment", fr: "Équipements radio" },
     description: {
-      en: "Led a full corporate rebrand—geometric identity system, bilingual brand guidelines, architectural signage, and institutional tender documentation.",
-      fr: "Refonte complète de l’image de marque : système identitaire géométrique, charte bilingue, signalétique et dossiers d’appels d’offres.",
-    },
-    tags: {
-      en: ["Brand Identity", "Print Systems", "Motion Assets"],
-      fr: ["Identité de Marque", "Systèmes Print", "Motion Design"],
+      en: "Radio internet equipment for urban and rural connectivity.",
+      fr: "Équipements pour l’accès Internet par radio en zone urbaine et rurale.",
     },
   },
   {
-    id: "banque-atlantique",
-    name: "Banque Atlantique",
-    location: {
-      en: "BANKING · BONANJO",
-      fr: "BANQUE · BONANJO",
-    },
+    id: "security-equipment",
+    icon: "fingerprint",
+    title: { en: "Security solutions", fr: "Sécurité informatique" },
     description: {
-      en: "Deployed zero-trust network segmentation, 64 AI-assisted CCTV nodes, and enterprise Wi-Fi 6E coverage across their nine-story Bonanjo headquarters.",
-      fr: "Déploiement d’une segmentation réseau zero-trust, 64 caméras IP intelligentes et couverture Wi-Fi 6E sur neuf étages à Bonanjo.",
-    },
-    tags: {
-      en: ["Structured Cabling", "CCTV & Access", "Hardware Supply"],
-      fr: ["Câblage Structuré", "CCTV & Accès", "Fourniture Matériel"],
-    },
-  },
-  {
-    id: "kribi-corridor",
-    name: "Kribi Corridor",
-    location: {
-      en: "FREIGHT CORRIDOR · KRIBI",
-      fr: "CORRIDOR LOGISTIQUE · KRIBI",
-    },
-    description: {
-      en: "Managed ongoing bilingual digital presence, executive LinkedIn communications, and community operations—driving a 210% rise in B2B inquiries.",
-      fr: "Gestion continue de la présence digitale bilingue, communication dirigeante sur LinkedIn et animation communautaire (+210 % de leads B2B).",
-    },
-    tags: {
-      en: ["Digital Presence", "Community Ops", "Bilingual Copy"],
-      fr: ["Présence Digitale", "Community Ops", "Rédaction Bilingue"],
+      en: "Protection and surveillance solutions for IT infrastructure.",
+      fr: "Solutions de protection et de surveillance pour sécuriser les infrastructures informatiques.",
     },
   },
 ];
 
-// Equipe dirigeante sur la page About
-export const TEAM_MEMBERS: TeamMember[] = [
+export const CLIENTS: ClientItem[] = [
   {
-    id: "olivier",
-    name: "Olivier Tchoumi",
-    role: {
-      en: "Managing Director · Infrastructure",
-      fr: "Directeur Général · Infrastructure",
+    id: "douala-maritime",
+    name: "Port Autonome de Douala",
+    logo: "/images/partners/partner-logo-1.webp",
+    description: {
+      en: "Ongoing support for port-site network infrastructure and electronic security requirements.",
+      fr: "Accompagnement des besoins en infrastructure réseau et sécurité électronique des sites portuaires.",
     },
-    alt: "Olivier Tchoumi — Managing Director & Infrastructure Lead",
-    tags: ["Cisco Core", "Fiber Optics", "Security"],
   },
   {
-    id: "clarisse",
-    name: "Clarisse Ngono",
-    role: {
-      en: "Head of Software Engineering",
-      fr: "Directrice Génie Logiciel",
+    id: "trans-cemac",
+    name: "STE SHAMSA Distribution",
+    logo: "/images/partners/partner-logo-2.webp",
+    description: {
+      en: "Digital support tailored to distribution operations, including web tools and business-system integration.",
+      fr: "Accompagnement numérique adapté aux opérations de distribution, avec des outils web et l’intégration de services métier.",
     },
-    alt: "Clarisse Ngono — Head of Software Engineering",
-    tags: ["Next.js", "Cloud APIs", "Technical SEO"],
   },
   {
-    id: "marc-antoine",
-    name: "Marc-Antoine Eyenga",
-    role: {
-      en: "Brand & Digital Director",
-      fr: "Directeur Marque & Digital",
+    id: "equatorial-solar",
+    name: "MA-ES",
+    logo: "/images/partners/partner-logo-3.webp",
+    description: {
+      en: "Support for brand identity and communication materials across the company's energy services.",
+      fr: "Accompagnement en identité de marque et supports de communication pour les activités de services énergétiques.",
     },
-    image: "/images/team_marc_antoine.jpg",
-    alt: "Marc-Antoine Eyenga — Brand & Digital Director",
-    tags: ["Identity", "Figma", "Community"],
+  },
+  {
+    id: "banque-atlantique",
+    name: "Group ARKAYS / STE ICE",
+    logo: "/images/partners/partner-logo-4.webp",
+    description: {
+      en: "IT infrastructure and site-security support aligned with the group's operational requirements.",
+      fr: "Accompagnement en infrastructure IT et sécurité des sites, adapté aux besoins opérationnels du groupe.",
+    },
+  },
+  {
+    id: "kribi-corridor",
+    name: "Logo client",
+    logo: "/images/partners/partner-logo-5.webp",
+    description: {
+      en: "Digital-presence support and bilingual communications adapted to the organization's activities.",
+      fr: "Accompagnement de la présence digitale et des communications bilingues selon les activités de l’organisation.",
+    },
+  },
+  {
+    id: "dahua",
+    name: "Dahua",
+    logo: "/images/partners/partner-dahua.png",
+    description: {
+      en: "Support for electronic security and surveillance requirements, tailored to the client's sites.",
+      fr: "Accompagnement des besoins en sécurité électronique et vidéosurveillance, adapté aux sites du client.",
+    },
+  },
+  {
+    id: "hikvision",
+    name: "Hikvision",
+    logo: "/images/partners/partner-hikvision.png",
+    description: {
+      en: "Technology services for surveillance and security installations, adapted to operational needs.",
+      fr: "Services technologiques pour les installations de surveillance et de sécurité, adaptés aux besoins opérationnels.",
+    },
+  },
+  {
+    id: "sinotrack",
+    name: "SinoTrack",
+    logo: "/images/partners/partener-sinoTrack.png",
+    description: {
+      en: "Support for GPS tracking and connected-fleet monitoring requirements.",
+      fr: "Accompagnement des besoins de géolocalisation GPS et de suivi de flotte connectée.",
+    },
+  },
+  {
+    id: "tp-link",
+    name: "TP-Link",
+    logo: "/images/partners/partner-TpLink.png",
+    description: {
+      en: "Network and connectivity solutions supporting the client's day-to-day operations.",
+      fr: "Solutions réseau et connectivité au service des activités quotidiennes du client.",
+    },
+  },
+  {
+    id: "tenda",
+    name: "Tenda",
+    logo: "/images/partners/partner-Tenda.png",
+    description: {
+      en: "Network coverage and connectivity support adapted to the client's sites.",
+      fr: "Accompagnement en couverture réseau et connectivité, adapté aux sites du client.",
+    },
+  },
+  {
+    id: "dangote",
+    name: "Dangote",
+    logo: "/images/partners/partner-Dangote.png",
+    description: {
+      en: "Technology support aligned with the organization's infrastructure and operational requirements.",
+      fr: "Accompagnement technologique adapté aux besoins opérationnels et d’infrastructure de l’organisation.",
+    },
+  },
+  {
+    id: "cte",
+    name: "CTE",
+    logo: "/images/partners/partner-cte.jpg",
+    description: {
+      en: "IT equipment and support solutions tailored to the client's business needs.",
+      fr: "Solutions d’équipements informatiques et d’assistance adaptées aux besoins métier du client.",
+    },
+  },
+];
+
+export const EXPERTISE_HIGHLIGHTS: ExpertiseHighlight[] = [
+  {
+    title: { en: "Certified installations", fr: "Installations certifiées" },
+    description: {
+      en: "Installations carried out by qualified technicians to professional standards.",
+      fr: "Des installations réalisées par des techniciens qualifiés selon les normes professionnelles.",
+    },
+  },
+  {
+    title: { en: "Responsive support", fr: "Support réactif" },
+    description: {
+      en: "Available technical support to resolve incidents efficiently.",
+      fr: "Un support technique disponible pour résoudre efficacement les incidents.",
+    },
+  },
+  {
+    title: { en: "Quality equipment", fr: "Équipements de qualité" },
+    description: {
+      en: "Carefully selected equipment for performance and durability.",
+      fr: "Des équipements sélectionnés pour leur performance et leur durabilité.",
+    },
+  },
+  {
+    title: { en: "Tailored solutions", fr: "Solutions sur mesure" },
+    description: {
+      en: "Services adapted to each customer's needs and budget.",
+      fr: "Des solutions adaptées aux besoins spécifiques et au budget de chacun.",
+    },
   },
 ];

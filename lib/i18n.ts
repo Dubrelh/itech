@@ -16,17 +16,14 @@ export const UI_COPY: Record<Lang, {
     visualView: string;
   };
   home: {
-    heroEyebrow: string;
     heroH1Pre: string;
     heroH1Accent: string;
     heroH1Post: string;
     heroSub: string;
     ctaWorks: string;
     marqueeItems: string[];
-    worksIdx: string;
     worksTitle: string;
     worksDesc: string;
-    servicesIdx: string;
     servicesTitle: string;
     servicesSub: string;
     subscribeArrow: string;
@@ -37,16 +34,13 @@ export const UI_COPY: Record<Lang, {
       badge: string;
       href: string;
     }[];
-    statsIdx: string;
     statYears: string;
     statProjects: string;
     statClients: string;
-    ctaIdx: string;
     ctaHeadline: string;
     ctaSub: string;
   };
   works: {
-    eyebrow: string;
     title: string;
     sub: string;
     galleryLink: string;
@@ -64,9 +58,11 @@ export const UI_COPY: Record<Lang, {
     galleryOptions: { key: "all" | "infrastructure" | "software" | "digital" | "brand"; label: string }[];
   };
   services: {
-    eyebrow: string;
     title: string;
     sub: string;
+    productsTitle: string;
+    productsSub: string;
+    storeCta: string;
     editorialSwitch: string;
     visualSwitch: string;
     jumpLinks: { id: string; label: string }[];
@@ -87,16 +83,12 @@ export const UI_COPY: Record<Lang, {
     domainDTitle: string;
     domainDSub: string;
     editorial: {
-      domainAIdx: string;
       domainATitle: string;
       domainASub: string;
-      domainBIdx: string;
       domainBTitle: string;
       domainBSub: string;
-      domainCIdx: string;
       domainCTitle: string;
       domainCSub: string;
-      domainDIdx: string;
       domainDTitle: string;
       domainDSub: string;
     };
@@ -114,14 +106,11 @@ export const UI_COPY: Record<Lang, {
     };
   };
   clients: {
-    eyebrow: string;
     title: string;
     sub: string;
-    nextIdx: string;
     nextHeadline: string;
   };
   about: {
-    eyebrow: string;
     philosophyTitle: string;
     visionEyebrow: string;
     visionTitle: string;
@@ -132,10 +121,10 @@ export const UI_COPY: Record<Lang, {
     teamHint: string;
     valuesEyebrow: string;
     valuesTitle: string;
-    values: { num: string; title: string; desc: string }[];
+    values: { title: string; desc: string }[];
     approachEyebrow: string;
     approachTitle: string;
-    steps: { num: string; title: string; desc: string }[];
+    steps: { title: string; desc: string }[];
     locationEyebrow: string;
     locationTitle: string;
     addressLabel: string;
@@ -143,18 +132,13 @@ export const UI_COPY: Record<Lang, {
     phoneLabel: string;
     emailLabel: string;
     openContact: string;
-    mapLabel: string;
   };
   contact: {
-    eyebrow: string;
     title: string;
     sub: string;
-    doualaLabel: string;
-    doualaStreet: string;
-    doualaCity: string;
-    yaoundeLabel: string;
-    yaoundeStreet: string;
-    yaoundeCity: string;
+    addressLabel: string;
+    addressStreet: string;
+    addressCity: string;
     phoneLabel: string;
     emailLabel: string;
     formName: string;
@@ -171,7 +155,7 @@ export const UI_COPY: Record<Lang, {
     hoursLabel: string;
     monFri: string;
     saturday: string;
-    slaLabel: string;
+    sunday: string;
     socialLabel: string;
   };
 }> = {
@@ -189,18 +173,15 @@ export const UI_COPY: Record<Lang, {
       visualView: "Visual showcase",
     },
     home: {
-      heroEyebrow: "00 — I-TECH SERVICES SARL · DOUALA & YAOUNDÉ",
-      heroH1Pre: "We build the ",
-      heroH1Accent: "digital",
-      heroH1Post: " backbone of your business.",
+      heroH1Pre: "Collaborative",
+      heroH1Accent: "IT",
+      heroH1Post: "solutions",
       heroSub:
-        "Cameroonian technology partner engineering resilient IT infrastructure, custom web platforms, digital presence, and enduring brand identities for ambitious enterprises.",
+        "We work together for your digital success. Our team supports businesses and individuals with practical IT services tailored to their needs and budget.",
       ctaWorks: "See our works",
       marqueeItems: ["Infrastructure", "Software", "Digital Presence", "Brand"],
-      worksIdx: "01 — FEATURED WORKS",
       worksTitle: "Selected impact across Cameroon.",
       worksDesc: "Hover a project to preview its architecture, or open the full case study.",
-      servicesIdx: "02 — SERVICES",
       servicesTitle: "Four integrated technology pillars.",
       servicesSub:
         "End-to-end execution from physical connectivity to custom software and market identity.",
@@ -235,17 +216,14 @@ export const UI_COPY: Record<Lang, {
           href: "/services#domain-d",
         },
       ],
-      statsIdx: "03 — TRACK RECORD",
-      statYears: "Years of engineering excellence in Central Africa",
-      statProjects: "Infrastructure, software & brand projects delivered",
-      statClients: "Enterprise & institutional clients across CEMAC",
-      ctaIdx: "04 — START A PROJECT",
+      statYears: "Years of experience",
+      statProjects: "Solutions deployed",
+      statClients: "Satisfied customers",
       ctaHeadline: "Let’s engineer your next milestone.",
       ctaSub:
         "From fiber backbones in Douala to custom web platforms—speak directly with our lead architects.",
     },
     works: {
-      eyebrow: "01 — OUR WORKS · 2021–2026",
       title: "Selected projects built for scale.",
       sub: "Select a domain to filter, or click any project to open its full case study.",
       galleryLink: "Open dark gallery",
@@ -259,9 +237,9 @@ export const UI_COPY: Record<Lang, {
       backToWorks: "Back to all works",
       backToGallery: "Back to gallery",
       visitProject: "Visit the project",
-      challengeLabel: "01 — CHALLENGE",
-      solutionLabel: "02 — SOLUTION",
-      resultLabel: "03 — RESULT",
+      challengeLabel: "CHALLENGE",
+      solutionLabel: "SOLUTION",
+      resultLabel: "RESULT",
       skillsLabel: "SKILLS & TOOLS USED",
       nextProject: "NEXT PROJECT",
       filterPrefix: "FILTER",
@@ -275,9 +253,11 @@ export const UI_COPY: Record<Lang, {
       ],
     },
     services: {
-      eyebrow: "03 — SERVICES · 4 DOMAINS",
       title: "Four specialized practices, one standard.",
       sub: "Subscribe to an ongoing SLA or request a tailored deployment across any of our 20 capabilities.",
+      productsTitle: "Products & equipment",
+      productsSub: "Explore our network, computer, radio and security equipment catalogue.",
+      storeCta: "Visit the online store",
       editorialSwitch: "Editorial list view",
       visualSwitch: "Visual showcase",
       jumpLinks: [
@@ -306,19 +286,15 @@ export const UI_COPY: Record<Lang, {
       domainDTitle: "Graphic Design & Brand Identity",
       domainDSub: "Quiet, enduring visual systems framed with gallery precision.",
       editorial: {
-        domainAIdx: "01 — DOMAIN A",
         domainATitle: "IT Infrastructure & Security",
         domainASub:
           "Digital performance relies on rock-solid physical infrastructure. Our engineers design, deploy, and secure your networks, hardware, and facilities across Cameroon.",
-        domainBIdx: "02 — DOMAIN B",
         domainBTitle: "Software & Web Engineering",
         domainBSub:
           "We craft bespoke web platforms and enterprise software engineered for speed, security, and technical SEO from first spec to continuous maintenance.",
-        domainCIdx: "03 — DOMAIN C",
         domainCTitle: "Digital Presence",
         domainCSub:
           "Your expertise deserves an engaged audience. Our team orchestrates social channels, bilingual editorial content, and daily community care.",
-        domainDIdx: "04 — DOMAIN D",
         domainDTitle: "Graphic Design & Brand",
         domainDSub:
           "Brand identity and user experience are inseparable. We craft cohesive visual systems across every touchpoint, from logotypes to complete brand books.",
@@ -337,91 +313,75 @@ export const UI_COPY: Record<Lang, {
       },
     },
     clients: {
-      eyebrow: "02 — CLIENTS & PARTNERS",
-      title: "Trusted by organizations shaping Central Africa.",
-      sub: "Long-term infrastructure, software, and brand partnerships across Cameroon and the CEMAC region.",
-      nextIdx: "03 — NEXT PARTNER",
-      nextHeadline: "Your company could be next",
+      title: "Our clients",
+      sub: "Some of the clients who have placed their trust in ITECH SERVICES.",
+      nextHeadline: "Let’s discuss your IT needs.",
     },
     about: {
-      eyebrow: "04 — ABOUT I-TECH · PHILOSOPHY",
-      philosophyTitle: "Technology should be quiet, dependable, and built to outlast trends.",
-      visionEyebrow: "OUR VISION",
-      visionTitle: "Setting the benchmark for African tech excellence.",
+      philosophyTitle: "Professional IT solutions in Cameroon.",
+      visionEyebrow: "OUR STORY & MISSION",
+      visionTitle: "Technology made accessible to businesses and individuals.",
       visionP1:
-        "Founded in Cameroon, i-tech services SARL bridges physical infrastructure and digital craftsmanship. We believe organizations in Central Africa deserve the exact same engineering rigor, uptime, and design clarity found anywhere in the world.",
+        "Founded with the vision of making information technology accessible in Cameroon, ITECH SERVICES SARL is committed to providing innovative and accessible IT solutions.",
       visionP2:
-        "By uniting network engineers, full-stack developers, digital strategists, and brand designers under one roof in Douala and Yaoundé, we eliminate the friction between hardware, software, and market perception.",
-      teamEyebrow: "LEADERSHIP & SPECIALISTS",
-      teamTitle: "The engineers & directors behind every delivery.",
-      teamHint: "Hover any portrait to reveal full color.",
-      valuesEyebrow: "CORE VALUES",
-      valuesTitle: "What we never compromise on.",
+        "We support businesses and individuals in their digital transformation with services tailored to their specific needs and budget.",
+      teamEyebrow: "OUR TECHNICAL EXPERTISE",
+      teamTitle: "Reliable support at every stage.",
+      teamHint: "Professional services for businesses and individuals in Cameroon.",
+      valuesEyebrow: "OUR VALUES",
+      valuesTitle: "What guides our work.",
       values: [
         {
-          num: "01",
-          title: "Reliability",
-          desc: "Redundant architectures and honest SLAs built for real-world operating conditions.",
+          title: "Excellence",
+          desc: "Services focused on performance, quality and reliability.",
         },
         {
-          num: "02",
-          title: "Clarity",
-          desc: "Transparent roadmaps, clean interfaces, and zero technical jargon.",
+          title: "Trust",
+          desc: "A dependable technology provider for equipment and support needs.",
         },
         {
-          num: "03",
-          title: "Local Mastery",
-          desc: "On-the-ground engineers in Douala and Yaoundé ready within hours.",
+          title: "Innovation",
+          desc: "Practical technology solutions adapted to changing needs.",
         },
         {
-          num: "04",
-          title: "Long-Term Craft",
-          desc: "Maintainable codebases, documented cabling, and timeless visual systems.",
+          title: "Proximity",
+          desc: "Accessible services for businesses and individuals in Cameroon.",
         },
       ],
       approachEyebrow: "METHODOLOGY",
-      approachTitle: "Our approach in 4 steps.",
+      approachTitle: "From analysis to maintenance.",
       steps: [
         {
-          num: "STEP 01",
-          title: "Audit & Discovery",
-          desc: "Site surveys, network diagnostics, stakeholder interviews, and scope definition.",
+          title: "Needs assessment",
+          desc: "We discuss your requirements and assess the equipment, network or security needs.",
         },
         {
-          num: "STEP 02",
-          title: "Architecture & Design",
-          desc: "Network topologies, software wireframes, or brand identity concepts validated together.",
+          title: "Suitable solution",
+          desc: "We recommend an option adapted to your objectives and budget.",
         },
         {
-          num: "STEP 03",
-          title: "Engineering & Deployment",
-          desc: "Precision installation, clean full-stack builds, and rigorous QA stress testing.",
+          title: "Installation & configuration",
+          desc: "We install and configure the selected equipment and systems.",
         },
         {
-          num: "STEP 04",
-          title: "SLA & Continuous Growth",
-          desc: "24/7 monitoring, preventive hardware maintenance, SEO iteration, and community care.",
+          title: "Support & maintenance",
+          desc: "We help maintain your IT equipment and network over time.",
         },
       ],
       locationEyebrow: "CONTACT & LOCATION",
       locationTitle: "Visit our Douala headquarters.",
       addressLabel: "ADDRESS",
-      addressValue: "Immeuble CAMCCUL, Rue Pau, Akwa — Douala, Cameroon",
+      addressValue: "4730 Immeuble TAYOU, Douala, Cameroon",
       phoneLabel: "PHONE",
       emailLabel: "EMAIL",
       openContact: "Open Contact page",
-      mapLabel: "4.0453° N, 9.7041° E · RUE PAU, AKWA — DOUALA",
     },
     contact: {
-      eyebrow: "05 — CONTACT · I-TECH SERVICES SARL",
       title: "Let’s talk.",
-      sub: "Tell us about your infrastructure, software platform, digital presence, or brand goals. Our lead architects reply within 24 business hours.",
-      doualaLabel: "DOUALA HQ",
-      doualaStreet: "Immeuble CAMCCUL, Rue Pau, Akwa",
-      doualaCity: "Douala, Cameroon",
-      yaoundeLabel: "YAOUNDÉ OFFICE",
-      yaoundeStreet: "Quartier Bastos",
-      yaoundeCity: "Yaoundé, Cameroon",
+      sub: "Tell us what you need in IT infrastructure, software, digital presence or brand identity.",
+      addressLabel: "ADDRESS",
+      addressStreet: "4730 Immeuble TAYOU",
+      addressCity: "Douala, Cameroon",
       phoneLabel: "PHONE & WHATSAPP",
       emailLabel: "DIRECT EMAIL",
       formName: "Full name",
@@ -435,16 +395,16 @@ export const UI_COPY: Record<Lang, {
       ],
       formScope: "Project scope & timeline",
       formScopePlaceholder: "Share your goals, site locations, or target launch date...",
-      supportBadge: "EN / FR SUPPORT",
+      supportBadge: "DIRECT CONTACT",
       submitBtn: "Send inquiry",
       successTag: "MESSAGE RECEIVED",
-      successMsg: "Thank you. An i-tech lead architect will contact you within 24 business hours.",
+      successMsg: "Thank you. ITECH SERVICES will get back to you as soon as possible.",
       sendAnother: "Send another inquiry",
       hoursLabel: "OPENING HOURS",
       monFri: "Mon – Fri",
       saturday: "Saturday",
-      slaLabel: "SLA Emergency",
-      socialLabel: "SOCIAL & CHANNELS",
+      sunday: "Sunday",
+      socialLabel: "ONLINE STORE",
     },
   },
   fr: {
@@ -461,18 +421,15 @@ export const UI_COPY: Record<Lang, {
       visualView: "Vue vitrine",
     },
     home: {
-      heroEyebrow: "00 — I-TECH SERVICES SARL · DOUALA & YAOUNDÉ",
-      heroH1Pre: "Nous bâtissons l’épine ",
-      heroH1Accent: "digitale",
-      heroH1Post: " de votre entreprise.",
+      heroH1Pre: "Solutions",
+      heroH1Accent: "IT",
+      heroH1Post: "Collaboratives",
       heroSub:
-        "Partenaire technologique camerounais concevant des infrastructures IT résilientes, des plateformes web sur mesure, votre présence digitale et votre identité de marque.",
+        "Travaillons ensemble pour votre succès numérique. Notre équipe vous accompagne à chaque étape avec des services informatiques adaptés à vos besoins et à votre budget.",
       ctaWorks: "Voir nos projets",
       marqueeItems: ["Infrastructure", "Logiciel", "Présence Digitale", "Marque"],
-      worksIdx: "01 — PROJETS PHARES",
       worksTitle: "Réalisations choisies au Cameroun.",
       worksDesc: "Survolez un projet pour prévisualiser son architecture ou ouvrir l’étude de cas.",
-      servicesIdx: "02 — SERVICES",
       servicesTitle: "Quatre piliers technologiques intégrés.",
       servicesSub:
         "Exécution de bout en bout, de la connectivité physique aux logiciels et à l’identité.",
@@ -507,17 +464,14 @@ export const UI_COPY: Record<Lang, {
           href: "/services#domain-d",
         },
       ],
-      statsIdx: "03 — RÉSULTATS",
-      statYears: "Années d’excellence technologique en Afrique Centrale",
-      statProjects: "Projets d’infrastructure, logiciels et marque livrés",
-      statClients: "Entreprises et institutions accompagnées en zone CEMAC",
-      ctaIdx: "04 — DÉMARRER UN PROJET",
+      statYears: "Années d’expérience",
+      statProjects: "Solutions déployées",
+      statClients: "Clients satisfaits",
       ctaHeadline: "Construisons votre prochaine étape.",
       ctaSub:
         "Des dorsales fibre à Douala aux plateformes web sur mesure—échangez avec nos architectes.",
     },
     works: {
-      eyebrow: "01 — NOS PROJETS · 2021–2026",
       title: "Projets choisis conçus pour durer.",
       sub: "Filtrez par domaine ou cliquez sur un projet pour consulter son étude de cas complète.",
       galleryLink: "Ouvrir la galerie sombre",
@@ -531,9 +485,9 @@ export const UI_COPY: Record<Lang, {
       backToWorks: "Retour aux projets",
       backToGallery: "Retour à la galerie",
       visitProject: "Visiter le projet",
-      challengeLabel: "01 — DÉFI",
-      solutionLabel: "02 — SOLUTION",
-      resultLabel: "03 — RÉSULTAT",
+      challengeLabel: "DÉFI",
+      solutionLabel: "SOLUTION",
+      resultLabel: "RÉSULTAT",
       skillsLabel: "COMPÉTENCES & OUTILS",
       nextProject: "PROJET SUIVANT",
       filterPrefix: "FILTRE",
@@ -547,9 +501,11 @@ export const UI_COPY: Record<Lang, {
       ],
     },
     services: {
-      eyebrow: "03 — SERVICES · 4 DOMAINES",
       title: "Quatre expertises spécialisées, un seul standard.",
       sub: "Souscrivez à un SLA continu ou demandez un déploiement sur mesure parmi nos 20 prestations.",
+      productsTitle: "Produits & équipements",
+      productsSub: "Découvrez notre catalogue d’équipements réseau, informatiques, radio et de sécurité.",
+      storeCta: "Visiter la boutique en ligne",
       editorialSwitch: "Vue liste éditoriale",
       visualSwitch: "Vue vitrine",
       jumpLinks: [
@@ -578,19 +534,15 @@ export const UI_COPY: Record<Lang, {
       domainDTitle: "Design Graphique & Identité de Marque",
       domainDSub: "Des systèmes visuels sobres et durables mis en scène avec précision.",
       editorial: {
-        domainAIdx: "01 — DOMAINE A",
         domainATitle: "Infrastructure IT & Sécurité",
         domainASub:
           "Au cœur de notre approche, la performance numérique repose sur une infrastructure physique irréprochable. Nos ingénieurs conçoivent, déploient et sécurisent vos réseaux, équipements et sites professionnels à travers tout le Cameroun.",
-        domainBIdx: "02 — DOMAINE B",
         domainBTitle: "Génie Logiciel & Web",
         domainBSub:
           "Nous bâtissons des plateformes web et applicatives sur mesure, pensées pour la rapidité, la sécurité et le référencement naturel. De l'analyse des besoins à la maintenance continue, chaque ligne de code sert vos objectifs métiers.",
-        domainCIdx: "03 — DOMAINE C",
         domainCTitle: "Présence Digitale",
         domainCSub:
           "Votre expertise mérite une audience engagée. Notre équipe orchestre vos réseaux sociaux, produit des contenus éditoriaux bilingues et anime vos communautés pour transformer la visibilité en confiance durable.",
-        domainDIdx: "04 — DOMAINE D",
         domainDTitle: "Design Graphique & Marque",
         domainDSub:
           "Nous sommes convaincus que l'identité de marque et l'expérience utilisateur sont indissociables. Nous façonnons des systèmes visuels cohérents sur tous vos supports, du logotype aux chartes graphiques complètes.",
@@ -609,92 +561,75 @@ export const UI_COPY: Record<Lang, {
       },
     },
     clients: {
-      eyebrow: "02 — CLIENTS & PARTENAIRES",
-      title: "La confiance d’organisations qui transforment l’Afrique Centrale.",
-      sub: "Partenariats durables en infrastructure, génie logiciel et image de marque au Cameroun et en zone CEMAC.",
-      nextIdx: "03 — PROCHAIN PARTENAIRE",
-      nextHeadline: "Votre entreprise pourrait être la prochaine",
+      title: "Nos clients",
+      sub: "Quelques clients qui font confiance à ITECH SERVICES.",
+      nextHeadline: "Parlons de vos besoins informatiques.",
     },
     about: {
-      eyebrow: "04 — À PROPOS D'I-TECH · PHILOSOPHIE",
-      philosophyTitle:
-        "La technologie doit être silencieuse, fiable et conçue pour durer au-delà des modes.",
-      visionEyebrow: "NOTRE VISION",
-      visionTitle: "Établir la référence de l’excellence technologique africaine.",
+      philosophyTitle: "Des solutions informatiques professionnelles au Cameroun.",
+      visionEyebrow: "NOTRE HISTOIRE & NOTRE MISSION",
+      visionTitle: "Rendre les technologies accessibles aux entreprises et aux particuliers.",
       visionP1:
-        "Fondée au Cameroun, i-tech services SARL relie l’infrastructure physique et l’artisanat numérique. Nous sommes convaincus que les organisations d’Afrique Centrale méritent la même rigueur d’ingénierie, de disponibilité et de clarté que partout dans le monde.",
+        "Fondée avec la vision de démocratiser l’accès aux technologies de l’information au Cameroun, ITECH SERVICES SARL s’engage à fournir des solutions informatiques innovantes et accessibles.",
       visionP2:
-        "En réunissant ingénieurs réseau, développeurs full-stack, stratèges digitaux et designers de marque sous un même toit à Douala et Yaoundé, nous éliminons toute friction entre matériel, logiciel et perception client.",
-      teamEyebrow: "DIRECTION & SPÉCIALISTES",
-      teamTitle: "Les ingénieurs et directeurs derrière chaque livraison.",
-      teamHint: "Survolez un portrait pour révéler la couleur.",
-      valuesEyebrow: "VALEURS FONDAMENTALES",
-      valuesTitle: "Ce sur quoi nous ne transigeons jamais.",
+        "Nous accompagnons les entreprises et les particuliers dans leur transformation numérique avec des services adaptés à leurs besoins spécifiques et à leur budget.",
+      teamEyebrow: "NOTRE EXPERTISE TECHNIQUE",
+      teamTitle: "Un accompagnement fiable à chaque étape.",
+      teamHint: "Des services professionnels pour les entreprises et les particuliers au Cameroun.",
+      valuesEyebrow: "NOS VALEURS",
+      valuesTitle: "Les principes qui guident notre travail.",
       values: [
         {
-          num: "01",
-          title: "Fiabilité",
-          desc: "Architectures redondantes et SLA honnêtes pensés pour les conditions réelles du terrain.",
+          title: "Excellence",
+          desc: "Des services axés sur la performance, la qualité et la fiabilité.",
         },
         {
-          num: "02",
-          title: "Clarté",
-          desc: "Feuilles de route transparentes, interfaces nettes et zéro jargon inutile.",
+          title: "Confiance",
+          desc: "Un prestataire technologique fiable pour vos équipements et votre support.",
         },
         {
-          num: "03",
-          title: "Maîtrise Locale",
-          desc: "Ingénieurs présents à Douala et Yaoundé capables d’intervenir en quelques heures.",
+          title: "Innovation",
+          desc: "Des solutions informatiques pratiques adaptées à l’évolution des besoins.",
         },
         {
-          num: "04",
-          title: "Exigence Durable",
-          desc: "Code maintenable, câblage documenté et systèmes visuels intemporels.",
+          title: "Proximité",
+          desc: "Un service accessible aux entreprises et aux particuliers au Cameroun.",
         },
       ],
       approachEyebrow: "MÉTHODOLOGIE",
-      approachTitle: "Notre approche en 4 étapes.",
+      approachTitle: "De l’analyse à la maintenance.",
       steps: [
         {
-          num: "ÉTAPE 01",
-          title: "Audit & Découverte",
-          desc: "Visites sur site, diagnostics réseau, entretiens métier et cadrage précis.",
+          title: "Analyse des besoins",
+          desc: "Nous échangeons sur vos besoins en équipements, réseau ou sécurité.",
         },
         {
-          num: "ÉTAPE 02",
-          title: "Architecture & Design",
-          desc: "Topologies réseau, maquettes applicatives ou concepts identitaires validés ensemble.",
+          title: "Solution adaptée",
+          desc: "Nous recommandons une solution adaptée à vos objectifs et à votre budget.",
         },
         {
-          num: "ÉTAPE 03",
-          title: "Ingénierie & Déploiement",
-          desc: "Installation de précision, développement full-stack propre et tests de charge rigoureux.",
+          title: "Installation & configuration",
+          desc: "Nous installons et configurons les équipements et systèmes retenus.",
         },
         {
-          num: "ÉTAPE 04",
-          title: "SLA & Croissance Continue",
-          desc: "Supervision 24/7, maintenance préventive matériel, optimisation SEO et suivi social.",
+          title: "Support & maintenance",
+          desc: "Nous vous accompagnons dans la maintenance de vos équipements et de votre réseau.",
         },
       ],
       locationEyebrow: "CONTACT & LOCALISATION",
       locationTitle: "Visitez notre siège à Douala.",
       addressLabel: "ADRESSE",
-      addressValue: "Immeuble CAMCCUL, Rue Pau, Akwa — Douala, Cameroun",
+      addressValue: "4730 Immeuble TAYOU, Douala, Cameroun",
       phoneLabel: "TÉLÉPHONE",
       emailLabel: "EMAIL",
       openContact: "Ouvrir la page Contact",
-      mapLabel: "4.0453° N, 9.7041° E · RUE PAU, AKWA — DOUALA",
     },
     contact: {
-      eyebrow: "05 — CONTACT · I-TECH SERVICES SARL",
       title: "Parlons-en.",
-      sub: "Décrivez-nous vos besoins en infrastructure, plateforme web, présence digitale ou identité de marque. Nos architectes répondent sous 24 heures ouvrées.",
-      doualaLabel: "SIÈGE DOUALA",
-      doualaStreet: "Immeuble CAMCCUL, Rue Pau, Akwa",
-      doualaCity: "Douala, Cameroun",
-      yaoundeLabel: "BUREAU YAOUNDÉ",
-      yaoundeStreet: "Quartier Bastos",
-      yaoundeCity: "Yaoundé, Cameroun",
+      sub: "Parlez-nous de vos besoins en infrastructure IT, logiciel, présence digitale ou identité de marque.",
+      addressLabel: "ADRESSE",
+      addressStreet: "4730 Immeuble TAYOU",
+      addressCity: "Douala, Cameroun",
       phoneLabel: "TÉLÉPHONE & WHATSAPP",
       emailLabel: "EMAIL DIRECT",
       formName: "Nom complet",
@@ -708,16 +643,16 @@ export const UI_COPY: Record<Lang, {
       ],
       formScope: "Périmètre du projet & délais",
       formScopePlaceholder: "Partagez vos objectifs, sites concernés ou date cible...",
-      supportBadge: "SUPPORT EN / FR",
+      supportBadge: "CONTACT DIRECT",
       submitBtn: "Envoyer la demande",
       successTag: "MESSAGE REÇU",
-      successMsg: "Merci. Un architecte principal i-tech vous contactera sous 24 heures ouvrées.",
+      successMsg: "Merci. ITECH SERVICES vous recontactera dès que possible.",
       sendAnother: "Envoyer une autre demande",
       hoursLabel: "HORAIRES D'OUVERTURE",
       monFri: "Lun – Ven",
       saturday: "Samedi",
-      slaLabel: "Urgence SLA",
-      socialLabel: "RÉSEAUX & CANAUX",
+      sunday: "Dimanche",
+      socialLabel: "BOUTIQUE EN LIGNE",
     },
   },
 };

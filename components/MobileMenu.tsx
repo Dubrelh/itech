@@ -1,14 +1,14 @@
 "use client";
 
-// Menu mobile plein ecran original : double balayage (cyan puis panneau), liens 01-05, piege a focus, swipe pour fermer
+// Menu mobile plein ecran : double balayage, piege a focus et swipe pour fermer
 import { useEffect, useRef, type RefObject } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "./LanguageProvider";
+import { Icon } from "./Icon";
 import { useSmoothScroll, MOTION_DURATIONS, MOTION_EASE } from "./motion";
 
 interface NavItem {
-  num: string;
   href: string;
   label: string;
   active: boolean;
@@ -20,6 +20,7 @@ interface MobileMenuProps {
   triggerRef: RefObject<HTMLButtonElement | null>;
   origin: { x: number; y: number };
   isDark: boolean;
+  onToggleTheme: () => void;
   navItems: NavItem[];
 }
 
@@ -29,6 +30,7 @@ export function MobileMenu({
   triggerRef,
   origin,
   isDark,
+  onToggleTheme,
   navItems,
 }: MobileMenuProps) {
   const { lang, toggleLang, t } = useLanguage();
@@ -106,9 +108,6 @@ export function MobileMenu({
   const panelClasses = isDark
     ? "bg-dark-surface text-dark-on-surface"
     : "bg-light-surface text-light-on-surface";
-  const mutedClasses = isDark
-    ? "text-dark-on-surface-variant"
-    : "text-warm-grey-muted";
   const borderClasses = isDark
     ? "border-dark-outline"
     : "border-warm-grey-border";
@@ -137,7 +136,7 @@ export function MobileMenu({
               onClose();
             }
           }}
-          className="fixed inset-0 z-50 md:hidden h-dvh w-full overflow-hidden"
+          className="fixed inset-0 z-50 lg:hidden h-dvh w-full overflow-hidden"
         >
           {/* Couche 1 : Balayage cyan #34C1FA depuis le bouton */}
           <motion.div
@@ -197,7 +196,7 @@ export function MobileMenu({
             }
             className={`relative h-dvh w-full flex flex-col justify-between px-page-margin-mobile pt-[calc(88px+env(safe-area-inset-top))] pb-[calc(24px+env(safe-area-inset-bottom))] overflow-y-auto ${panelClasses}`}
           >
-            {/* Liens geants numerotes 01 - 05 */}
+            {/* Liens de navigation mobiles */}
             <nav aria-label="Mobile links" className="flex flex-col gap-2 my-auto py-4">
               {navItems.map((item, idx) => (
                 <div key={item.href} className="overflow-hidden">
@@ -216,11 +215,6 @@ export function MobileMenu({
                       onClick={onClose}
                       className="group flex items-baseline gap-4 py-2 min-h-[48px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-3 active:translate-x-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-cyan"
                     >
-                      <span
-                        className={`font-mono text-label-sm uppercase tracking-[0.2em] ${mutedClasses}`}
-                      >
-                        {item.num}
-                      </span>
                       <span className="font-display text-[clamp(2rem,8.5vw,3.25rem)] leading-tight tracking-tight group-hover:text-sky-cyan group-active:text-sky-cyan transition-colors">
                         {item.label}
                       </span>
@@ -236,7 +230,7 @@ export function MobileMenu({
               ))}
             </nav>
 
-            {/* Zone inferieure : carte tagline 18px, CTA, infos contact, langue, reseaux */}
+            {/* Zone inferieure : CTA et controles de langue et de thème */}
             <motion.div
               initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -248,26 +242,7 @@ export function MobileMenu({
               }}
               className={`border-t ${borderClasses} pt-4 flex flex-col gap-4`}
             >
-              {/* Seul element decoratif a coins arrondis 18px */}
-              <div
-                className={`rounded-card border ${borderClasses} px-4 py-3 flex items-center justify-between gap-3 ${
-                  isDark ? "bg-dark-surface-container" : "bg-light-surface-dim"
-                }`}
-              >
-                <div>
-                  <span className="font-mono text-label-sm uppercase text-sky-cyan block">
-                    I-TECH SERVICES SARL
-                  </span>
-                  <p className={`font-body text-label-lg ${mutedClasses}`}>
-                    {lang === "fr"
-                      ? "Épine digitale & ingénierie · Douala & Yaoundé"
-                      : "Digital backbone & engineering · Douala & Yaoundé"}
-                  </p>
-                </div>
-                <span className="w-2.5 h-2.5 bg-sky-cyan shrink-0" aria-hidden="true" />
-              </div>
-
-              {/* Bouton CTA + switch EN / FR */}
+              {/* Boutons CTA, langue et thème */}
               <div className="flex items-center gap-3">
                 <Link
                   href="/contact"
@@ -283,29 +258,27 @@ export function MobileMenu({
                 >
                   {lang.toUpperCase()}
                 </button>
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  aria-label={
+                    lang === "fr"
+                      ? isDark
+                        ? "Activer le thème clair"
+                        : "Activer le thème sombre"
+                      : isDark
+                        ? "Switch to light theme"
+                        : "Switch to dark theme"
+                  }
+                  className={`min-w-[52px] min-h-[44px] rounded-none border ${borderClasses} px-3 font-mono text-label-sm uppercase active:scale-[0.97] transition-transform`}
+                >
+                  <Icon
+                    name={isDark ? "light_mode" : "dark_mode"}
+                    className="h-5 w-5"
+                  />
+                </button>
               </div>
 
-              {/* Coordonnees et liens sociaux */}
-              <div className="flex flex-wrap items-center justify-between gap-2 text-label-lg">
-                <div className={`flex flex-col font-mono text-label-sm ${mutedClasses}`}>
-                  <span>+237 6 99 00 42 10</span>
-                  <span>bonjour@itech-services.cm</span>
-                </div>
-                <div className={`flex items-center gap-4 font-mono text-label-sm uppercase ${mutedClasses}`}>
-                  <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-sky-cyan">
-                    IN
-                  </a>
-                  <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-sky-cyan">
-                    IG
-                  </a>
-                  <a href="https://x.com" target="_blank" rel="noreferrer" className="hover:text-sky-cyan">
-                    X
-                  </a>
-                  <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-sky-cyan">
-                    GH
-                  </a>
-                </div>
-              </div>
             </motion.div>
           </motion.div>
         </div>

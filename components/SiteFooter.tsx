@@ -1,12 +1,16 @@
 "use client";
 
-// Pied de page noir avec grand lien "Let's talk." + fleche animee et liens soulignes en cyan
+// Pied de page adaptatif avec grand lien de contact et liens soulignes en cyan
 import Link from "next/link";
+import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
+import { useTheme } from "./ThemeProvider";
 import { Icon } from "./Icon";
 
 export function SiteFooter() {
   const { t } = useLanguage();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
     <footer className="bg-dark-surface text-dark-on-surface border-t border-dark-outline pb-[env(safe-area-inset-bottom)]">
@@ -17,9 +21,6 @@ export function SiteFooter() {
           className="group flex items-center justify-between gap-gutter-md py-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-cyan"
         >
           <div>
-            <span className="font-mono text-label-sm uppercase text-sky-cyan block mb-gutter-xs">
-              {t.home.ctaIdx}
-            </span>
             <span className="font-display text-display-md-mobile lg:text-display-lg text-dark-on-surface group-hover:text-sky-cyan transition-colors duration-300">
               {t.contact.title}
             </span>
@@ -32,13 +33,23 @@ export function SiteFooter() {
 
       {/* Ligne inferieure du pied de page */}
       <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin py-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
-        <div className="flex items-center gap-gutter-sm">
-          <span className="w-2.5 h-2.5 bg-sky-cyan inline-block" aria-hidden="true" />
+        <div className="flex flex-wrap items-center gap-gutter-sm">
+          <Image
+            src={
+              isDark
+                ? "/images/itech%20logo%20blanc.png"
+                : "/images/LOGO%20ITECH-PNG.png"
+            }
+            alt="ITECH SERVICES SARL"
+            width={821}
+            height={376}
+            className={`${isDark ? "" : "site-logo"} h-9 w-auto`}
+          />
           <span className="font-headline text-title-md text-dark-on-surface">
-            i-tech services SARL
+            ITECH SERVICES SARL
           </span>
           <span className="font-mono text-label-sm uppercase text-dark-on-surface-variant hidden sm:inline">
-            · DOUALA / YAOUNDÉ
+            · DOUALA, CAMEROUN
           </span>
         </div>
 

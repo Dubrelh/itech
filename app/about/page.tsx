@@ -1,74 +1,28 @@
 "use client";
 
-// Page About : texte mot par mot, portraits scroll-zoom, glissements lateraux et vraie carte Google Maps Douala
-import Image from "next/image";
+// Page About : présentation de l’entreprise, expertise et localisation à Douala
 import Link from "next/link";
-import { TEAM_MEMBERS } from "@/lib/data";
-import { BLUR_DATA_URL } from "@/lib/blur";
+import { COMPANY_CONTACT, EXPERTISE_HIGHLIGHTS } from "@/lib/data";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Icon } from "@/components/Icon";
 import { LocationMap } from "@/components/LocationMap";
 import {
-  ImageReveal,
   Magnetic,
   Reveal,
-  ScrollZoomMedia,
   SlideReveal,
   Stagger,
   StaggerItem,
   TextReveal,
 } from "@/components/motion";
 
-function EditorialPortraitSvg({ variant, label }: { variant: "olivier" | "clarisse"; label: string }) {
-  return (
-    <svg
-      viewBox="0 0 360 480"
-      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-hover-sweep ease-hover-sweep"
-      role="img"
-      aria-label={label}
-    >
-      <rect width="360" height="480" fill="#F4F5F6" />
-      <rect
-        x="24"
-        y="24"
-        width="312"
-        height="432"
-        fill="none"
-        stroke="#D9DCDF"
-        strokeWidth="1.5"
-      />
-      {variant === "olivier" ? (
-        <>
-          <circle cx="180" cy="170" r="64" fill="#0A0A0A" />
-          <path d="M68 456 C68 320, 292 320, 292 456 Z" fill="#0A0A0A" />
-          <rect x="148" y="346" width="64" height="10" fill="#34C1FA" />
-          <rect x="260" y="56" width="44" height="44" fill="#34C1FA" />
-        </>
-      ) : (
-        <>
-          <circle cx="180" cy="166" r="58" fill="#0A0A0A" />
-          <circle cx="222" cy="140" r="24" fill="#34C1FA" />
-          <path d="M76 456 C86 318, 274 318, 284 456 Z" fill="#0A0A0A" />
-          <line x1="48" y1="72" x2="128" y2="72" stroke="#34C1FA" strokeWidth="4" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 export default function AboutPage() {
   const { lang, t } = useLanguage();
 
   return (
     <main id="about-top" className="flex-1 overflow-x-clip">
-      {/* 01 — PHILOSOPHIE (MOT PAR MOT) */}
+      {/* PHILOSOPHIE (MOT PAR MOT) */}
       <section className="bg-light-surface pt-gutter-xl pb-section-mobile lg:pt-section lg:pb-section border-b border-warm-grey-border">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
-          <Reveal immediate>
-            <span className="font-mono text-label-sm uppercase text-warm-grey-muted block mb-gutter-md">
-              {t.about.eyebrow}
-            </span>
-          </Reveal>
           <TextReveal
             as="h1"
             mode="words"
@@ -79,7 +33,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 02 — VISION */}
+      {/* VISION */}
       <section className="bg-light-surface-dim py-section-mobile lg:py-section border-b border-warm-grey-border">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
@@ -105,7 +59,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 03 — EQUIPE (PORTRAITS SCROLL-ZOOM + CASCADE) */}
+      {/* EXPERTISE TECHNIQUE */}
       <section className="bg-light-surface py-section-mobile lg:py-section border-b border-warm-grey-border">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg mb-gutter-xl items-end">
@@ -128,48 +82,16 @@ export default function AboutPage() {
             </Reveal>
           </div>
 
-          <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
-            {TEAM_MEMBERS.map((member) => (
-              <StaggerItem key={member.id}>
-                <article className="card-interactive group flex flex-col gap-gutter-md p-2 border border-transparent">
-                  <ImageReveal className="rounded-media overflow-hidden aspect-[3/4] bg-light-surface-dim border border-warm-grey-border relative">
-                    <ScrollZoomMedia className="w-full h-full">
-                      {member.image ? (
-                        <Image
-                          src={member.image}
-                          alt={member.alt}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          placeholder="blur"
-                          blurDataURL={BLUR_DATA_URL}
-                          className="object-cover grayscale group-hover:grayscale-0 transition-all duration-hover-sweep ease-hover-sweep"
-                        />
-                      ) : (
-                        <EditorialPortraitSvg
-                          variant={member.id === "olivier" ? "olivier" : "clarisse"}
-                          label={member.alt}
-                        />
-                      )}
-                    </ScrollZoomMedia>
-                  </ImageReveal>
-                  <div className="flex flex-col gap-1">
-                    <h3 className="font-headline text-title-lg text-light-on-surface">
-                      {member.name}
-                    </h3>
-                    <p className="font-body text-body-md text-primary-40">
-                      {member.role[lang]}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-gutter-xs">
-                      {member.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-none border border-warm-grey-border px-2 py-0.5 font-mono text-label-sm uppercase text-warm-grey-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+          <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            {EXPERTISE_HIGHLIGHTS.map((highlight) => (
+              <StaggerItem key={highlight.title[lang]}>
+                <article className="h-full bg-light-surface-dim p-gutter-md flex flex-col gap-gutter-sm">
+                  <h3 className="font-headline text-title-lg text-light-on-surface">
+                    {highlight.title[lang]}
+                  </h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    {highlight.description[lang]}
+                  </p>
                 </article>
               </StaggerItem>
             ))}
@@ -177,7 +99,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 04 — VALEURS (BANDE SOMBRE) */}
+      {/* VALEURS */}
       <section className="bg-dark-surface text-dark-on-surface py-section-mobile lg:py-section border-b border-dark-outline">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="mb-gutter-xl">
@@ -202,10 +124,7 @@ export default function AboutPage() {
                   ? "md:pl-gutter-lg"
                   : "md:px-gutter-lg";
               return (
-                <StaggerItem key={val.num} className={`py-gutter-xl ${padClass}`}>
-                  <span className="font-mono text-label-sm uppercase text-sky-cyan block mb-gutter-sm">
-                    {val.num}
-                  </span>
+                <StaggerItem key={val.title} className={`py-gutter-xl ${padClass}`}>
                   <h3 className="font-headline text-title-lg text-dark-on-surface mb-gutter-xs">
                     {val.title}
                   </h3>
@@ -219,7 +138,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 05 — METHODOLOGIE EN 4 ETAPES */}
+      {/* METHODOLOGIE EN 4 ETAPES */}
       <section className="bg-light-surface py-section-mobile lg:py-section border-b border-warm-grey-border">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl mb-gutter-xl">
@@ -238,12 +157,9 @@ export default function AboutPage() {
             <Stagger className="lg:col-span-7 divide-y divide-warm-grey-border border-t border-b border-warm-grey-border">
               {t.about.steps.map((step) => (
                 <StaggerItem
-                  key={step.num}
+                  key={step.title}
                   className="py-gutter-lg flex flex-col sm:flex-row sm:items-baseline gap-gutter-md"
                 >
-                  <span className="font-mono text-label-sm uppercase text-primary-40 w-24 shrink-0">
-                    {step.num}
-                  </span>
                   <div>
                     <h3 className="font-headline text-title-lg text-light-on-surface mb-1">
                       {step.title}
@@ -259,7 +175,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 06 — CONTACT & VRAIE CARTE GOOGLE MAPS DOUALA */}
+      {/* CONTACT & VRAIE CARTE GOOGLE MAPS DOUALA */}
       <section id="location" className="bg-light-surface-dim py-section-mobile lg:py-section">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
@@ -287,7 +203,7 @@ export default function AboutPage() {
                       {t.about.phoneLabel}
                     </span>
                     <p className="font-body text-body-md text-light-on-surface tabular-nums">
-                      +237 6 99 00 42 10
+                      {COMPANY_CONTACT.phone}
                     </p>
                   </div>
                   <div>
@@ -295,7 +211,7 @@ export default function AboutPage() {
                       {t.about.emailLabel}
                     </span>
                     <p className="font-body text-body-md text-light-on-surface">
-                      bonjour@itech-services.cm
+                      {COMPANY_CONTACT.email}
                     </p>
                   </div>
                 </div>
@@ -316,8 +232,6 @@ export default function AboutPage() {
 
             <div className="lg:col-span-7">
               <LocationMap
-                headerLabel={t.about.mapLabel}
-                badgeLabel="HQ"
                 minHeightClass="min-h-[320px]"
               />
             </div>

@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Icon } from "@/components/Icon";
 import { LocationMap } from "@/components/LocationMap";
+import { COMPANY_CONTACT } from "@/lib/data";
 import {
   Magnetic,
   Reveal,
@@ -14,7 +15,7 @@ import {
 } from "@/components/motion";
 
 function ContactContent() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const searchParams = useSearchParams();
 
   const initialDomain = searchParams.get("domain");
@@ -42,11 +43,6 @@ function ContactContent() {
             {/* Colonne gauche */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-gutter-xl">
               <div>
-                <Reveal immediate>
-                  <span className="font-mono text-label-sm uppercase text-warm-grey-muted block mb-gutter-md">
-                    {t.contact.eyebrow}
-                  </span>
-                </Reveal>
                 <TextReveal
                   as="h1"
                   mode="words"
@@ -64,41 +60,36 @@ function ContactContent() {
               <Reveal immediate delay={0.18} className="border-t border-warm-grey-border pt-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
                 <div>
                   <span className="font-mono text-label-sm uppercase text-primary-40 block mb-1">
-                    {t.contact.doualaLabel}
+                    {t.contact.addressLabel}
                   </span>
                   <p className="font-body text-body-md text-light-on-surface">
-                    {t.contact.doualaStreet}
+                    {t.contact.addressStreet}
                   </p>
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    {t.contact.doualaCity}
-                  </p>
-                </div>
-                <div>
-                  <span className="font-mono text-label-sm uppercase text-primary-40 block mb-1">
-                    {t.contact.yaoundeLabel}
-                  </span>
-                  <p className="font-body text-body-md text-light-on-surface">
-                    {t.contact.yaoundeStreet}
-                  </p>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
-                    {t.contact.yaoundeCity}
+                    {t.contact.addressCity}
                   </p>
                 </div>
                 <div>
                   <span className="font-mono text-label-sm uppercase text-warm-grey-muted block mb-1">
                     {t.contact.phoneLabel}
                   </span>
-                  <p className="font-body text-body-md text-light-on-surface tabular-nums">
-                    +237 6 99 00 42 10
-                  </p>
+                  <a
+                    href={`tel:${COMPANY_CONTACT.phone.replace(/\s/g, "")}`}
+                    className="font-body text-body-md text-light-on-surface tabular-nums hover:text-primary-40"
+                  >
+                    {COMPANY_CONTACT.phone}
+                  </a>
                 </div>
                 <div>
                   <span className="font-mono text-label-sm uppercase text-warm-grey-muted block mb-1">
                     {t.contact.emailLabel}
                   </span>
-                  <p className="font-body text-body-md text-light-on-surface">
-                    bonjour@itech-services.cm
-                  </p>
+                  <a
+                    href={`mailto:${COMPANY_CONTACT.email}`}
+                    className="font-body text-body-md text-light-on-surface hover:text-primary-40"
+                  >
+                    {COMPANY_CONTACT.email}
+                  </a>
                 </div>
               </Reveal>
             </div>
@@ -224,8 +215,6 @@ function ContactContent() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
             <div className="lg:col-span-8">
               <LocationMap
-                headerLabel="4.0453° N, 9.7041° E · IMMEUBLE CAMCCUL, RUE PAU — AKWA, DOUALA"
-                badgeLabel="PIN"
                 minHeightClass="min-h-[320px]"
               />
             </div>
@@ -239,19 +228,19 @@ function ContactContent() {
                   <div className="flex items-center justify-between font-body text-body-md">
                     <span className="text-light-on-surface">{t.contact.monFri}</span>
                     <span className="text-light-on-surface-variant tabular-nums">
-                      08:00 – 18:00 WAT
+                      {COMPANY_CONTACT.weekdays}
                     </span>
                   </div>
                   <div className="flex items-center justify-between font-body text-body-md">
                     <span className="text-light-on-surface">{t.contact.saturday}</span>
                     <span className="text-light-on-surface-variant tabular-nums">
-                      09:00 – 13:00 WAT
+                      {COMPANY_CONTACT.saturday}
                     </span>
                   </div>
                   <div className="flex items-center justify-between font-body text-body-md">
-                    <span className="text-light-on-surface">{t.contact.slaLabel}</span>
-                    <span className="text-primary-40 font-mono text-label-sm uppercase">
-                      24 / 7
+                    <span className="text-light-on-surface">{t.contact.sunday}</span>
+                    <span className="text-light-on-surface-variant">
+                      {lang === "fr" ? "Fermé" : "Closed"}
                     </span>
                   </div>
                 </div>
@@ -260,17 +249,17 @@ function ContactContent() {
                   {t.contact.socialLabel}
                 </span>
                 <ul className="flex flex-col gap-2">
-                  {["LinkedIn", "Instagram", "X / Twitter", "GitHub"].map((net) => (
-                    <li key={net}>
-                      <a
-                        href="#contact-top"
-                        className="link-underline-cyan inline-flex items-center justify-between w-full min-h-[44px] font-label text-label-lg text-light-on-surface hover:text-primary-40 transition-colors"
-                      >
-                        <span>{net}</span>
-                        <Icon name="north_east" className="w-5 h-5" />
-                      </a>
-                    </li>
-                  ))}
+                  <li>
+                    <a
+                      href={COMPANY_CONTACT.shopUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline-cyan inline-flex items-center justify-between w-full min-h-[44px] font-label text-label-lg text-light-on-surface hover:text-primary-40 transition-colors"
+                    >
+                      <span>{t.services.storeCta}</span>
+                      <Icon name="north_east" className="w-5 h-5" />
+                    </a>
+                  </li>
                 </ul>
               </div>
             </Reveal>
