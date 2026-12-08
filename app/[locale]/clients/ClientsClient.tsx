@@ -79,8 +79,8 @@ export default function ClientsPage() {
           {filteredClients.length === 0 && (
             <p className="py-gutter-xl text-body-md text-light-on-surface-variant">
               {lang === "fr"
-                ? "Les domaines d’intervention associés à ces clients restent à confirmer."
-                : "The service domains associated with these clients are still to be confirmed."}
+                ? "Aucun client ne correspond à ce filtre."
+                : "No clients match this filter."}
             </p>
           )}
           {filteredClients.map((client, idx) => {
@@ -126,9 +126,11 @@ export default function ClientsPage() {
                   <h2 className="font-headline text-headline-md text-light-on-surface">
                     {client.name[lang]}
                   </h2>
-                  <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-                    {client.description[lang]}
-                  </p>
+                  {client.description && (
+                    <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                      {client.description[lang]}
+                    </p>
+                  )}
                 </SlideReveal>
               </article>
             );

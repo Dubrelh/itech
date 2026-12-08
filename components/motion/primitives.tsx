@@ -64,12 +64,16 @@ export function Reveal({
       <motion.div
         initial={{
           opacity: 0,
-          y: prefersReduced ? 0 : isMobile ? 30 : 18,
-          scale: prefersReduced || !isMobile ? 1 : 0.98,
+          y: prefersReduced ? 0 : isMobile ? 36 : 18,
+          scale: prefersReduced || !isMobile ? 1 : 0.97,
         }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{
-          duration: prefersReduced ? MOTION_DURATIONS.fast : MOTION_DURATIONS.base,
+          duration: prefersReduced
+            ? MOTION_DURATIONS.fast
+            : isMobile
+              ? 0.72
+              : MOTION_DURATIONS.base,
           delay,
           ease: MOTION_EASE,
         }}
@@ -122,7 +126,7 @@ export function SlideReveal({
         prefersReduced
           ? { opacity: 0 }
           : isMobile
-            ? { opacity: 0, y: 30, scale: 0.98 }
+            ? { opacity: 0, y: 36, scale: 0.97 }
             : { opacity: 0, x: offset }
       }
       whileInView={
@@ -137,7 +141,7 @@ export function SlideReveal({
         duration: prefersReduced
           ? MOTION_DURATIONS.fast
           : isMobile
-            ? 0.68
+            ? 0.72
             : MOTION_DURATIONS.base,
         delay,
         ease: MOTION_EASE,

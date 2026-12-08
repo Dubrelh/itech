@@ -35,9 +35,6 @@ export const UI_COPY: Record<Lang, {
       badge: string;
       href: string;
     }[];
-    statYears: string;
-    statProjects: string;
-    statClients: string;
     ctaHeadline: string;
     ctaSub: string;
   };
@@ -79,8 +76,6 @@ export const UI_COPY: Record<Lang, {
     domainCEyebrow: string;
     domainCTitle: string;
     domainCSub: string;
-    liveFeed: string;
-    reach: string;
     domainDEyebrow: string;
     domainDTitle: string;
     domainDSub: string;
@@ -192,8 +187,8 @@ export const UI_COPY: Record<Lang, {
       ctaWorks: "View projects",
       marqueeItems: ["Infrastructure", "Software", "Digital Presence", "Brand"],
       worksTitle: "Selected works.",
-      worksDesc: "Explore project case studies when verified details are available.",
-      emptyWorks: "Project case studies are being prepared.",
+      worksDesc: "Explore documented projects delivered for organizations in Cameroon.",
+      emptyWorks: "There are no projects to display right now.",
       servicesTitle: "Four integrated technology pillars.",
       servicesSub:
         "From physical connectivity to software and brand identity, one team and one tailored approach.",
@@ -228,16 +223,13 @@ export const UI_COPY: Record<Lang, {
           href: "/services#domain-d",
         },
       ],
-      statYears: "Years of experience",
-      statProjects: "Solutions deployed",
-      statClients: "Satisfied customers",
       ctaHeadline: "Let’s engineer your next milestone.",
       ctaSub:
         "Tell us about your needs and budget so we can discuss a suitable approach.",
     },
     works: {
       title: "Selected works.",
-      sub: "Project case studies are being prepared.",
+      sub: "Explore documented projects delivered for organizations in Cameroon.",
       galleryLink: "Open dark gallery",
       tabs: [
         { key: "all", label: "All" },
@@ -256,7 +248,7 @@ export const UI_COPY: Record<Lang, {
       nextProject: "NEXT PROJECT",
       filterPrefix: "FILTER",
       allProjectsLabel: "All Projects",
-      empty: "Project case studies are being prepared.",
+      empty: "No projects match this filter.",
       galleryOptions: [
         { key: "all", label: "All Projects" },
         { key: "infrastructure", label: "IT Infrastructure" },
@@ -290,8 +282,6 @@ export const UI_COPY: Record<Lang, {
       domainCEyebrow: "DOMAIN C — DIGITAL PRESENCE",
       domainCTitle: "Digital Presence & Community Management",
       domainCSub: "Social pages, content and community support for your activity.",
-      liveFeed: "CONTENT PREVIEW",
-      reach: "CONTENT",
       domainDEyebrow: "DOMAIN D — MUSEUM GALLERY",
       domainDTitle: "Graphic Design & Brand Identity",
       domainDSub: "Quiet, enduring visual systems framed with gallery precision.",
@@ -448,8 +438,8 @@ export const UI_COPY: Record<Lang, {
       ctaWorks: "Voir nos projets",
       marqueeItems: ["Infrastructure", "Logiciel", "Présence Digitale", "Marque"],
       worksTitle: "Réalisations choisies.",
-      worksDesc: "Les études de cas seront présentées lorsque leurs informations seront vérifiées.",
-      emptyWorks: "Les études de cas sont en préparation.",
+      worksDesc: "Découvrez des projets documentés réalisés pour des organisations au Cameroun.",
+      emptyWorks: "Aucune réalisation à afficher pour le moment.",
       servicesTitle: "Quatre piliers technologiques intégrés.",
       servicesSub:
         "De la connectivité physique aux logiciels et à l’identité de marque, une approche adaptée à vos besoins.",
@@ -484,16 +474,13 @@ export const UI_COPY: Record<Lang, {
           href: "/services#domain-d",
         },
       ],
-      statYears: "Années d’expérience",
-      statProjects: "Solutions déployées",
-      statClients: "Clients satisfaits",
       ctaHeadline: "Construisons votre prochaine étape.",
       ctaSub:
         "Parlez-nous de vos besoins et de votre budget pour étudier une approche adaptée.",
     },
     works: {
       title: "Réalisations choisies.",
-      sub: "Les études de cas sont en préparation.",
+      sub: "Découvrez des projets documentés réalisés pour des organisations au Cameroun.",
       galleryLink: "Ouvrir la galerie sombre",
       tabs: [
         { key: "all", label: "Tous" },
@@ -512,7 +499,7 @@ export const UI_COPY: Record<Lang, {
       nextProject: "PROJET SUIVANT",
       filterPrefix: "FILTRE",
       allProjectsLabel: "Tous les projets",
-      empty: "Les études de cas sont en préparation.",
+      empty: "Aucun projet ne correspond à ce filtre.",
       galleryOptions: [
         { key: "all", label: "Tous les projets" },
         { key: "infrastructure", label: "Infrastructure IT" },
@@ -546,8 +533,6 @@ export const UI_COPY: Record<Lang, {
       domainCEyebrow: "DOMAINE C — PRÉSENCE DIGITALE",
       domainCTitle: "Présence Digitale & Community Management",
       domainCSub: "Pages sociales, contenus et accompagnement de communauté.",
-      liveFeed: "APERÇU DE CONTENU",
-      reach: "CONTENU",
       domainDEyebrow: "DOMAINE D — GALERIE DE MARQUE",
       domainDTitle: "Design Graphique & Identité de Marque",
       domainDSub: "Des systèmes visuels sobres et durables mis en scène avec précision.",

@@ -17,7 +17,7 @@ export interface ProjectItem {
   id: string;
   title: Record<"en" | "fr", string>;
   domainKey: DomainKey;
-  year: Record<"en" | "fr", string>;
+  year?: Record<"en" | "fr", string>;
   image: string;
   imageAlt: Record<"en" | "fr", string>;
   gallery: { src: string; alt: Record<"en" | "fr", string> }[];
@@ -28,7 +28,7 @@ export interface ProjectItem {
   tools: Record<"en" | "fr", string[]>;
   challenge: Record<"en" | "fr", string>;
   solution: Record<"en" | "fr", string>;
-  result: Record<"en" | "fr", string>;
+  result?: Record<"en" | "fr", string>;
 }
 
 export const PROJECTS: ProjectItem[] = PROJECT_RECORDS.map((project) => ({

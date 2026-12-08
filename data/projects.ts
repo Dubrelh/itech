@@ -11,11 +11,11 @@ export interface Project {
   client: LocalizedText;
   domain: DomainId;
   serviceSlugs: string[];
-  year: LocalizedText;
+  year?: LocalizedText;
   summary: LocalizedText;
   challenge: LocalizedText;
   solution: LocalizedText;
-  result: LocalizedText;
+  result?: LocalizedText;
   skills: Record<Lang, string[]>;
   images: ProjectImage[];
   link?: string;
@@ -30,11 +30,6 @@ const image = (
   alt: { en: enAlt, fr: frAlt },
 });
 
-const yearToConfirm: LocalizedText = {
-  en: "Year to be confirmed",
-  fr: "Année à confirmer",
-};
-
 export const PROJECTS: Project[] = [
   {
     slug: "port-autonome-douala-access-control",
@@ -48,7 +43,6 @@ export const PROJECTS: Project[] = [
     },
     domain: "infrastructure",
     serviceSlugs: ["access-control", "it-needs-assessment"],
-    year: yearToConfirm,
     summary: {
       en: "Installation of two ZKTeco K40 fingerprint readers, with 60 people registered in one day.",
       fr: "Installation de deux lecteurs d’empreintes ZKTeco K40 et enregistrement de 60 personnes en une journée.",
@@ -86,7 +80,6 @@ export const PROJECTS: Project[] = [
     client: { en: "ICE ARKAY", fr: "ICE ARKAY" },
     domain: "infrastructure",
     serviceSlugs: ["network-design-administration"],
-    year: yearToConfirm,
     summary: {
       en: "Network maintenance and workstation connectivity across five structures, with attention to network performance.",
       fr: "Maintenance du réseau et connexion des postes dans cinq structures, avec une attention portée aux performances.",
@@ -98,10 +91,6 @@ export const PROJECTS: Project[] = [
     solution: {
       en: "The work focused on maintaining the network system and checking that the workstations could connect to the network across the five structures.",
       fr: "L’intervention a porté sur la maintenance du système réseau et la vérification de la connexion des postes dans les cinq structures.",
-    },
-    result: {
-      en: "The service scope covered network maintenance and workstation connectivity. No measured performance figures were provided.",
-      fr: "Le périmètre a couvert la maintenance réseau et la connexion des postes. Aucun indicateur de performance mesuré n’a été communiqué.",
     },
     skills: {
       en: ["Network maintenance", "Workstation connectivity", "Multi-site support"],
@@ -124,7 +113,6 @@ export const PROJECTS: Project[] = [
     client: { en: "The Yard", fr: "The Yard" },
     domain: "infrastructure",
     serviceSlugs: ["cctv-alarm-systems"],
-    year: yearToConfirm,
     summary: {
       en: "Installation and maintenance of a 48-camera CCTV system, planned around the restaurant’s ongoing service.",
       fr: "Installation et maintenance d’un système de 48 caméras, organisées autour du service de restauration en cours.",
@@ -136,10 +124,6 @@ export const PROJECTS: Project[] = [
     solution: {
       en: "The scope covered installation and maintenance of 48 cameras. Work was coordinated with the site’s restaurant activity in mind.",
       fr: "Le périmètre a couvert l’installation et la maintenance de 48 caméras. L’intervention a été organisée en tenant compte de l’activité de restauration du site.",
-    },
-    result: {
-      en: "The 48-camera installation and maintenance scope was delivered. No quantified service-disruption or uptime figures were provided.",
-      fr: "Le périmètre d’installation et de maintenance des 48 caméras a été réalisé. Aucun chiffre sur les interruptions de service ou la disponibilité n’a été communiqué.",
     },
     skills: {
       en: ["CCTV installation", "Camera maintenance", "Work coordination on an active site"],
@@ -177,7 +161,6 @@ export const PROJECTS: Project[] = [
     client: { en: "Naya Food", fr: "Naya Food" },
     domain: "infrastructure",
     serviceSlugs: ["cctv-alarm-systems", "inter-site-connectivity"],
-    year: yearToConfirm,
     summary: {
       en: "Expansion of an existing 13-camera system with 16 additional cameras, including links between several buildings.",
       fr: "Extension d’un système existant de 13 caméras avec 16 caméras supplémentaires, dont la liaison entre plusieurs bâtiments.",
@@ -225,7 +208,6 @@ export const PROJECTS: Project[] = [
     client: { en: "Conford Cam", fr: "Conford Cam" },
     domain: "infrastructure",
     serviceSlugs: ["cctv-alarm-systems", "access-control", "network-design-administration"],
-    year: yearToConfirm,
     summary: {
       en: "Installation and maintenance of 32 cameras with an intrusion detection system and segmented camera access.",
       fr: "Installation et maintenance de 32 caméras avec un système anti-intrusion et une organisation segmentée des accès vidéo.",
@@ -237,10 +219,6 @@ export const PROJECTS: Project[] = [
     solution: {
       en: "The scope combined 32 cameras, an intrusion detection system and a network arrangement with a six-camera guard view and general administration for the full system.",
       fr: "Le périmètre a combiné 32 caméras, un système anti-intrusion et une organisation réseau avec une vue de six caméras pour le gardien et une administration générale de l’ensemble.",
-    },
-    result: {
-      en: "The requested access split was defined around the guard’s six-camera view and general administration. No additional operational measurements were provided.",
-      fr: "La séparation demandée a été définie autour de la vue de six caméras du gardien et de l’administration générale. Aucun autre indicateur d’exploitation n’a été communiqué.",
     },
     skills: {
       en: ["CCTV installation and maintenance", "Intrusion detection", "Network segmentation"],
@@ -268,7 +246,6 @@ export const PROJECTS: Project[] = [
     client: { en: "SCI SISSO", fr: "SCI SISSO" },
     domain: "infrastructure",
     serviceSlugs: ["cctv-alarm-systems", "network-design-administration", "internet-packages"],
-    year: yearToConfirm,
     summary: {
       en: "Maintenance of 26 cameras, installation of 14 more, plus network and internet maintenance.",
       fr: "Maintenance de 26 caméras, installation de 14 supplémentaires, ainsi que maintenance du réseau et de l’accès Internet.",
@@ -280,10 +257,6 @@ export const PROJECTS: Project[] = [
     solution: {
       en: "The scope covered maintenance of 26 cameras, installation of 14 cameras, and maintenance of the network and internet access, with recording equipment located on the seventh floor and live viewing required on the third.",
       fr: "Le périmètre a couvert la maintenance de 26 caméras, l’installation de 14 caméras et la maintenance du réseau et de l’accès Internet, avec les enregistreurs au septième étage et le retour vidéo en direct demandé au troisième.",
-    },
-    result: {
-      en: "The reported scope covers 40 cameras across installation and maintenance. No separate confirmation of live-view performance or service measurements was provided.",
-      fr: "Le périmètre communiqué couvre 40 caméras en installation et en maintenance. Aucune confirmation distincte des performances du retour vidéo ou mesure de service n’a été fournie.",
     },
     skills: {
       en: ["Camera installation and maintenance", "Network maintenance", "Internet access support", "Multi-floor video distribution"],
@@ -306,7 +279,6 @@ export const PROJECTS: Project[] = [
     client: { en: "Color Ceramica", fr: "Color Ceramica" },
     domain: "infrastructure",
     serviceSlugs: ["cctv-alarm-systems", "network-design-administration", "internet-packages"],
-    year: yearToConfirm,
     summary: {
       en: "Camera and intrusion system installation and maintenance, network management and internet connectivity.",
       fr: "Installation et maintenance des caméras et du système anti-intrusion, gestion du réseau et connexion Internet.",
@@ -318,10 +290,6 @@ export const PROJECTS: Project[] = [
     solution: {
       en: "The service scope included camera and intrusion system installation and maintenance, internal network management, and internet connectivity.",
       fr: "Le périmètre de service a inclus l’installation et la maintenance des caméras et du système anti-intrusion, la gestion du réseau interne et la connexion Internet.",
-    },
-    result: {
-      en: "The reported engagement covered security equipment, internal network management and internet connectivity. Camera quantities and outcome measurements were not provided.",
-      fr: "L’intervention décrite a couvert les équipements de sécurité, la gestion du réseau interne et la connexion Internet. Le nombre de caméras et les mesures de résultat n’ont pas été communiqués.",
     },
     skills: {
       en: ["Security system installation and maintenance", "Network administration", "Internet connectivity"],

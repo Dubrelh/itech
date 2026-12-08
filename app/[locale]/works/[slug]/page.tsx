@@ -23,8 +23,7 @@ const pageCopy = {
     relatedServices: "Related services",
     nextProject: "Next project",
     skills: "Work included",
-    yearPending: "Year to be confirmed",
-    project: "Project",
+    client: "Client",
   },
   fr: {
     home: "Accueil",
@@ -36,8 +35,7 @@ const pageCopy = {
     relatedServices: "Services associés",
     nextProject: "Projet suivant",
     skills: "Interventions réalisées",
-    yearPending: "Année à confirmer",
-    project: "Projet",
+    client: "Client",
   },
 } as const;
 
@@ -136,7 +134,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <header className="max-w-4xl">
           <p className="font-mono text-label-sm uppercase text-primary-40">
-            {domain?.shortTitle[locale] ?? copy.project}
+          {domain?.shortTitle[locale] ?? copy.client}
           </p>
           <h1 className="mt-gutter-sm font-display text-display-lg-mobile lg:text-display-lg">
             {project.title[locale]}
@@ -144,34 +142,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <p className="mt-gutter-md text-body-lg text-light-on-surface-variant">
             {project.summary[locale]}
           </p>
-          <dl className="mt-gutter-lg grid gap-gutter-md border-y border-warm-grey-border py-gutter-md sm:grid-cols-2">
+          <dl className="mt-gutter-lg grid gap-gutter-md border-y border-warm-grey-border py-gutter-md">
             <div>
               <dt className="font-mono text-label-sm uppercase text-warm-grey-muted">
-                {copy.project}
+                {copy.client}
               </dt>
               <dd className="mt-1 font-headline text-title-md">{project.client[locale]}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-label-sm uppercase text-warm-grey-muted">
-                {locale === "fr" ? "Année" : "Year"}
-              </dt>
-              <dd className="mt-1 font-headline text-title-md">
-                {project.year[locale] === "Year to be confirmed" ||
-                project.year[locale] === "Année à confirmer"
-                  ? copy.yearPending
-                  : project.year[locale]}
-              </dd>
             </div>
           </dl>
         </header>
 
-        <dl className="mt-section grid gap-gutter-xl border-t border-warm-grey-border pt-gutter-xl md:grid-cols-3">
+        <dl className={`mt-section grid gap-gutter-xl border-t border-warm-grey-border pt-gutter-xl ${project.result ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {(
             [
               [copy.challenge, project.challenge[locale]],
               [copy.solution, project.solution[locale]],
-              [copy.result, project.result[locale]],
-            ] as const
+              ...(project.result
+                ? [[copy.result, project.result[locale]] as const]
+                : []),
+            ]
           ).map(([heading, content]) => (
             <div key={heading}>
               <dt className="font-headline text-title-lg">{heading}</dt>

@@ -1,232 +1,59 @@
 ROLE
-You are a senior Next.js engineer, UX writer and motion designer working in this repository (the i-tech website, deployed at https://itech-ivory.vercel.app/). You are in agent mode: you may read the whole repo, create and edit files, and run terminal commands (lint, type-check, build).
+You are a senior Next.js engineer and UI designer working in this repo (the i-tech website, live at https://itech-ivory.vercel.app/fr). Work in agent mode: inspect the repo first (router type, styling system, animation library, existing carousel code, data files such as /data/domains, /data/services, /data/projects, message files FR/EN), follow existing conventions, run lint + type-check + build after each task, then report changed files and how to test on desktop AND mobile.
+Rules: never invent facts, figures or images. Use only real photos already in the repo (e.g. /public/images/projet/*) and data already in the data files. Where a real image or text is missing, build a clean brand-styled graphic panel (SVG/CSS in white, #34C1FA, black, greys) and add a TODO(content) comment.
+Brand: white + #34C1FA accent, black and greys secondary. Pure soft design, generous whitespace, 0px border radius by default with 18px on selected media/cards. Motion: smooth and simple, only transform / opacity / clip-path, shared easing [0.22, 1, 0.36, 1], reveal once, respect prefers-reduced-motion. Philosophy: "Comprendre avant de construire" / "Understand before building". Mobile first: most visitors use mid-range Android phones on mobile data in Cameroon, so keep it light and fluid. All copy in FR and EN message files.
 
-HOW TO WORK
-- First, inspect the repo: router type (App Router or Pages), TypeScript or JS, styling system (Tailwind / CSS modules), animation libraries already installed, i18n setup, data files. Follow existing conventions. Do not rewrite what already works.
-- Work phase by phase in the order below. After each phase: run lint + type-check + build, fix errors, then give me a short report (changed files, how to test on desktop and mobile).
-- NEVER invent facts, figures, clients, certifications, prices, testimonials or team members. Where real data is missing, write a clearly marked placeholder: add a code comment "TODO(content): ..." and, for user-facing text, use neutral wording that is true without the missing fact. At the very end, give me one checklist of all TODO(content) items.
-- Ask me a question only if you are truly blocked. Otherwise make a sensible decision and note it in the report.
+SHARED CAROUSEL FOUNDATION (build once, reuse in tasks 1 and 2)
+- Create /components/ui/Carousel with: CSS scroll-snap based track (no heavy library; use embla-carousel only if already installed), swipe on touch, arrow buttons on desktop, dots with an animated progress ring/bar for the active slide, keyboard arrows, optional autoplay.
+- Accessibility: aria-roledescription="carousel", each slide role="group" with aria-label "n of N", a visible pause/play button when autoplay is on, autoplay stops on hover, focus, touch and when the tab is hidden, and is fully disabled with prefers-reduced-motion.
+- Performance: only the first slide image uses priority; the others are lazy; every image uses next/image with correct width/height and `sizes` (never serve 3840px images to mobile); slide transitions use transform/opacity only; pause autoplay when the carousel is off-screen (IntersectionObserver).
 
-COMPANY CONTEXT
-- Legal name: "i-tech services SARL". Short brand name: "i-tech". Use ONLY these two forms everywhere (the site currently mixes ITECH, I-TECH, ITECH SERVICES).
-- Headquarters: 4730 Immeuble TAYOU, Douala, Cameroon. Phone: +237 659 597 891. Email: contact@itechservices.cm (use this single email domain everywhere). Online store: https://www.shopitech.cm/
-- Positioning: accessible, reliable, tailored IT and digital solutions for businesses and individuals in Cameroon, adapted to each customer's needs and budget.
-- PHILOSOPHY (core idea of the whole site): "Understand before building." (FR: "Comprendre avant de construire.") Every solution starts with listening, assessing and planning. This sentence must appear on the About page (large statement), in the home intro, in the process section, in the footer tagline, and in every service detail page.
-- Four service domains (single source of truth, see Phase 1):
-  A. IT Infrastructure, Hardware & Security
-  B. Software Engineering & Web Platforms
-  C. Digital Presence & Community Management
-  D. Graphic Design & Brand Identity
+TASK 1 - HERO BANNER CAROUSEL (keep the existing H1, paragraph and the two CTA buttons; change only the background media)
+- Replace the static banner image with a carousel of 4 to 6 slides presenting the different types of installation i-tech does. Use ONLY real photos from the project data, for example: CCTV installation (The Yard photos), biometric access control (Port Autonome de Douala), network maintenance (ICE / ARKAYS), building-facade camera installation (SCI SISSO), security equipment on a building (Color Ceramica), multi-camera supervision screen. Pull the images and labels from /data/projects so nothing is duplicated.
+- Each slide shows a small caption chip at the bottom-left of the banner (domain letter + label, e.g. "A · Vidéosurveillance", "A · Contrôle d'accès", "A · Réseau et connectivité") and the chip links to the matching service page. If real photos exist for other domains, add them; otherwise do not add fake slides.
+- REDUCE THE IMAGE OPACITY: render the slide image at reduced opacity over the white page background using a CSS variable --hero-image-opacity (default 0.35 on desktop, 0.3 on mobile), plus a soft white-to-transparent gradient behind the text zone so the title, paragraph and buttons keep WCAG AA contrast. Keep it easy to tweak in one place. Optionally add a very subtle scale 1.06 to 1 on the active slide (transform only, 8s, ease-out).
+- Transition between slides: crossfade, 0.8s, same easing. Autoplay every 6s with the shared controls (dots + progress, pause button). The text content of the banner does not move or re-animate when the slides change.
+- Mobile: the banner height uses svh/dvh, the caption chip and dots stay above the sticky bottom bar (if present) and respect safe-area insets, the text stays readable, swipe works.
 
-BRAND & DESIGN RULES (apply to everything you build)
-- Colors: white #FFFFFF and accent #34C1FA; secondary black #0A0A0A and greys (#F4F5F6, #D9DCDF, #6B7075). Cyan is the only accent. Cyan text only on black or at large sizes (contrast).
-- Shapes: 0px border radius by default; 18px radius only on selected cards and media containers to create contrast.
-- Style: "pure soft design", generous whitespace, strong control of space, oversized elegant typography, thin 1px light borders, no heavy shadows. Inspired by clay.global (calm, airy) and resn.co.nz (immersive work presentation).
-- Motion: smooth and SIMPLE. Only animate transform, opacity and clip-path. One shared easing [0.22, 1, 0.36, 1]. Duration tokens: fast 0.3s, base 0.6s, slow 1s. Reveal once when entering the viewport. Respect prefers-reduced-motion (fall back to simple opacity fades). Disable parallax, magnetic buttons and custom cursor on touch devices.
-- Each service domain has its own visual pattern (same brand system, different feeling):
-  A = technical blueprint: fine grid lines, network node diagram.
-  B = code/browser mockups, monospaced accents (neutral content, no fake numbers or URLs).
-  C = social feed mosaic, phone mockups.
-  D = museum gallery: framed visuals, captions, wide spacing, quiet.
+TASK 2 - INTRODUCTION MESSAGES CAROUSEL (replaces the current philosophy intro block just under the banner)
+- A full-width carousel (about 70svh on mobile, 60vh on desktop, max 640px) with 4 slides. Each slide = one real photo as background (reduced opacity or a cyan/black tint treatment so text is readable, 18px radius on the image container only on desktop) + an INTRODUCTION BLOCK placed on top: a white block with 0px corners (blurred white background on mobile), containing a small uppercase label with the slide number (01 / 04), a large title, 1-2 lines of text, and a text link. The block animates in per slide (mask slide-up for the title, fade for the text) when the slide becomes active.
+- Slide content (FR | EN), using only wording already used on the site:
+  1. "Comprendre avant de construire." | "Understand before building." Text: "Chaque solution i-tech commence par l'écoute, l'analyse et la planification." | "Every i-tech solution starts with listening, assessing and planning." Link: "À propos de nous" -> /about.
+  2. "Du câble dans le mur à la plateforme à l'écran." | "From the cable in the wall to the platform on the screen." Text: "Infrastructure, logiciel, présence digitale et identité de marque : une seule équipe." | "Infrastructure, software, digital presence and brand identity: one team." Link: "Découvrir nos services" -> /services.
+  3. "Adapté à votre activité et à votre budget." | "Tailored to your activity and your budget." Text: "Nous recommandons un périmètre et des options qui ont du sens pour vous." | "We recommend a scope and options that make sense for you." Link: "Évaluation des besoins" -> /services/it-infrastructure/it-needs-assessment.
+  4. "Des équipements sélectionnés, un support à vos côtés." | "Selected equipment, support by your side." Text: "Matériel choisi selon l'usage prévu, avec installation, maintenance et suivi." | "Equipment chosen for its intended use, with installation, maintenance and follow-up." Link: "Voir nos réalisations" -> /works.
+- Use real project photos for the backgrounds (different from the hero's first image when possible). No fake photos.
 
-==================================================
-PHASE 1 - CONSISTENCY FIXES AND DATA FOUNDATION
-==================================================
-1. Create typed data files (single source of truth) and use them everywhere (home, services, footer, forms, sitemap):
-   - /data/domains.ts: id, letter (A-D), slug, short title, full title (exact titles above), description, tag, accent pattern name.
-   - /data/services.ts: see Phase 4 for the schema and the list.
-   - /data/clients.ts: real clients (Port Autonome de Douala, STE SHAMSA Distribution, MA-ES, Groupe ARKAYS / STE ICE, Dangote, CTE, plus the 5th client whose logo is "partner-logo-5.webp" and whose name is missing: TODO(content)). Fields: name, logo, domainTags, description (specific, short; placeholder if unknown).
-   - /data/partners.ts: technology/equipment brands Dahua, Hikvision, SinoTrack, TP-Link, Tenda (these are suppliers/partners, NOT clients).
-   - /data/projects.ts: real projects only. Remove the fictional ones (CEMAC Pay, Yaoundé Energy / Equatorial Solar Group, and re-check "Douala Port Fiber Hub"). Fields: slug, title, client, domain, serviceSlugs, year, summary, challenge, solution, result, skills, images, optional link. Use TODO(content) placeholders; hide any project that has no real content.
-2. Remove unverifiable or contradictory claims: the "99.9%" and "99.95%" SLA values, "REACH +210%", the fake API URL "api.itech-services.cm/v2", wording like "lead architects", "enterprise portals", "executive digital growth", "motion assets". In domain B keep a code-style visual but neutral (stack: Next.js, TypeScript, SEO) with no invented numbers or URLs.
-3. Stats counters currently render "0+" in the server HTML. Render the real final value on the server and animate from 0 only on the client when visible. Real values are TODO(content) until I provide them (years of experience, clients served, solutions deployed).
-4. Clients page: split into "Our clients" and "Brands & technology partners". Fix alt texts (company name, never "Logo client").
-5. Marquee duplicates must be aria-hidden.
-6. Replace the generic "Subscribe" label by contextual labels per service ("Request this service", "Get a quote", "Book an assessment"). Every CTA opens the pre-filled request form (see Phase 4).
-7. Footer: logo, tagline "Understand before building.", address, phone, email, social links (TODO(content) handles), link to the online store, domain links, legal links, language switch.
+TASK 3 - FOUR PILLARS AS SERVICE CARDS
+- Rebuild the "Quatre piliers, une seule méthode." section with one card per domain (A, B, C, D), data from /data/domains + /data/services. Each card, top to bottom:
+  1. Image area (aspect 4:3, 18px radius inside the card): A = real photo (equipment/camera installation), B = clean browser/code mockup built in CSS/SVG showing the site's own stack (Next.js, TypeScript, SEO) with no invented numbers, C = social-feed mosaic graphic in SVG, D = framed brand panel (logo, color palette, typography specimen) as a museum-style frame. Replace with real images later (TODO(content)).
+  2. Tag row: domain letter + number (A / 01) in small uppercase.
+  3. Title (full domain title).
+  4. Start of the description: 2 to 3 lines, clamped with line-clamp, ending with an ellipsis.
+  5. Secondary button "En savoir plus" (outlined black, 0px corners, arrow icon) -> /services#domain-x (use the correct domain anchor).
+  6. At the very bottom, a full-width primary button "Souscrire" / "Subscribe" (cyan background, black text, 0px corners) that opens the request modal pre-filled with the domain and a service select limited to that domain's services.
+- Cards must have equal height with the buttons aligned at the bottom (flex column, mt-auto). Card: white, 0px corners, 1px light grey border; hover (desktop only): border turns cyan, image scales to 1.04, a cyan fill sweeps under the "Souscrire" button.
+- Layout: desktop >= 1280px = 4 columns; 768-1279px = 2x2 grid; mobile = horizontal scroll-snap carousel using the shared Carousel (card width about 82vw so the next card peeks, dots below). Staggered reveal on entering the viewport. Keep the section title and subtitle.
+- Reuse this same card component on /services if useful, and make sure the "Souscrire" action reuses the existing request form component (no duplicate form logic).
 
-==================================================
-PHASE 2 - I18N AND SEO
-==================================================
-- Real i18n with EN and FR. If no i18n library exists, set up next-intl (or the best fit for this router) with locale segments. All copy lives in message files with identical structure in EN and FR. Default locale: FR (Cameroon audience), with a visible EN/FR switch.
-- Unique title, description, canonical, Open Graph and Twitter card for every page, in the page language, using the Next.js metadata API. hreflang for EN/FR. (Today every page has the same French title and description.)
-- Works must become real routes: /works (list) and /works/[slug] (case study) with generateStaticParams. Remove the "?project=" query approach.
-- Services detail routes: /services/[domain]/[service] (see Phase 4) with generateStaticParams and generateMetadata.
-- Ensure /works and /contact render their content on the server (not only on the client). Check with view-source.
-- JSON-LD: Organization + LocalBusiness (Douala address, phone, email), Service for each service, FAQPage for FAQ blocks, BreadcrumbList.
-- sitemap.xml and robots.txt generated from the data files; favicon set; next/image with correct sizes and alt texts; exactly one h1 per page; descriptive link texts.
-
-==================================================
-PHASE 3 - HOME PAGE BODY (everything BELOW the hero banner; do not change the hero)
-==================================================
-The current body is too short. Rebuild it as a rich, credible, scroll-driven story. Sections in this order, each in /components/home/*, using the copy below (stored in the EN and FR message files). Keep the existing "Selected works" and "four pillars" ideas but expand them.
-
-S1. INTRO STATEMENT (oversized text, word-by-word reveal, link "About us")
-EN: "Understand before building. From the cable in the wall to the platform on the screen, every i-tech solution starts with listening, assessing and planning, so that what we deliver fits your activity and your budget."
-FR: "Comprendre avant de construire. Du câble dans le mur à la plateforme à l'écran, chaque solution i-tech commence par l'écoute, l'analyse et la planification, pour que ce que nous livrons corresponde à votre activité et à votre budget."
-
-S2. TRUSTED BY (slow infinite marquee of real client logos from clients.ts, grayscale to color on hover, link "See all clients")
-EN title: "They trust us." FR: "Ils nous font confiance."
-
-S3. FOUR PILLARS (cards 01-04 using domains.ts)
-EN title: "Four pillars, one method." Subtitle: "From physical connectivity to software and brand identity, one team, one standard." FR: "Quatre piliers, une seule méthode." / "De la connectivité physique aux logiciels et à l'identité de marque, une seule équipe, un même niveau d'exigence."
-Each card: number, full domain title, 2-line description, 4 sub-service chips (from services.ts), contextual CTA linking to the domain section of /services, and the domain's own visual pattern. Staggered reveal. On mobile: swipeable carousel with scroll-snap.
-
-S4. SELECTED WORKS (resn-style)
-Large vertical list of 4-6 real projects: giant title, category + year on the right, thin separators. Desktop: hovering a row shows a large image preview that follows the cursor with smooth lerp and the row turns cyan. Mobile: tap expands the row inline (image, tags, "View project") using clip-path/opacity. Link "View all works". EN title: "Selected works." FR: "Réalisations choisies."
-
-S5. WHY I-TECH (bento grid mixing 0px and 18px corners; first big card = philosophy)
-EN title: "Why choose i-tech."
-- Big card: "Understanding first. We assess your real needs before proposing anything, so you only pay for what makes sense."
-- "Qualified installations. Work carried out by qualified technicians, to professional standards." (TODO(content): confirm any certification claim before using the word "certified".)
-- "Responsive support. Technical support available to resolve incidents efficiently."
-- "Quality equipment. Carefully selected equipment for performance and durability."
-- "Tailored solutions. Services adapted to each customer's needs and budget."
-FR title: "Pourquoi choisir i-tech."
-- "Comprendre d'abord. Nous analysons vos besoins réels avant de proposer quoi que ce soit, pour que vous ne payiez que ce qui a du sens."
-- "Installations qualifiées. Travaux réalisés par des techniciens qualifiés, selon les standards professionnels."
-- "Support réactif. Un support technique disponible pour résoudre les incidents efficacement."
-- "Équipements de qualité. Des équipements soigneusement sélectionnés pour leur performance et leur durabilité."
-- "Solutions sur mesure. Des services adaptés aux besoins et au budget de chaque client."
-
-S6. OUR PROCESS (desktop: sticky/pinned scroll sequence with a cyan progress line; mobile: vertical timeline)
-EN title: "Our method: understand, then build."
-01 Understand - "We discuss your requirements and assess your equipment, network or security needs."
-02 Recommend - "We propose a solution adapted to your objectives and budget."
-03 Build - "We install and configure the selected equipment and systems."
-04 Support - "We help you maintain your IT equipment and network over time."
-FR title: "Notre méthode : comprendre, puis construire."
-01 Comprendre - "Nous échangeons sur vos besoins et évaluons vos équipements, votre réseau ou vos besoins de sécurité."
-02 Recommander - "Nous proposons une solution adaptée à vos objectifs et à votre budget."
-03 Construire - "Nous installons et configurons les équipements et systèmes choisis."
-04 Accompagner - "Nous vous aidons à maintenir vos équipements informatiques et votre réseau dans le temps."
-
-S7. EQUIPMENT & PARTNER BRANDS
-EN title: "Equipment you can rely on." Text: "We supply and install networking gear, computers and peripherals, radio equipment and security solutions from trusted brands." Brand logos from partners.ts in a clean grid; 4 category tiles (Network equipment, Computers & peripherals, Radio equipment, Security solutions) with real photos; button "Visit the online store" -> https://www.shopitech.cm/.
-FR title: "Des équipements fiables." Text: "Nous fournissons et installons du matériel réseau, des ordinateurs et périphériques, des équipements radio et des solutions de sécurité de marques reconnues." Button "Visiter la boutique en ligne".
-
-S8. NUMBERS (3-4 counters, real values TODO(content), SSR-safe, count-up on view)
-Labels EN: Years of experience / Clients served / Solutions deployed. FR: Années d'expérience / Clients accompagnés / Solutions déployées.
-
-S9. TESTIMONIALS (fade carousel; quote, name, role, company). Real quotes only. If none exist yet, build the component with TODO(content) and do not render the section.
-
-S10. COVERAGE & LOCATION
-EN: "Based in Douala, serving businesses and individuals across Cameroon." FR: "Basés à Douala, nous accompagnons entreprises et particuliers partout au Cameroun." Minimal map or illustrated Cameroon map; address and phone; intervention cities TODO(content).
-
-S11. FAQ (accordion with smooth height animation using the grid-template-rows 0fr to 1fr technique; FAQPage JSON-LD)
-1. Do you work with individuals as well as companies? EN: "Yes. We support both businesses and individuals, with services adapted to each need and budget." FR: "Oui. Nous accompagnons les entreprises comme les particuliers, avec des services adaptés à chaque besoin et à chaque budget."
-2. Can you install CCTV and alarm systems? EN: "Yes. We design and install CCTV and alarm systems, always starting with an assessment of your premises." FR: "Oui. Nous concevons et installons des systèmes de vidéosurveillance et d'alarme, toujours après une analyse de vos locaux."
-3. Do you maintain existing networks and equipment? EN: "Yes. We administer and maintain networks and IT equipment to keep them running reliably." FR: "Oui. Nous assurons l'administration et la maintenance des réseaux et des équipements informatiques."
-4. How is a project priced? EN: "Every solution is recommended according to your objectives and budget. Contact us and we will prepare a quote after understanding your needs." (TODO(content): add pricing details if wanted.) FR: "Chaque solution est proposée selon vos objectifs et votre budget. Contactez-nous : nous préparons un devis après avoir compris vos besoins."
-5. Where do you work? EN: "Our headquarters are in Douala and we serve clients across Cameroon." (TODO(content): confirm cities.) FR: "Notre siège est à Douala et nous servons des clients dans tout le Cameroun."
-6. Can I buy equipment online? EN: "Yes, through our online store shopitech.cm." FR: "Oui, via notre boutique en ligne shopitech.cm."
-7. Do you offer support after installation? EN: "Yes. Support and maintenance are part of our method." FR: "Oui. Le support et la maintenance font partie de notre méthode."
-
-S12. FINAL CTA (full black section; oversized "Let's talk." / "Parlons-en." link with animated arrow; compact quick-contact form: name, phone, service select, message; WhatsApp button; reuse the same form component and endpoint as the contact page)
-
-==================================================
-PHASE 4 - DEDICATED SERVICE DETAIL PAGES
-==================================================
-Goal: every service gets its own page that tells the visitor WHY CHOOSE i-tech FOR THIS SERVICE, in the site's design style and the domain's visual pattern.
-
-Routes: /services (overview, one section per domain, each service is a card linking to its page) and /services/[domain]/[service]. Domain slugs: it-infrastructure, software-web, digital-presence, brand-design.
-
-Schema in /data/services.ts (typed, fully i18n-ready via message keys or EN/FR fields):
-  slug, domainSlug, order, icon, title, oneLiner (the promise), forWhom (3 short bullets), whatYouGet (4-6 deliverables), process (4 steps, step 1 is always "Understand" with a service-specific question list), whyUs (4 reasons, see rules), brands (optional, e.g. Hikvision/Dahua), relatedProjectSlugs, faq (3-4 Q&A), relatedServiceSlugs (2-3), ctaLabel, ctaType ("quote" | "assessment" | "request").
-
-Services to create (21):
-A. it-infrastructure:
- 1 it-needs-assessment (NEW: add it, it was in the original offer and embodies our philosophy: auditing, consulting, strategic guidance)
- 2 it-equipment-sales-maintenance
- 3 cctv-alarm-systems
- 4 access-control
- 5 network-design-administration (includes installation/configuration of switches, routers, access points)
- 6 structured-cabling
- 7 gps-tracking
- 8 inter-site-connectivity
- 9 internet-packages (urban and rural, radio equipment)
- 10 online-hardware-store (links out to https://www.shopitech.cm/, detail page explains product categories)
-B. software-web:
- 11 software-design-development
- 12 needs-analysis-architecture
- 13 software-maintenance-support
- 14 seo-digital-visibility
-C. digital-presence:
- 15 social-media-pages
- 16 content-creation
- 17 community-management
-D. brand-design:
- 18 brand-guidelines
- 19 logo-design
- 20 brand-image
- 21 marketing-visuals
-
-PAGE TEMPLATE (components in /components/services/*), in this order:
-1. Hero: breadcrumb (Services > Domain > Service), domain letter + number, giant title, one-line promise, primary CTA (opens pre-filled request form) and secondary link "Talk to us". Background uses the domain's visual pattern. Line-by-line heading reveal.
-2. Philosophy band: "Understand before building." with 2 lines explaining what understanding means for THIS service (service-specific, e.g. for CCTV: "We walk your site, identify blind spots and risks, then design the system.").
-3. Who it's for + What you get: two columns; deliverables as a numbered list with staggered reveal.
-4. How we do it: the 4-step process (Understand, Recommend, Build, Support) adapted to the service, step 1 expanded with the questions we ask the client.
-5. WHY CHOOSE i-tech FOR THIS SERVICE (the key section, large and prominent): 4 reason cards in a bento layout (mix of 0px and 18px corners). Rules for the content:
-   - Reason 1 is always about understanding first, written specifically for this service.
-   - Reasons 2-4 are service-specific and must be true based on known facts: qualified technicians and professional standards; responsive technical support; carefully selected equipment; solutions adapted to needs and budget; long-term support and maintenance; proximity (Douala HQ, serving Cameroon); one team covering infrastructure, software, digital presence and brand (useful for cross-service benefits).
-   - No numbers, guarantees, certifications, delays or prices unless provided. Add TODO(content) where a real proof point (project, figure, certification, warranty) would strengthen the reason.
-   - Each reason: short title, 2-sentence explanation, and where available a "proof" slot (project link or client logo) that stays hidden until real data exists.
-6. Brands & tools (when relevant): logos from partners.ts for A services; stack chips for B; platforms for C (TODO content); tools for D (TODO content).
-7. Related work: projects from projects.ts whose serviceSlugs include this service; hide the block if there are none.
-8. FAQ: 3-4 service-specific questions, accordion, FAQPage JSON-LD.
-9. Related services: 2-3 cards.
-10. Final CTA: black section with the request form pre-filled (service + domain) and WhatsApp button.
-Desktop: a sticky side panel with the CTA and quick facts. Mobile: a sticky bottom bar with the CTA button (respect safe-area insets). Previous/next service navigation at the bottom.
-
-SERVICE-SPECIFIC ANGLES FOR THE "WHY US" CONTENT (use these as the thematic basis; write the actual EN/FR copy in a benefit-oriented, concrete, truthful way; keep each reason to 2 sentences):
-- it-needs-assessment: independent view before spending; clear written recommendations; priorities matched to budget; avoids buying the wrong equipment.
-- it-equipment-sales-maintenance: one partner from purchase to maintenance; selected reliable equipment; quick incident handling; advice matched to usage and budget.
-- cctv-alarm-systems: site walk-through before design; coverage without blind spots; equipment from recognised brands (Hikvision, Dahua); installation plus ongoing support.
-- access-control: access rules designed around your organisation; combines with CCTV/alarms for a coherent security setup; clean installation; support.
-- network-design-administration: scalable design for current and future needs; correct configuration of switches, routers, access points; monitoring and upkeep for maximum uptime; wired and wireless expertise.
-- structured-cabling: organised, labelled, standards-based installation; better speed and reliability; easier future upgrades; neat professional finishing.
-- gps-tracking: tracking solution chosen for your vehicles or equipment; reliable device brands (SinoTrack); setup and onboarding; support when you need it.
-- inter-site-connectivity: secure and fast link between sites; wired or wireless chosen by the terrain and budget; one provider for the whole link; ongoing monitoring.
-- internet-packages: packages for urban and rural areas; radio equipment expertise; professional installation; local support.
-- online-hardware-store: curated catalogue (network, computers and peripherals, radio, security); advice from the technicians who install it; easy purchase online.
-- software-design-development: requirements and architecture before code; modern stack (Next.js, TypeScript); built for speed, security and SEO; maintainable and documented.
-- needs-analysis-architecture: turn vague ideas into clear specs; reduce risk and cost before development; architecture that can grow.
-- software-maintenance-support: bug fixing, updates, performance and scaling handled by the team that built it; predictable support.
-- seo-digital-visibility: technical and on-page SEO built into the code; structured data, speed, content structure; made for the Cameroonian market and bilingual audiences.
-- social-media-pages: setup and optimisation aligned with your brand; consistent presence; clear goals before posting.
-- content-creation: editorial plan based on your audience; posts, copy and visuals produced in one place; consistent brand voice, bilingual when needed.
-- community-management: daily engagement, moderation and inquiry handling; faster responses to customers; steady audience growth.
-- brand-guidelines: understanding your business and audience first; clear rules for colors, typography and usage; consistency across print and digital.
-- logo-design: concept rooted in your identity; versatile files for all uses; designed to last.
-- brand-image: cohesive positioning across all touchpoints; visuals that match your market; one team to carry it from identity to digital.
-- marketing-visuals: banners, print and digital collateral aligned with your brand; fast delivery workflow; ready-to-use formats.
-
-REQUEST FORM (shared component used on home, contact, services and detail pages)
-Fields: name, phone/WhatsApp, email, service (select, pre-filled with the current service and domain), message, optional budget range. Validation (zod or equivalent), honeypot anti-spam, loading/success/error states, accessible labels, and a server action or API route that sends the email to contact@itechservices.cm (use the existing mail setup if any; otherwise implement with Resend or Nodemailer and read credentials from environment variables, never hard-code secrets). Open it in a modal from CTAs and inline in the final CTA sections.
-
-==================================================
-PHASE 5 - OTHER PAGES
-==================================================
-- Works: filter tabs by domain with animated layout change; resn-style list; case-study template at /works/[slug]: full-bleed hero reveal, client, year, link to the live product or a representation, gallery (alternating full-width and 18px-rounded images with clip-path wipes), skills and tools used, challenge / solution / result, link to the related service pages, "Next project" giant link.
-- Clients: alternating rows (logo + name on one side, what we did for them on the other), filters by domain, a CTA, then the "Brands & technology partners" grid.
-- Services (overview): one section per domain with its own visual pattern; each service is a card (mix of 0px and 18px corners) with title, one-liner and a link to its detail page plus a contextual CTA; add the "How we work" mini-process and a short FAQ; keep the "Products & equipment" section with real images and the link to the store.
-- About: sections = philosophy (huge statement "Understand before building." with a short explanation), vision, team (photo, name, role, skills; TODO(content)), values (Excellence, Trust, Innovation, Proximity; keep current copy), method (4 steps), location with embedded map (keep the existing map), then CTA. Keep the existing story text.
-- Contact: server-rendered page, the shared request form, address, phone, email, WhatsApp button, opening hours (TODO(content)), map, response-time promise (TODO(content)).
-
-==================================================
-PHASE 6 - MOTION SYSTEM, MOBILE AND MENU
-==================================================
-1. Create /lib/motion with tokens (easing, durations, stagger, viewport options) and reusable components: Reveal (fade + 24px slide-up), TextReveal (line-by-line mask slide-up), ImageReveal (clip-path wipe + scale 1.1 to 1), Stagger, Magnetic (desktop only), and a SmoothScroll provider (Lenis, mounted once in the root layout, disabled for reduced motion). Use "motion" (framer-motion) if already installed; do not add GSAP unless necessary. Audit existing animations and migrate them to these shared pieces.
-2. Global interactions: button fill sweep from the left on hover (0px corners) and tap scale 0.97; animated cyan underline on links; custom cursor on (hover: hover) and (pointer: fine) only, circle growing with "View" on projects and "Request" on service cards; page transition = short cyan panel wipe (under 0.8s, compatible with the router, e.g. template.tsx in App Router); 2px cyan scroll-progress bar; sticky header that hides on scroll down and reappears on scroll up, with a blurred white background after the hero.
-3. Mobile: fluid typography with clamp(), no horizontal overflow, 44px minimum tap targets, 100dvh instead of 100vh, env(safe-area-inset-*), next/image with proper sizes (priority only for the hero), swipeable carousels with scroll-snap, lighter and shorter reveals.
-4. ORIGINAL MOBILE MENU (signature element): full-screen. A square 0px button top-right whose two-line icon morphs smoothly into an X. On open, a #34C1FA panel expands from the button with a clip-path circle() reveal, immediately followed by the main white panel (or black) revealing behind it, about 0.7s with the signature easing; closing is the reverse and slightly faster. Content: very large links Works, Clients, Services, About, Contact, each with a small numbered label 01-05 and staggered mask slide-up; active page marked by a cyan dot; tapped link shifts 12px right and turns cyan. Bottom area fading in last: "Start a project" cyan button (0px), phone, email, EN/FR switch, social links, and one small 18px-rounded card with the tagline "Understand before building." Behavior: lock body scroll and pause Lenis while open, focus trap, close on Escape / link tap / route change, restore focus to the button, aria-expanded, aria-controls, role="dialog", aria-modal; swipe down or right to close.
-5. Animations to add or verify per page: hero text reveals (do not alter hero layout), staggered cards, clip-path image reveals, count-up numbers, pinned process section, accordion animations, service detail hero and "why choose us" bento with staggered reveal, page transitions between service pages and a smooth previous/next navigation.
+TASK 4 - REDESIGN OF THE "POURQUOI CHOISIR i-TECH" BLOCKS (home page, and the same component reused on every service detail page)
+- Build one reusable component <WhyChoose reasons={...} /> and replace the current grid of equal boxes.
+- Desktop layout (12-column grid): LEFT column (5 cols, sticky while the section scrolls): eyebrow "03 - Pourquoi i-tech", big title "Pourquoi choisir i-tech.", and below it a black block (0px corners) with the philosophy "Comprendre avant de construire." in large white type with a thin cyan accent line, and a cyan "Démarrer un projet" button. RIGHT column (7 cols): the 4 reasons as large stacked rows (not boxes): each row has a big outlined numeral (01-04, 1px cyan stroke, 64-96px), a line icon in a 0px-corner square with a thin border, the title, a 2-sentence text, and a "proof" chip (see below). Rows are separated by 1px grey lines; on hover (desktop) a cyan line sweeps across the top border and the numeral fills with cyan. A vertical cyan progress line on the left of the rows grows as the user scrolls through them (transform scaleY only).
+- Mobile layout: no sticky column. The title and the black philosophy block come first, then the 4 reasons as a compact vertical list: numeral + icon on one line, title, text, proof chip below. Tap targets >= 44px, text >= 16px, generous spacing, one reveal per row (fade + 16px slide-up).
+- The 4 reasons (FR | EN), keep these texts (rewrite only if too long):
+  01 Comprendre d'abord | Understanding first: "Nous analysons vos besoins réels avant de proposer quoi que ce soit, pour que vous ne payiez que ce qui a du sens." Proof chip: "Évaluation des besoins informatiques" -> /services/it-infrastructure/it-needs-assessment.
+  02 Installations qualifiées | Qualified installations: "Les travaux sont réalisés par des techniciens qualifiés selon les standards professionnels." Proof chip: "48 caméras - The Yard" -> /works/the-yard-cctv-installation.
+  03 Support réactif | Responsive support: "Un support technique est disponible pour aider à résoudre efficacement les incidents." Proof chip: "Maintenance réseau - 5 structures ICE / ARKAYS" -> /works/ice-arkay-network-maintenance.
+  04 Équipements et solutions sur mesure | Selected equipment, tailored solutions: "Les équipements sont sélectionnés selon l'usage prévu, et les services adaptés aux besoins et au budget de chaque client." Proof chip: "Extension de 13 à 29 caméras - Naya Food" -> /works/naya-food-cctv-expansion. (This is 13 existing + 16 added; keep the wording "13 + 16 caméras" if you prefer exactness.)
+  Proof chips use ONLY facts already present in the projects data; they link to the real case study; a chip is hidden if its project data does not exist. On service detail pages the component receives service-specific reasons and service-specific proof chips (from the service's related projects) and never shows a chip without real data.
+- Do not use #34C1FA as text color on white (contrast about 2:1): use it for lines, numerals strokes, fills, icons and button backgrounds (with black text).
 
 QUALITY CHECKLIST (verify before finishing)
-- Lint, type-check and production build pass; no hydration warnings; no console errors.
-- 60fps on a mid-range Android phone; no layout shift; the menu opens without jank.
-- Accessibility: visible cyan focus states, reduced-motion support, correct semantics, sufficient contrast, keyboard navigation for menu, modal, accordion and carousels.
-- Every page has unique metadata; all routes appear in the sitemap; no broken links; EN and FR both complete.
-- Final deliverable: a short summary of what changed and the TODO(content) checklist (real projects, real numbers, 5th client name, testimonials, team, intervention cities, opening hours, social handles, certifications to confirm, pricing wording).
+- Lint, type-check, build pass; no hydration warnings; no console errors.
+- Mobile test widths 360, 390, 412, 768: no horizontal page scroll, swipe works in all carousels, nothing hidden behind sticky bars, safe-area insets respected, 100dvh/svh used instead of 100vh.
+- Performance: no image above its displayed size x 2, only the first banner image has priority, autoplay pauses off-screen and with reduced motion; Lighthouse mobile Performance and Accessibility reported before/after for the home page.
+- Text over images always meets WCAG AA contrast (check with the lowest-contrast slide).
+- All new copy exists in FR and EN message files with identical structure.
+- Final answer: summary of changes + list of assets or texts I still need to provide (real images for domains B, C, D cards, extra photos for the hero and intro carousels).
 
-START NOW with the repository inspection and a short plan, then execute Phase 1.
+START with the repo inspection and a short plan, then execute Task 1, then Tasks 2, 3 and 4 in order.

@@ -246,6 +246,138 @@
   opacity: 0.4;
 }
 
+:root {
+  --hero-image-opacity: 0.35;
+}
+
+.hero-carousel-image {
+  opacity: var(--hero-image-opacity);
+  transform: scale(1.06);
+}
+
+[aria-roledescription="slide"][aria-hidden="false"] .hero-carousel-image {
+  animation: heroImageSettle 8s ease-out forwards;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --hero-image-opacity: 0.30;
+  }
+}
+
+@keyframes heroImageSettle {
+  to {
+    transform: scale(1);
+  }
+}
+
+.carousel-progress-active {
+  animation-name: carouselProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  transform-origin: left;
+}
+
+@keyframes carouselProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.carousel-controls button,
+.carousel-controls [aria-label="Slide navigation"] button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.pillar-media {
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+
+.domain-card-subscribe {
+  isolation: isolate;
+}
+
+.domain-card-subscribe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0A0A0A;
+  transform: translateX(-101%);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why-row::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #34C1FA;
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why-row:hover::before {
+  width: 100%;
+}
+
+.why-row {
+  transition: background-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .domain-card {
+    transition: border-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .domain-card:hover {
+    border-color: #34C1FA;
+  }
+
+  .domain-card:hover .pillar-media {
+    transform: scale(1.02);
+  }
+
+  .pillar-media {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .domain-card:hover .domain-card-subscribe {
+    color: #FFFFFF;
+  }
+
+  .domain-card:hover .domain-card-subscribe::before {
+    transform: translateX(0);
+  }
+
+  .why-row:hover .why-number {
+    color: #34C1FA;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel-image {
+    animation: none;
+    transform: none;
+  }
+
+  .carousel-progress-active {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .domain-card-subscribe::before,
+  .why-row::before {
+    transition: none;
+  }
+}
+
 .hero-tech-overlay {
   background:
     linear-gradient(

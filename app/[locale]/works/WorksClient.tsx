@@ -17,6 +17,11 @@ export default function WorksClient() {
     filter === "all"
       ? PROJECTS
       : PROJECTS.filter((project) => project.domainKey === filter);
+  const availableTabs = t.works.tabs.filter(
+    (option) =>
+      option.key === "all" ||
+      PROJECTS.some((project) => project.domainKey === option.key),
+  );
 
   return (
     <main className="flex-1 bg-dark-surface text-dark-on-surface">
@@ -36,7 +41,7 @@ export default function WorksClient() {
           </Reveal>
 
           <div className="mt-gutter-xl flex flex-wrap gap-gutter-xs" role="group" aria-label={t.works.filterPrefix}>
-            {t.works.tabs.map((option) => (
+            {availableTabs.map((option) => (
               <button
                 key={option.key}
                 type="button"
@@ -87,7 +92,8 @@ export default function WorksClient() {
                       {project.title[lang]}
                     </h2>
                     <p className="mt-1 text-body-md text-dark-on-surface-variant">
-                      {project.client[lang]} · {project.domainLabel[lang]} · {project.year[lang]}
+                      {project.client[lang]} · {project.domainLabel[lang]}
+                      {project.year?.[lang] && ` · ${project.year[lang]}`}
                     </p>
                   </div>
                 </LocalizedLink>

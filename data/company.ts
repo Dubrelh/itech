@@ -16,24 +16,6 @@ export const COMPANY_CONTACT = {
   shopUrl: "https://www.shopitech.cm/",
 } as const;
 
-export const BUSINESS_METRICS = [
-  {
-    id: "experience",
-    value: null,
-    label: { en: "Years of experience", fr: "Années d’expérience" },
-  },
-  {
-    id: "clients",
-    value: null,
-    label: { en: "Clients served", fr: "Clients accompagnés" },
-  },
-  {
-    id: "solutions",
-    value: null,
-    label: { en: "Solutions deployed", fr: "Solutions déployées" },
-  },
-] as const;
-
 export const EXPERTISE_HIGHLIGHTS = [
   {
     title: { en: "Qualified installations", fr: "Installations qualifiées" },
@@ -65,6 +47,5 @@ export const EXPERTISE_HIGHLIGHTS = [
   },
 ] as const;
 
-// TODO(content): confirm real values for years of experience, clients served and solutions deployed.
 // TODO(content): provide opening hours and social account URLs before displaying them.
 // TODO(content): confirm any qualification or certification claims before adding proof points.

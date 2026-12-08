@@ -82,7 +82,7 @@ const messages: Record<Lang, HomeStoryMessages> = {
       "Tell us what you need. We will first understand your activity, objectives and budget.",
     requestButton: "Send a request",
     whatsapp: "Chat on WhatsApp",
-    noProjectDetails: "Project case studies are being prepared.",
+    noProjectDetails: "There are no projects to display right now.",
     reasons: [
       {
         title: "Understanding first",
@@ -197,7 +197,7 @@ const messages: Record<Lang, HomeStoryMessages> = {
       "Expliquez-nous votre besoin. Nous commencerons par comprendre votre activité, vos objectifs et votre budget.",
     requestButton: "Envoyer une demande",
     whatsapp: "Discuter sur WhatsApp",
-    noProjectDetails: "Les études de cas sont en préparation.",
+    noProjectDetails: "Aucune réalisation à afficher pour le moment.",
     reasons: [
       {
         title: "Comprendre d'abord",

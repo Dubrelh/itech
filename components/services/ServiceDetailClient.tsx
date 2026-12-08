@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { Icon } from "@/components/Icon";
 import { LocalizedLink } from "@/components/LocalizedLink";
 import { RequestForm } from "@/components/RequestForm";
+import { WhyChoose } from "@/components/WhyChoose";
 import { Reveal, Stagger, StaggerItem, TextReveal } from "@/components/motion";
 import { COMPANY_CONTACT } from "@/data/company";
 import { DOMAINS, type DomainDefinition } from "@/data/domains";
@@ -289,30 +290,11 @@ export function ServiceDetailClient({
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-page-margin-mobile py-section-mobile lg:px-page-margin lg:py-section">
-        <div className="mb-gutter-xl max-w-3xl">
-          <p className="font-mono text-label-sm uppercase text-primary-40">{domain.shortTitle[lang]}</p>
-          <h2 className="mt-2 font-display text-headline-lg-mobile lg:text-headline-lg">{words.why}</h2>
-        </div>
-        <Stagger className="grid gap-gutter-sm md:grid-cols-2">
-          {service.whyUs.map((reason, index) => (
-            <StaggerItem key={reason.title.en}>
-              <article className={`h-full border border-warm-grey-border p-gutter-md ${index === 0 ? "bg-dark-surface text-dark-on-surface md:col-span-2 lg:col-span-1" : "bg-light-surface-dim"} ${index === 2 ? "rounded-[18px]" : ""}`}>
-                <span className={`font-mono text-label-sm ${index === 0 ? "text-sky-cyan" : "text-primary-40"}`}>0{index + 1}</span>
-                <h3 className="mt-gutter-sm font-headline text-title-lg">{reason.title[lang]}</h3>
-                <p className={`mt-2 max-w-2xl text-body-md ${index === 0 ? "text-dark-on-surface-variant" : "text-light-on-surface-variant"}`}>
-                  {reason.description[lang]}
-                </p>
-                {reason.proof && (
-                  <LocalizedLink href={reason.proof.href} className="mt-gutter-sm inline-flex min-h-[44px] items-center font-label text-label-md text-sky-cyan">
-                    {reason.proof.label[lang]}
-                  </LocalizedLink>
-                )}
-              </article>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </section>
+      <WhyChoose
+        reasons={service.whyUs}
+        eyebrow={{ en: "03 - Why i-tech", fr: "03 - Pourquoi i-tech" }}
+        title={{ en: "Why choose i-tech.", fr: "Pourquoi choisir i-tech." }}
+      />
 
       {(associatedPartners.length > 0 || service.tools.length > 0) && (
         <section className="border-y border-warm-grey-border bg-light-surface-dim py-gutter-xl">

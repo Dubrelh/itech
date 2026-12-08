@@ -106,24 +106,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-warm-grey-border bg-light-surface-dim py-section-mobile lg:py-section">
-        <div className="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-          <Reveal>
-            <p className="font-mono text-label-sm uppercase text-primary-40">
-              {lang === "fr" ? "Notre équipe" : "Our team"}
-            </p>
-            <h2 className="mt-gutter-xs font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
-              {lang === "fr" ? "Les personnes derrière i-tech." : "The people behind i-tech."}
-            </h2>
-            <p className="mt-gutter-sm max-w-2xl text-body-md text-light-on-surface-variant">
-              {lang === "fr"
-                ? "Les profils de l’équipe seront présentés lorsque les noms, rôles, photos et compétences auront été confirmés."
-                : "Team profiles will be added once names, roles, photos and skills have been confirmed."}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
       {/* VALEURS */}
       <section className="bg-dark-surface text-dark-on-surface py-section-mobile lg:py-section border-b border-dark-outline">
         <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">

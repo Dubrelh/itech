@@ -43,13 +43,13 @@ export const revealVariants: Variants = {
 
 // Variantes mobiles : entree verticale plus marquee, sans debordement lateral.
 export const mobileRevealVariants: Variants = {
-  hidden: { opacity: 0, y: 32, scale: 0.98 },
+  hidden: { opacity: 0, y: 38, scale: 0.96 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
-      duration: 0.68,
+      duration: 0.72,
       ease: MOTION_EASE,
     },
   },
@@ -88,7 +88,7 @@ export const staggerItemVariants: Variants = {
 };
 
 export const mobileStaggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 28, scale: 0.97 },
+  hidden: { opacity: 0, y: 36, scale: 0.95 },
   visible: {
     opacity: 1,
     y: 0,

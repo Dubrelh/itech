@@ -76,13 +76,13 @@ const pageCopy = {
     en: {
       title: "Selected works",
       description:
-        "Browse verified project case studies from i-tech services SARL.",
+        "Browse documented project case studies from i-tech services SARL in Cameroon.",
       path: "/works",
     },
     fr: {
       title: "Réalisations",
       description:
-        "Parcourez les études de cas vérifiées de i-tech services SARL.",
+        "Découvrez les études de cas documentées d’i-tech services SARL au Cameroun.",
       path: "/works",
     },
   },

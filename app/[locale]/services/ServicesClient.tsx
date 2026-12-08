@@ -143,17 +143,13 @@ export default function ServicesPage() {
                           project.ts
                         </span>
                       </div>
-                      <div className="p-gutter-md font-mono text-label-sm text-light-on-surface space-y-1.5">
-                        <div>
-                          <span className="text-primary-40">const</span> stack = [
-                        </div>
-                        <div className="pl-4">
-                          <span className="text-primary-40">&apos;Next.js&apos;</span>,{" "}
-                          <span className="text-primary-40">&apos;TypeScript&apos;</span>,{" "}
-                          <span className="text-primary-40">&apos;SEO&apos;</span>]
-                        </div>
-                        <div>];</div>
-                      </div>
+                      <pre className="p-gutter-md font-mono text-label-sm text-light-on-surface">
+                        <code>
+                          <span className="text-primary-40">const</span> stack = [{"\n"}
+                          {"  "}&apos;Next.js&apos;, &apos;TypeScript&apos;, &apos;SEO&apos;{"\n"}
+                          ];
+                        </code>
+                      </pre>
                     </SlideReveal>
                   )}
 
@@ -163,20 +159,17 @@ export default function ServicesPage() {
                         <div className="flex items-center justify-between pb-2 border-b border-warm-grey-border">
                           <span className="font-headline text-title-md text-obsidian-black">i-tech</span>
                           <span className="bg-sky-cyan text-obsidian-black px-2 py-0.5 font-mono text-label-sm uppercase">
-                            {t.services.liveFeed}
+                            {t.services.domainCTitle}
                           </span>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           <div className="aspect-square bg-obsidian-black p-gutter-sm flex items-end">
                             <span className="font-display text-title-lg text-pure-white">i-tech</span>
                           </div>
-                          <div className="aspect-square bg-sky-cyan p-gutter-sm flex flex-col justify-between">
-                            <span className="font-mono text-label-sm uppercase text-obsidian-black">
-                              {t.services.reach}
-                            </span>
-                            <span className="font-display text-headline-md text-obsidian-black">
-                              {lang === "fr" ? "Votre contenu" : "Your content"}
-                            </span>
+                          <div className="aspect-square bg-sky-cyan p-gutter-sm flex flex-col justify-between" aria-hidden="true">
+                            <span className="h-2 w-2/3 bg-obsidian-black" />
+                            <span className="h-2 w-full bg-obsidian-black/40" />
+                            <span className="h-2 w-1/2 bg-obsidian-black/70" />
                           </div>
                         </div>
                       </div>
