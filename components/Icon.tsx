@@ -95,6 +95,12 @@ export function Icon({ name, className = "w-5 h-5" }: IconProps) {
           <path d="m3 7 9 6 9-6" />
         </svg>
       );
+    case "call":
+      return (
+        <svg {...common}>
+          <path d="M7.5 3.5h-3A1.5 1.5 0 0 0 3 5c0 8.84 7.16 16 16 16a1.5 1.5 0 0 0 1.5-1.5v-3l-4.5-2-2 2.5a13.6 13.6 0 0 1-7-7L9.5 8z" />
+        </svg>
+      );
     case "devices":
       return (
         <svg {...common}>

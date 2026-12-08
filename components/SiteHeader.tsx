@@ -2,7 +2,7 @@
 
 // Barre de navigation sticky : masque au scroll descendant, reapparait au scroll montant, flou subtil apres le hero
 import { useRef, useState } from "react";
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/components/LocalizedLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
@@ -55,11 +55,11 @@ export function SiteHeader() {
   });
 
   const navLinks = [
-    { href: "/works", label: t.nav.works, active: pathname.startsWith("/works") },
-    { href: "/clients", label: t.nav.clients, active: pathname.startsWith("/clients") },
-    { href: "/services", label: t.nav.services, active: pathname.startsWith("/services") },
-    { href: "/about", label: t.nav.about, active: pathname.startsWith("/about") },
-    { href: "/contact", label: t.nav.contact, active: pathname.startsWith("/contact") },
+    { href: "/works", label: t.nav.works, active: pathname.startsWith(`/${lang}/works`) },
+    { href: "/clients", label: t.nav.clients, active: pathname.startsWith(`/${lang}/clients`) },
+    { href: "/services", label: t.nav.services, active: pathname.startsWith(`/${lang}/services`) },
+    { href: "/about", label: t.nav.about, active: pathname.startsWith(`/${lang}/about`) },
+    { href: "/contact", label: t.nav.contact, active: pathname.startsWith(`/${lang}/contact`) },
   ];
 
   // Calcule la position exacte du bouton hamburger pour l effet circle()
@@ -107,8 +107,8 @@ export function SiteHeader() {
               alt="i-tech"
               width={821}
               height={376}
+              sizes="(max-width: 1024px) 140px, 180px"
               className={`${isDark ? "" : "site-logo"} h-12 w-auto`}
-              priority
             />
           </Link>
 

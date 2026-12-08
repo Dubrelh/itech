@@ -1,6 +1,6 @@
 "use client";
 
-// Modale interactive de demande de service / souscription SLA
+// Modale de demande de service pre-remplie avec le service selectionne
 import { useState, type FormEvent } from "react";
 import { useLanguage } from "./LanguageProvider";
 import { Icon } from "./Icon";

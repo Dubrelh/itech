@@ -22,3 +22,4 @@
 export * from "./tokens";
 export * from "./primitives";
 export * from "./SmoothScroll";
+export * from "./PageTransition";

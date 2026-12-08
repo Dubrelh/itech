@@ -24,9 +24,10 @@ export const UI_COPY: Record<Lang, {
     marqueeItems: string[];
     worksTitle: string;
     worksDesc: string;
+    emptyWorks: string;
     servicesTitle: string;
     servicesSub: string;
-    subscribeArrow: string;
+    viewServices: string;
     domains: {
       code: string;
       title: string;
@@ -55,6 +56,7 @@ export const UI_COPY: Record<Lang, {
     nextProject: string;
     filterPrefix: string;
     allProjectsLabel: string;
+    empty: string;
     galleryOptions: { key: "all" | "infrastructure" | "software" | "digital" | "brand"; label: string }[];
   };
   services: {
@@ -109,6 +111,20 @@ export const UI_COPY: Record<Lang, {
     title: string;
     sub: string;
     nextHeadline: string;
+    partnersTitle: string;
+    partnersSub: string;
+  };
+  footer: {
+    tagline: string;
+    addressLabel: string;
+    phoneLabel: string;
+    emailLabel: string;
+    shopLabel: string;
+    domainsLabel: string;
+    legalLabel: string;
+    privacy: string;
+    terms: string;
+    switchLanguage: string;
   };
   about: {
     philosophyTitle: string;
@@ -152,11 +168,6 @@ export const UI_COPY: Record<Lang, {
     successTag: string;
     successMsg: string;
     sendAnother: string;
-    hoursLabel: string;
-    monFri: string;
-    saturday: string;
-    sunday: string;
-    socialLabel: string;
   };
 }> = {
   en: {
@@ -178,41 +189,42 @@ export const UI_COPY: Record<Lang, {
       heroH1Post: "solutions",
       heroSub:
         "We work together for your digital success. Our team supports businesses and individuals with practical IT services tailored to their needs and budget.",
-      ctaWorks: "See our works",
+      ctaWorks: "View projects",
       marqueeItems: ["Infrastructure", "Software", "Digital Presence", "Brand"],
-      worksTitle: "Selected impact across Cameroon.",
-      worksDesc: "Hover a project to preview its architecture, or open the full case study.",
+      worksTitle: "Selected works.",
+      worksDesc: "Explore project case studies when verified details are available.",
+      emptyWorks: "Project case studies are being prepared.",
       servicesTitle: "Four integrated technology pillars.",
       servicesSub:
-        "End-to-end execution from physical connectivity to custom software and market identity.",
-      subscribeArrow: "Subscribe →",
+        "From physical connectivity to software and brand identity, one team and one tailored approach.",
+      viewServices: "Explore services →",
       domains: [
         {
           code: "DOMAIN A",
           title: "IT Infrastructure, Hardware & Security",
-          desc: "Structured cabling, fiber connectivity, enterprise hardware, and electronic access security.",
-          badge: "SLA 99.9%",
+          desc: "Equipment, networks, connectivity and electronic security.",
+          badge: "NETWORKS & SECURITY",
           href: "/services#domain-a",
         },
         {
           code: "DOMAIN B",
           title: "Software Engineering & Web Platforms",
-          desc: "Custom web applications, enterprise portals, API integrations, and technical SEO architecture.",
-          badge: "FULL-STACK",
+          desc: "Software, websites and digital services shaped around your needs.",
+          badge: "SOFTWARE & WEB",
           href: "/services#domain-b",
         },
         {
           code: "DOMAIN C",
-          title: "Digital Presence & Community",
-          desc: "Editorial social strategy, bilingual content operations, and executive digital growth.",
-          badge: "RETAINER",
+          title: "Digital Presence & Community Management",
+          desc: "Social pages, content and community support for your activity.",
+          badge: "CONTENT & COMMUNITY",
           href: "/services#domain-c",
         },
         {
           code: "DOMAIN D",
           title: "Graphic Design & Brand Identity",
-          desc: "Visual identity systems, design guidelines, corporate print collateral, and motion assets.",
-          badge: "IDENTITY",
+          desc: "Visual identities and communication materials for your brand.",
+          badge: "VISUAL IDENTITY",
           href: "/services#domain-d",
         },
       ],
@@ -221,11 +233,11 @@ export const UI_COPY: Record<Lang, {
       statClients: "Satisfied customers",
       ctaHeadline: "Let’s engineer your next milestone.",
       ctaSub:
-        "From fiber backbones in Douala to custom web platforms—speak directly with our lead architects.",
+        "Tell us about your needs and budget so we can discuss a suitable approach.",
     },
     works: {
-      title: "Selected projects built for scale.",
-      sub: "Select a domain to filter, or click any project to open its full case study.",
+      title: "Selected works.",
+      sub: "Project case studies are being prepared.",
       galleryLink: "Open dark gallery",
       tabs: [
         { key: "all", label: "All" },
@@ -244,6 +256,7 @@ export const UI_COPY: Record<Lang, {
       nextProject: "NEXT PROJECT",
       filterPrefix: "FILTER",
       allProjectsLabel: "All Projects",
+      empty: "Project case studies are being prepared.",
       galleryOptions: [
         { key: "all", label: "All Projects" },
         { key: "infrastructure", label: "IT Infrastructure" },
@@ -254,7 +267,7 @@ export const UI_COPY: Record<Lang, {
     },
     services: {
       title: "Four specialized practices, one standard.",
-      sub: "Subscribe to an ongoing SLA or request a tailored deployment across any of our 20 capabilities.",
+      sub: "Explore IT infrastructure, software, digital presence and brand design services.",
       productsTitle: "Products & equipment",
       productsSub: "Explore our network, computer, radio and security equipment catalogue.",
       storeCta: "Visit the online store",
@@ -266,38 +279,35 @@ export const UI_COPY: Record<Lang, {
         { id: "domain-c", label: "C. Digital Presence" },
         { id: "domain-d", label: "D. Brand & Design" },
       ],
-      subscribeCta: "Subscribe / Request this service →",
-      domainAEyebrow: "DOMAIN A — BLUEPRINT & TOPOLOGY",
-      domainATitle: "IT Infrastructure, Hardware & Electronic Security",
-      domainASub:
-        "Resilient physical networks, fiber connectivity, enterprise hardware, and zero-trust electronic security engineered for 24/7 continuity.",
-      topologyLabel: "TOPOLOGY // DOUALA–YAOUNDÉ RING",
+      subscribeCta: "Request this service →",
+      domainAEyebrow: "DOMAIN A — INFRASTRUCTURE",
+      domainATitle: "IT Infrastructure, Hardware & Security",
+      domainASub: "Equipment, networks, connectivity and electronic security.",
+      topologyLabel: "NETWORK OVERVIEW",
       domainBEyebrow: "DOMAIN B — SOFTWARE & WEB",
       domainBTitle: "Software Engineering & Web Platforms",
-      domainBSub:
-        "Clean, maintainable architectures—from discovery and technical specs to full-stack deployment and organic search authority.",
+      domainBSub: "Software and web services shaped around your requirements.",
       domainCEyebrow: "DOMAIN C — DIGITAL PRESENCE",
       domainCTitle: "Digital Presence & Community Management",
-      domainCSub:
-        "Lively, consistent bilingual storytelling that turns corporate expertise into measurable audience trust.",
-      liveFeed: "LIVE FEED",
-      reach: "REACH",
+      domainCSub: "Social pages, content and community support for your activity.",
+      liveFeed: "CONTENT PREVIEW",
+      reach: "CONTENT",
       domainDEyebrow: "DOMAIN D — MUSEUM GALLERY",
       domainDTitle: "Graphic Design & Brand Identity",
       domainDSub: "Quiet, enduring visual systems framed with gallery precision.",
       editorial: {
         domainATitle: "IT Infrastructure & Security",
         domainASub:
-          "Digital performance relies on rock-solid physical infrastructure. Our engineers design, deploy, and secure your networks, hardware, and facilities across Cameroon.",
+          "We help businesses and individuals assess, equip and maintain their IT infrastructure and electronic security.",
         domainBTitle: "Software & Web Engineering",
         domainBSub:
-          "We craft bespoke web platforms and enterprise software engineered for speed, security, and technical SEO from first spec to continuous maintenance.",
+          "We discuss your requirements before designing, developing or maintaining software and web platforms.",
         domainCTitle: "Digital Presence",
         domainCSub:
-          "Your expertise deserves an engaged audience. Our team orchestrates social channels, bilingual editorial content, and daily community care.",
+          "We help plan social pages, create content and manage conversations with your audience.",
         domainDTitle: "Graphic Design & Brand",
         domainDSub:
-          "Brand identity and user experience are inseparable. We craft cohesive visual systems across every touchpoint, from logotypes to complete brand books.",
+          "We create visual identity and communication materials adapted to your brand.",
       },
       modal: {
         defaultDomain: "SERVICE REQUEST",
@@ -305,29 +315,43 @@ export const UI_COPY: Record<Lang, {
         closeAria: "Close service request form",
         selectedService: "Selected service",
         fullName: "Full name & company",
-        fullNamePlaceholder: "Jean-Paul Mbarga — Douala Logistics",
+        fullNamePlaceholder: "Your name",
         contactLabel: "Work email or WhatsApp",
-        contactPlaceholder: "contact@company.cm / +237 6XX XXX XXX",
+        contactPlaceholder: "Your email or phone number",
         submit: "Send request",
-        success: "Thank you. Our lead architect will respond within 24 business hours.",
+        success: "Thank you. Your request has been received.",
       },
     },
     clients: {
       title: "Our clients",
-      sub: "Some of the clients who have placed their trust in ITECH SERVICES.",
+      sub: "Organizations listed as i-tech clients.",
       nextHeadline: "Let’s discuss your IT needs.",
+      partnersTitle: "Brands & technology partners",
+      partnersSub: "Technology and equipment brands represented in our offer.",
+    },
+    footer: {
+      tagline: "Understand before building.",
+      addressLabel: "Address",
+      phoneLabel: "Phone",
+      emailLabel: "Email",
+      shopLabel: "Online store",
+      domainsLabel: "Services",
+      legalLabel: "Legal",
+      privacy: "Privacy policy",
+      terms: "Terms of use",
+      switchLanguage: "Passer en français",
     },
     about: {
-      philosophyTitle: "Professional IT solutions in Cameroon.",
+      philosophyTitle: "Understand before building.",
       visionEyebrow: "OUR STORY & MISSION",
-      visionTitle: "Technology made accessible to businesses and individuals.",
+      visionTitle: "IT and digital solutions adapted to your needs.",
       visionP1:
-        "Founded with the vision of making information technology accessible in Cameroon, ITECH SERVICES SARL is committed to providing innovative and accessible IT solutions.",
+        "i-tech services SARL provides IT and digital solutions for businesses and individuals in Cameroon.",
       visionP2:
         "We support businesses and individuals in their digital transformation with services tailored to their specific needs and budget.",
       teamEyebrow: "OUR TECHNICAL EXPERTISE",
-      teamTitle: "Reliable support at every stage.",
-      teamHint: "Professional services for businesses and individuals in Cameroon.",
+      teamTitle: "Support for your IT needs.",
+      teamHint: "Services adapted to each customer's needs and budget.",
       valuesEyebrow: "OUR VALUES",
       valuesTitle: "What guides our work.",
       values: [
@@ -398,13 +422,8 @@ export const UI_COPY: Record<Lang, {
       supportBadge: "DIRECT CONTACT",
       submitBtn: "Send inquiry",
       successTag: "MESSAGE RECEIVED",
-      successMsg: "Thank you. ITECH SERVICES will get back to you as soon as possible.",
+      successMsg: "Thank you. Your message has been received.",
       sendAnother: "Send another inquiry",
-      hoursLabel: "OPENING HOURS",
-      monFri: "Mon – Fri",
-      saturday: "Saturday",
-      sunday: "Sunday",
-      socialLabel: "ONLINE STORE",
     },
   },
   fr: {
@@ -428,39 +447,40 @@ export const UI_COPY: Record<Lang, {
         "Travaillons ensemble pour votre succès numérique. Notre équipe vous accompagne à chaque étape avec des services informatiques adaptés à vos besoins et à votre budget.",
       ctaWorks: "Voir nos projets",
       marqueeItems: ["Infrastructure", "Logiciel", "Présence Digitale", "Marque"],
-      worksTitle: "Réalisations choisies au Cameroun.",
-      worksDesc: "Survolez un projet pour prévisualiser son architecture ou ouvrir l’étude de cas.",
+      worksTitle: "Réalisations choisies.",
+      worksDesc: "Les études de cas seront présentées lorsque leurs informations seront vérifiées.",
+      emptyWorks: "Les études de cas sont en préparation.",
       servicesTitle: "Quatre piliers technologiques intégrés.",
       servicesSub:
-        "Exécution de bout en bout, de la connectivité physique aux logiciels et à l’identité.",
-      subscribeArrow: "Souscrire →",
+        "De la connectivité physique aux logiciels et à l’identité de marque, une approche adaptée à vos besoins.",
+      viewServices: "Découvrir les services →",
       domains: [
         {
           code: "DOMAINE A",
           title: "Infrastructure IT, Matériel & Sécurité",
-          desc: "Câblage structuré, fibre optique, équipements d’entreprise et sécurité électronique.",
-          badge: "SLA 99.9%",
+          desc: "Équipements, réseaux, connectivité et sécurité électronique.",
+          badge: "RÉSEAUX & SÉCURITÉ",
           href: "/services#domain-a",
         },
         {
           code: "DOMAINE B",
           title: "Génie Logiciel & Plateformes Web",
-          desc: "Applications web sur mesure, portails d’entreprise, API et architecture SEO technique.",
-          badge: "FULL-STACK",
+          desc: "Logiciels, sites web et services numériques adaptés à vos besoins.",
+          badge: "LOGICIEL & WEB",
           href: "/services#domain-b",
         },
         {
           code: "DOMAINE C",
-          title: "Présence Digitale & Communauté",
-          desc: "Stratégie sociale éditoriale, gestion bilingue et croissance digitale des marques.",
-          badge: "ACCOMPAGNEMENT",
+          title: "Présence digitale et gestion de communauté",
+          desc: "Pages sociales, contenus et accompagnement de communauté.",
+          badge: "CONTENUS & COMMUNAUTÉ",
           href: "/services#domain-c",
         },
         {
           code: "DOMAINE D",
           title: "Design Graphique & Identité",
-          desc: "Systèmes d’identité visuelle, chartes graphiques, supports imprimés et motion design.",
-          badge: "IDENTITÉ",
+          desc: "Identités visuelles et supports de communication pour votre marque.",
+          badge: "IDENTITÉ VISUELLE",
           href: "/services#domain-d",
         },
       ],
@@ -469,11 +489,11 @@ export const UI_COPY: Record<Lang, {
       statClients: "Clients satisfaits",
       ctaHeadline: "Construisons votre prochaine étape.",
       ctaSub:
-        "Des dorsales fibre à Douala aux plateformes web sur mesure—échangez avec nos architectes.",
+        "Parlez-nous de vos besoins et de votre budget pour étudier une approche adaptée.",
     },
     works: {
-      title: "Projets choisis conçus pour durer.",
-      sub: "Filtrez par domaine ou cliquez sur un projet pour consulter son étude de cas complète.",
+      title: "Réalisations choisies.",
+      sub: "Les études de cas sont en préparation.",
       galleryLink: "Ouvrir la galerie sombre",
       tabs: [
         { key: "all", label: "Tous" },
@@ -492,6 +512,7 @@ export const UI_COPY: Record<Lang, {
       nextProject: "PROJET SUIVANT",
       filterPrefix: "FILTRE",
       allProjectsLabel: "Tous les projets",
+      empty: "Les études de cas sont en préparation.",
       galleryOptions: [
         { key: "all", label: "Tous les projets" },
         { key: "infrastructure", label: "Infrastructure IT" },
@@ -502,7 +523,7 @@ export const UI_COPY: Record<Lang, {
     },
     services: {
       title: "Quatre expertises spécialisées, un seul standard.",
-      sub: "Souscrivez à un SLA continu ou demandez un déploiement sur mesure parmi nos 20 prestations.",
+      sub: "Découvrez nos services en infrastructure, logiciel, présence digitale et design de marque.",
       productsTitle: "Produits & équipements",
       productsSub: "Découvrez notre catalogue d’équipements réseau, informatiques, radio et de sécurité.",
       storeCta: "Visiter la boutique en ligne",
@@ -514,38 +535,35 @@ export const UI_COPY: Record<Lang, {
         { id: "domain-c", label: "C. Présence Digitale" },
         { id: "domain-d", label: "D. Design & Marque" },
       ],
-      subscribeCta: "Souscrire / Demander ce service →",
-      domainAEyebrow: "DOMAINE A — PLAN & TOPOLOGIE",
-      domainATitle: "Infrastructure IT, Matériel & Sécurité Électronique",
-      domainASub:
-        "Réseaux physiques résilients, connectivité fibre, équipements d’entreprise et sécurité électronique zero-trust conçus pour une continuité 24/7.",
-      topologyLabel: "TOPOLOGIE // BOUCLE DOUALA–YAOUNDÉ",
+      subscribeCta: "Demander ce service →",
+      domainAEyebrow: "DOMAINE A — INFRASTRUCTURE",
+      domainATitle: "Infrastructure informatique, matériel et sécurité",
+      domainASub: "Équipements, réseaux, connectivité et sécurité électronique.",
+      topologyLabel: "APERÇU DU RÉSEAU",
       domainBEyebrow: "DOMAINE B — LOGICIEL & WEB",
       domainBTitle: "Génie Logiciel & Plateformes Web",
-      domainBSub:
-        "Architectures propres et évolutives—de l’analyse des besoins au déploiement full-stack et à l’autorité SEO.",
+      domainBSub: "Des services logiciels et web construits selon vos besoins.",
       domainCEyebrow: "DOMAINE C — PRÉSENCE DIGITALE",
       domainCTitle: "Présence Digitale & Community Management",
-      domainCSub:
-        "Une prise de parole bilingue régulière et engageante qui transforme votre expertise en confiance durable.",
-      liveFeed: "FLUX EN DIRECT",
-      reach: "PORTÉE",
+      domainCSub: "Pages sociales, contenus et accompagnement de communauté.",
+      liveFeed: "APERÇU DE CONTENU",
+      reach: "CONTENU",
       domainDEyebrow: "DOMAINE D — GALERIE DE MARQUE",
       domainDTitle: "Design Graphique & Identité de Marque",
       domainDSub: "Des systèmes visuels sobres et durables mis en scène avec précision.",
       editorial: {
         domainATitle: "Infrastructure IT & Sécurité",
         domainASub:
-          "Au cœur de notre approche, la performance numérique repose sur une infrastructure physique irréprochable. Nos ingénieurs conçoivent, déploient et sécurisent vos réseaux, équipements et sites professionnels à travers tout le Cameroun.",
+          "i-tech accompagne les entreprises et les particuliers dans l’évaluation, l’équipement et la maintenance de leur infrastructure informatique et de leur sécurité électronique.",
         domainBTitle: "Génie Logiciel & Web",
         domainBSub:
-          "Nous bâtissons des plateformes web et applicatives sur mesure, pensées pour la rapidité, la sécurité et le référencement naturel. De l'analyse des besoins à la maintenance continue, chaque ligne de code sert vos objectifs métiers.",
+          "Nous échangeons sur vos besoins avant de concevoir, développer ou maintenir des logiciels et des plateformes web.",
         domainCTitle: "Présence Digitale",
         domainCSub:
-          "Votre expertise mérite une audience engagée. Notre équipe orchestre vos réseaux sociaux, produit des contenus éditoriaux bilingues et anime vos communautés pour transformer la visibilité en confiance durable.",
+          "Nous aidons à planifier vos pages sociales, créer des contenus et gérer les échanges avec votre audience.",
         domainDTitle: "Design Graphique & Marque",
         domainDSub:
-          "Nous sommes convaincus que l'identité de marque et l'expérience utilisateur sont indissociables. Nous façonnons des systèmes visuels cohérents sur tous vos supports, du logotype aux chartes graphiques complètes.",
+          "Nous créons des identités visuelles et des supports de communication adaptés à votre marque.",
       },
       modal: {
         defaultDomain: "DEMANDE DE SERVICE",
@@ -553,29 +571,43 @@ export const UI_COPY: Record<Lang, {
         closeAria: "Fermer le formulaire",
         selectedService: "Service sélectionné",
         fullName: "Nom complet & entreprise",
-        fullNamePlaceholder: "Jean-Paul Mbarga — Douala Logistics",
+        fullNamePlaceholder: "Votre nom",
         contactLabel: "Email professionnel ou WhatsApp",
-        contactPlaceholder: "contact@entreprise.cm / +237 6XX XXX XXX",
+        contactPlaceholder: "Votre email ou numéro de téléphone",
         submit: "Envoyer la demande",
-        success: "Merci. Notre architecte principal vous répondra sous 24 heures ouvrées.",
+        success: "Merci. Votre demande a bien été reçue.",
       },
     },
     clients: {
       title: "Nos clients",
-      sub: "Quelques clients qui font confiance à ITECH SERVICES.",
+      sub: "Organisations répertoriées comme clientes d’i-tech.",
       nextHeadline: "Parlons de vos besoins informatiques.",
+      partnersTitle: "Marques et partenaires technologiques",
+      partnersSub: "Marques de technologie et d’équipement proposées dans notre offre.",
+    },
+    footer: {
+      tagline: "Comprendre avant de construire.",
+      addressLabel: "Adresse",
+      phoneLabel: "Téléphone",
+      emailLabel: "Email",
+      shopLabel: "Boutique en ligne",
+      domainsLabel: "Services",
+      legalLabel: "Mentions légales",
+      privacy: "Politique de confidentialité",
+      terms: "Conditions d’utilisation",
+      switchLanguage: "Switch to English",
     },
     about: {
-      philosophyTitle: "Des solutions informatiques professionnelles au Cameroun.",
+      philosophyTitle: "Comprendre avant de construire.",
       visionEyebrow: "NOTRE HISTOIRE & NOTRE MISSION",
-      visionTitle: "Rendre les technologies accessibles aux entreprises et aux particuliers.",
+      visionTitle: "Des solutions informatiques adaptées à vos besoins.",
       visionP1:
-        "Fondée avec la vision de démocratiser l’accès aux technologies de l’information au Cameroun, ITECH SERVICES SARL s’engage à fournir des solutions informatiques innovantes et accessibles.",
+        "i-tech services SARL propose des solutions informatiques et numériques aux entreprises et aux particuliers au Cameroun.",
       visionP2:
         "Nous accompagnons les entreprises et les particuliers dans leur transformation numérique avec des services adaptés à leurs besoins spécifiques et à leur budget.",
       teamEyebrow: "NOTRE EXPERTISE TECHNIQUE",
-      teamTitle: "Un accompagnement fiable à chaque étape.",
-      teamHint: "Des services professionnels pour les entreprises et les particuliers au Cameroun.",
+      teamTitle: "Un accompagnement pour vos besoins informatiques.",
+      teamHint: "Des services adaptés aux besoins et au budget de chacun.",
       valuesEyebrow: "NOS VALEURS",
       valuesTitle: "Les principes qui guident notre travail.",
       values: [
@@ -646,13 +678,8 @@ export const UI_COPY: Record<Lang, {
       supportBadge: "CONTACT DIRECT",
       submitBtn: "Envoyer la demande",
       successTag: "MESSAGE REÇU",
-      successMsg: "Merci. ITECH SERVICES vous recontactera dès que possible.",
+      successMsg: "Merci. Votre message a bien été reçu.",
       sendAnother: "Envoyer une autre demande",
-      hoursLabel: "HORAIRES D'OUVERTURE",
-      monFri: "Lun – Ven",
-      saturday: "Samedi",
-      sunday: "Dimanche",
-      socialLabel: "BOUTIQUE EN LIGNE",
     },
   },
 };

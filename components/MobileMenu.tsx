@@ -2,11 +2,12 @@
 
 // Menu mobile plein ecran : double balayage, piege a focus et swipe pour fermer
 import { useEffect, useRef, type RefObject } from "react";
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/components/LocalizedLink";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "./LanguageProvider";
 import { Icon } from "./Icon";
 import { useSmoothScroll, MOTION_DURATIONS, MOTION_EASE } from "./motion";
+import { COMPANY_CONTACT, COMPANY_PHILOSOPHY } from "@/data/company";
 
 interface NavItem {
   href: string;
@@ -120,7 +121,7 @@ export function MobileMenu({
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-label={lang === "fr" ? "Navigation mobile" : "Mobile navigation"}
           onTouchStart={(e) => {
             const touch = e.touches[0];
             touchStartRef.current = { x: touch.clientX, y: touch.clientY };
@@ -215,12 +216,15 @@ export function MobileMenu({
                       onClick={onClose}
                       className="group flex items-baseline gap-4 py-2 min-h-[48px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-3 active:translate-x-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-cyan"
                     >
+                      <span className="font-mono text-label-sm text-warm-grey-muted">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
                       <span className="font-display text-[clamp(2rem,8.5vw,3.25rem)] leading-tight tracking-tight group-hover:text-sky-cyan group-active:text-sky-cyan transition-colors">
                         {item.label}
                       </span>
                       {item.active && (
                         <span
-                          aria-label="Current page"
+                          aria-label={lang === "fr" ? "Page actuelle" : "Current page"}
                           className="w-2.5 h-2.5 bg-sky-cyan inline-block shrink-0 self-center"
                         />
                       )}
@@ -278,7 +282,24 @@ export function MobileMenu({
                   />
                 </button>
               </div>
-
+              <div className="grid gap-2 font-body text-body-sm">
+                <a
+                  href={`tel:${COMPANY_CONTACT.phone.replace(/\s/g, "")}`}
+                  className="inline-flex min-h-[44px] items-center text-current hover:text-sky-cyan"
+                >
+                  {COMPANY_CONTACT.phone}
+                </a>
+                <a
+                  href={`mailto:${COMPANY_CONTACT.email}`}
+                  className="inline-flex min-h-[44px] items-center text-current hover:text-sky-cyan"
+                >
+                  {COMPANY_CONTACT.email}
+                </a>
+              </div>
+              <p className={`rounded-[18px] border ${borderClasses} p-gutter-sm font-headline text-title-sm`}>
+                {COMPANY_PHILOSOPHY[lang]}
+              </p>
+              {/* TODO(content): add verified social links when supplied. */}
             </motion.div>
           </motion.div>
         </div>

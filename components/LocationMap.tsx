@@ -1,6 +1,6 @@
 "use client";
 
-// Carte interactive Google Maps centree sur i-tech (Rue Pau, Akwa, Douala)
+// Carte interactive Google Maps centrée sur les coordonnées du siège à Douala.
 import { ImageReveal } from "./motion";
 
 interface LocationMapProps {
@@ -18,7 +18,7 @@ export function LocationMap({
     <ImageReveal className="rounded-none overflow-hidden border border-warm-grey-border bg-pure-white flex flex-col h-full">
       <div className={`relative flex-1 ${minHeightClass} bg-light-surface-dim`}>
         <iframe
-          title="i-tech services SARL — Akwa, Douala"
+          title="i-tech services SARL, Douala"
           src={GOOGLE_MAPS_EMBED_URL}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

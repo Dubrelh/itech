@@ -35,3 +35,12 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # itech
+
+## Request form email
+
+The shared request form sends submissions to the company contact address through Resend. Configure these environment variables in the deployment environment:
+
+- `RESEND_API_KEY`: Resend API key.
+- `RESEND_FROM_EMAIL`: sender address verified with Resend.
+
+The form reports an unavailable state if either value is missing. Do not commit credentials to the repository.
