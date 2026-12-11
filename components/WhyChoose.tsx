@@ -19,6 +19,7 @@ interface WhyChooseProps {
   eyebrow?: { en: string; fr: string };
   title?: { en: string; fr: string };
   projectProofOnly?: boolean;
+  showPhilosophy?: boolean;
 }
 
 const homeReasons: WhyChooseReason[] = [
@@ -89,6 +90,7 @@ export function WhyChoose({
   eyebrow,
   title,
   projectProofOnly = true,
+  showPhilosophy = true,
 }: WhyChooseProps) {
   const { lang } = useLanguage();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -123,12 +125,14 @@ export function WhyChoose({
             </h2>
             <div className="mt-gutter-xl border border-dark-outline bg-obsidian-black p-gutter-lg">
               <span className="block h-[2px] w-16 bg-sky-cyan" aria-hidden="true" />
-              <p className="mt-gutter-md font-display text-headline-md-mobile text-pure-white lg:text-headline-md">
-                {lang === "fr" ? "Comprendre avant de construire." : "Understand before building."}
-              </p>
+              {showPhilosophy && (
+                <p className="mt-gutter-md hidden font-display text-headline-md-mobile text-pure-white lg:block lg:text-headline-md">
+                  {lang === "fr" ? "Comprendre avant de construire." : "Understand before building."}
+                </p>
+              )}
               <LocalizedLink
                 href="/contact"
-                className="mt-gutter-lg inline-flex min-h-[44px] items-center bg-sky-cyan px-gutter-md py-gutter-sm font-label text-label-lg text-obsidian-black"
+                className={`${showPhilosophy ? "mt-gutter-lg" : "mt-gutter-md"} inline-flex min-h-[44px] items-center bg-sky-cyan px-gutter-md py-gutter-sm font-label text-label-lg text-obsidian-black`}
               >
                 {lang === "fr" ? "Démarrer un projet" : "Start a project"}
               </LocalizedLink>

@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "./LanguageProvider";
 import { Icon } from "./Icon";
 import { useSmoothScroll, MOTION_DURATIONS, MOTION_EASE } from "./motion";
-import { COMPANY_CONTACT, COMPANY_PHILOSOPHY } from "@/data/company";
+import { COMPANY_CONTACT } from "@/data/company";
 
 interface NavItem {
   href: string;
@@ -296,9 +296,6 @@ export function MobileMenu({
                   {COMPANY_CONTACT.email}
                 </a>
               </div>
-              <p className={`rounded-[18px] border ${borderClasses} p-gutter-sm font-headline text-title-sm`}>
-                {COMPANY_PHILOSOPHY[lang]}
-              </p>
               {/* TODO(content): add verified social links when supplied. */}
             </motion.div>
           </motion.div>

@@ -8,7 +8,7 @@ export interface DomainDefinition {
   fullTitle: LocalizedText;
   description: LocalizedText;
   tag: LocalizedText;
-  accentPattern: "blueprint" | "browser" | "mosaic" | "gallery";
+  image: string;
 }
 
 export const DOMAINS: DomainDefinition[] = [
@@ -26,7 +26,7 @@ export const DOMAINS: DomainDefinition[] = [
       fr: "Équipements, réseaux, connectivité et sécurité électronique.",
     },
     tag: { en: "Networks & security", fr: "Réseaux & sécurité" },
-    accentPattern: "blueprint",
+    image: "/images/service/it-infrastructure.jpg",
   },
   {
     id: "software",
@@ -42,7 +42,7 @@ export const DOMAINS: DomainDefinition[] = [
       fr: "Logiciels, sites web et services numériques adaptés à vos besoins.",
     },
     tag: { en: "Code & platforms", fr: "Code & plateformes" },
-    accentPattern: "browser",
+    image: "/images/service/software-web.jpg",
   },
   {
     id: "digital",
@@ -58,7 +58,7 @@ export const DOMAINS: DomainDefinition[] = [
       fr: "Pages sociales, contenus et accompagnement de communauté.",
     },
     tag: { en: "Content & community", fr: "Contenus & communauté" },
-    accentPattern: "mosaic",
+    image: "/images/service/digital-presence.jpg",
   },
   {
     id: "brand",
@@ -74,7 +74,7 @@ export const DOMAINS: DomainDefinition[] = [
       fr: "Identités visuelles et supports de communication pour votre marque.",
     },
     tag: { en: "Visual identity", fr: "Identité visuelle" },
-    accentPattern: "gallery",
+    image: "/images/service/brand-design.jpg",
   },
 ];
 

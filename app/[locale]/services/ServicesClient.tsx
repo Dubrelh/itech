@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 // Page Services : style editorial (services_editorial.html) + motifs visuels animes au scroll + Stagger
 import {
   COMPANY_CONTACT,
@@ -10,11 +11,10 @@ import { getServicesForDomain } from "@/data/services";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Icon } from "@/components/Icon";
 import { LocalizedLink } from "@/components/LocalizedLink";
+import { ServiceOfferBadge } from "@/components/services/ServiceOfferBadge";
 import {
   ImageReveal,
-  Parallax,
   Reveal,
-  SlideReveal,
   Stagger,
   StaggerItem,
   TextReveal,
@@ -30,7 +30,7 @@ export default function ServicesPage() {
     sub: domain.description[lang],
     items: getServicesForDomain(domain.id),
     headingTag: domain.letter === "A" ? ("h1" as const) : ("h2" as const),
-    motif: domain.accentPattern,
+    image: domain.image,
   }));
 
   return (
@@ -42,9 +42,9 @@ export default function ServicesPage() {
           className="py-section-mobile lg:py-section border-b border-warm-grey-border"
         >
           <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
               {/* Colonne editoriale principale */}
-              <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div className="lg:col-span-5">
                 <div>
                   {sec.headingTag === "h1" ? (
                     <TextReveal
@@ -68,130 +68,61 @@ export default function ServicesPage() {
                     </p>
                   </Reveal>
                 </div>
-
-                <Stagger immediate={sec.headingTag === "h1"}>
-                  <div className="grid gap-gutter-sm pt-gutter-xs sm:grid-cols-2">
-                    {sec.items.map((item, index) => (
-                      <StaggerItem key={item.slug}>
-                        <LocalizedLink
-                          href={`/services/${sec.domainSlug}/${item.slug}`}
-                          data-cursor={item.ctaLabel[lang]}
-                          className={`service-item group flex h-full min-h-[150px] flex-col justify-between gap-gutter-md border border-warm-grey-border bg-pure-white p-gutter-md text-light-on-surface transition-colors hover:border-sky-cyan hover:bg-light-surface-dim ${
-                            index % 3 === 1 ? "rounded-[18px]" : ""
-                          }`}
-                        >
-                          <span className="flex items-start justify-between gap-3">
-                            <span className="flex items-start gap-gutter-sm">
-                              <Icon name={item.icon} className="mt-1 h-5 w-5 shrink-0 text-primary-40" />
-                              <span>
-                                <span className="block font-headline text-title-md">
-                                  {item.title[lang]}
-                                </span>
-                                <span className="mt-2 block font-body text-body-sm text-light-on-surface-variant">
-                                  {item.oneLiner[lang]}
-                                </span>
-                              </span>
-                            </span>
-                            <Icon
-                              name="arrow_forward"
-                              className="h-5 w-5 shrink-0 text-sky-cyan transition-transform group-hover:translate-x-1"
-                            />
-                          </span>
-                          <span className="font-mono text-label-sm uppercase text-primary-40">
-                            {item.ctaLabel[lang]}
-                          </span>
-                        </LocalizedLink>
-                      </StaggerItem>
-                    ))}
-                  </div>
-                </Stagger>
               </div>
 
-              {/* Colonne droite aeree avec motif visuel + parallax & scroll-zoom */}
-              <div className="hidden lg:flex lg:col-span-7 lg:justify-end pt-gutter-xl">
-                <Parallax offset={18} className="w-full flex justify-end">
-                  {sec.motif === "blueprint" && (
-                    <SlideReveal direction="right" className="w-full max-w-md rounded-none border border-warm-grey-border bg-dark-surface blueprint-grid p-gutter-lg text-dark-on-surface">
-                      <div className="flex items-center justify-between mb-gutter-sm">
-                        <span className="font-mono text-label-sm uppercase text-dark-on-surface-variant">
-                          {t.services.topologyLabel}
-                        </span>
-                        <span className="w-2 h-2 bg-sky-cyan inline-block" aria-hidden="true" />
-                      </div>
-                      <svg viewBox="0 0 360 120" className="w-full h-auto" fill="none" aria-hidden="true">
-                        <line x1="40" y1="60" x2="180" y2="25" stroke="#34C1FA" strokeWidth="1.5" />
-                        <line x1="40" y1="60" x2="180" y2="95" stroke="var(--color-dark-outline)" strokeWidth="1.5" />
-                        <line x1="180" y1="25" x2="320" y2="60" stroke="#34C1FA" strokeWidth="1.5" />
-                        <line x1="180" y1="95" x2="320" y2="60" stroke="#34C1FA" strokeWidth="1.5" />
-                        <rect x="30" y="50" width="20" height="20" fill="var(--color-dark-surface)" stroke="#34C1FA" strokeWidth="1.5" />
-                        <rect x="170" y="15" width="20" height="20" fill="#34C1FA" />
-                        <rect x="170" y="85" width="20" height="20" fill="var(--color-dark-surface)" stroke="var(--color-dark-on-surface)" strokeWidth="1.5" />
-                        <rect x="310" y="50" width="20" height="20" fill="var(--color-dark-surface)" stroke="#34C1FA" strokeWidth="1.5" />
-                      </svg>
-                    </SlideReveal>
-                  )}
-
-                  {sec.motif === "browser" && (
-                    <SlideReveal direction="right" className="w-full max-w-md rounded-none border border-warm-grey-border bg-light-surface-dim">
-                      <div className="px-gutter-sm py-2 border-b border-warm-grey-border flex items-center justify-between bg-pure-white">
-                        <div className="flex items-center gap-1.5" aria-hidden="true">
-                          <span className="w-2.5 h-2.5 bg-obsidian-black inline-block" />
-                          <span className="w-2.5 h-2.5 bg-sky-cyan inline-block" />
-                          <span className="w-2.5 h-2.5 bg-warm-grey-border inline-block" />
-                        </div>
-                        <span className="font-mono text-label-sm text-warm-grey-muted">
-                          project.ts
-                        </span>
-                      </div>
-                      <pre className="p-gutter-md font-mono text-label-sm text-light-on-surface">
-                        <code>
-                          <span className="text-primary-40">const</span> stack = [{"\n"}
-                          {"  "}&apos;Next.js&apos;, &apos;TypeScript&apos;, &apos;SEO&apos;{"\n"}
-                          ];
-                        </code>
-                      </pre>
-                    </SlideReveal>
-                  )}
-
-                  {sec.motif === "mosaic" && (
-                    <ImageReveal className="w-full max-w-sm rounded-none bg-obsidian-black p-gutter-md border border-obsidian-black">
-                      <div className="rounded-none overflow-hidden bg-pure-white p-gutter-sm flex flex-col gap-gutter-sm">
-                        <div className="flex items-center justify-between pb-2 border-b border-warm-grey-border">
-                          <span className="font-headline text-title-md text-obsidian-black">i-tech</span>
-                          <span className="bg-sky-cyan text-obsidian-black px-2 py-0.5 font-mono text-label-sm uppercase">
-                            {t.services.domainCTitle}
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          <div className="aspect-square bg-obsidian-black p-gutter-sm flex items-end">
-                            <span className="font-display text-title-lg text-pure-white">i-tech</span>
-                          </div>
-                          <div className="aspect-square bg-sky-cyan p-gutter-sm flex flex-col justify-between" aria-hidden="true">
-                            <span className="h-2 w-2/3 bg-obsidian-black" />
-                            <span className="h-2 w-full bg-obsidian-black/40" />
-                            <span className="h-2 w-1/2 bg-obsidian-black/70" />
-                          </div>
-                        </div>
-                      </div>
-                    </ImageReveal>
-                  )}
-
-                  {sec.motif === "gallery" && (
-                    <ImageReveal className="w-full max-w-md border border-warm-grey-border bg-pure-white p-gutter-md">
-                      <div className="aspect-[16/10] border border-warm-grey-border bg-light-surface-dim p-gutter-lg flex flex-col justify-between">
-                        <span className="font-mono text-label-sm uppercase text-warm-grey-muted">
-                          {lang === "fr" ? "Identité visuelle" : "Visual identity"}
-                        </span>
-                        <span className="font-display text-display-md-mobile lg:text-display-md text-light-on-surface">
-                          i-tech
-                        </span>
-                        <span className="h-1 w-2/3 bg-sky-cyan" aria-hidden="true" />
-                      </div>
-                    </ImageReveal>
-                  )}
-                </Parallax>
+              {/* Visuel du domaine, aligne au titre avant la grille des services */}
+              <div className="flex lg:col-span-7 lg:justify-end">
+                <ImageReveal className="relative aspect-[16/10] w-full max-w-xl overflow-hidden border border-warm-grey-border bg-light-surface-dim">
+                  <Image
+                    src={sec.image}
+                    alt={sec.title}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 42vw"
+                    className="object-cover"
+                    priority={sec.headingTag === "h1"}
+                  />
+                </ImageReveal>
               </div>
             </div>
+
+            <Stagger
+              immediate={sec.headingTag === "h1"}
+              className="mt-gutter-xl grid gap-gutter-sm pt-gutter-xs sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            >
+              {sec.items.map((item, index) => (
+                <StaggerItem key={item.slug}>
+                  <LocalizedLink
+                    href={`/services/${sec.domainSlug}/${item.slug}`}
+                    data-cursor={item.ctaLabel[lang]}
+                    className={`service-item group flex h-full min-h-[150px] flex-col justify-between gap-gutter-md border border-warm-grey-border bg-pure-white p-gutter-md text-light-on-surface transition-colors hover:border-sky-cyan hover:bg-light-surface-dim ${
+                      index % 3 === 1 ? "rounded-[18px]" : ""
+                    }`}
+                  >
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="flex items-start gap-gutter-sm">
+                        <Icon name={item.icon} className="mt-1 h-5 w-5 shrink-0 text-primary-40" />
+                        <span>
+                          <span className="block font-headline text-title-md">
+                            {item.title[lang]}
+                          </span>
+                          <span className="mt-2 block font-body text-body-sm text-light-on-surface-variant">
+                            {item.oneLiner[lang]}
+                          </span>
+                          <ServiceOfferBadge />
+                        </span>
+                      </span>
+                      <Icon
+                        name="arrow_forward"
+                        className="h-5 w-5 shrink-0 text-sky-cyan transition-transform group-hover:translate-x-1"
+                      />
+                    </span>
+                    <span className="font-mono text-label-sm uppercase text-primary-40">
+                      {item.ctaLabel[lang]}
+                    </span>
+                  </LocalizedLink>
+                </StaggerItem>
+              ))}
+            </Stagger>
           </div>
         </section>
       ))}

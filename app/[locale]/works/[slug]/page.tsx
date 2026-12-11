@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { LocalizedLink } from "@/components/LocalizedLink";
+import { Icon } from "@/components/Icon";
+import { ImageReveal, Reveal, Stagger, StaggerItem, TextReveal } from "@/components/motion";
 import { DOMAINS, getDomainById } from "@/data/domains";
 import { getProjectBySlug, PROJECTS } from "@/data/projects";
 import { getServiceBySlug } from "@/data/services";
@@ -114,7 +116,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         }}
       />
       {project.images[0] && (
-        <div className="relative aspect-[16/9] w-full bg-light-surface-dim lg:aspect-[21/9]">
+        <ImageReveal
+          immediate
+          className="relative mx-auto aspect-[16/9] w-[calc(100%-3rem)] max-w-[1280px] overflow-hidden bg-light-surface-dim lg:aspect-[21/9] lg:w-[calc(100%-8rem)]"
+        >
           <Image
             src={project.images[0].src}
             alt={project.images[0].alt[locale]}
@@ -123,7 +128,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             sizes="100vw"
             className="object-cover"
           />
-        </div>
+        </ImageReveal>
       )}
       <article className="mx-auto max-w-[1440px] px-page-margin-mobile py-section-mobile lg:px-page-margin lg:py-section">
         <nav aria-label="Breadcrumb" className="mb-gutter-xl font-label text-label-md">
@@ -136,90 +141,99 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <p className="font-mono text-label-sm uppercase text-primary-40">
           {domain?.shortTitle[locale] ?? copy.client}
           </p>
-          <h1 className="mt-gutter-sm font-display text-display-lg-mobile lg:text-display-lg">
-            {project.title[locale]}
-          </h1>
-          <p className="mt-gutter-md text-body-lg text-light-on-surface-variant">
-            {project.summary[locale]}
-          </p>
-          <dl className="mt-gutter-lg grid gap-gutter-md border-y border-warm-grey-border py-gutter-md">
-            <div>
-              <dt className="font-mono text-label-sm uppercase text-warm-grey-muted">
-                {copy.client}
-              </dt>
-              <dd className="mt-1 font-headline text-title-md">{project.client[locale]}</dd>
-            </div>
-          </dl>
+          <TextReveal
+            as="h1"
+            mode="words"
+            text={project.title[locale]}
+            immediate
+            className="mt-gutter-sm font-display text-display-lg-mobile lg:text-display-lg"
+          />
+          <Reveal immediate delay={0.12}>
+            <p className="mt-gutter-md text-body-lg text-light-on-surface-variant">
+              {project.summary[locale]}
+            </p>
+          </Reveal>
+          <Reveal immediate delay={0.2}>
+            <dl className="mt-gutter-lg grid gap-gutter-md border-y border-warm-grey-border py-gutter-md">
+              <div>
+                <dt className="font-mono text-label-sm uppercase text-warm-grey-muted">
+                  {copy.client}
+                </dt>
+                <dd className="mt-1 font-headline text-title-md">{project.client[locale]}</dd>
+              </div>
+            </dl>
+          </Reveal>
         </header>
 
-        <dl className={`mt-section grid gap-gutter-xl border-t border-warm-grey-border pt-gutter-xl ${project.result ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-          {(
-            [
+        <Stagger className="mt-section">
+          <dl className={`grid gap-gutter-xl border-t border-warm-grey-border pt-gutter-xl ${project.result ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+            {[
               [copy.challenge, project.challenge[locale]],
               [copy.solution, project.solution[locale]],
               ...(project.result
                 ? [[copy.result, project.result[locale]] as const]
                 : []),
-            ]
-          ).map(([heading, content]) => (
-            <div key={heading}>
-              <dt className="font-headline text-title-lg">{heading}</dt>
-              <dd className="mt-gutter-xs text-body-md text-light-on-surface-variant">
-                {content}
-              </dd>
-            </div>
-          ))}
-        </dl>
+            ].map(([heading, content]) => (
+              <div key={heading}>
+                <dt className="font-headline text-title-lg">{heading}</dt>
+                <dd className="mt-gutter-xs text-body-md text-light-on-surface-variant">
+                  {content}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Stagger>
 
         {project.images.length > 1 && (
           <section className="mt-section" aria-label={locale === "fr" ? "Galerie du projet" : "Project gallery"}>
-            <div className="grid gap-gutter-md md:grid-cols-2">
-              {project.images.slice(1).map((photo, index) => (
-                <figure
-                  key={photo.src}
-                  className={index === 0 ? "md:col-span-2" : ""}
-                >
-                  <div className="relative aspect-[16/9] overflow-hidden bg-light-surface-dim">
+            <Stagger className="grid gap-gutter-md md:grid-cols-2">
+              {project.images.slice(1).map((photo) => (
+                <StaggerItem key={photo.src} className="min-w-0">
+                  <figure>
+                    <ImageReveal className="relative aspect-[2/1] overflow-hidden bg-light-surface-dim">
                     <Image
                       src={photo.src}
                       alt={photo.alt[locale]}
                       fill
-                      sizes={index === 0 ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover"
                     />
-                  </div>
-                  <figcaption className="mt-2 text-body-sm text-light-on-surface-variant">
-                    {photo.alt[locale]}
-                  </figcaption>
-                </figure>
+                    </ImageReveal>
+                    <Reveal>
+                      <figcaption className="mt-2 text-body-sm text-light-on-surface-variant">
+                        {photo.alt[locale]}
+                      </figcaption>
+                    </Reveal>
+                  </figure>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </section>
         )}
 
-        <section className="mt-section border-t border-warm-grey-border pt-gutter-xl">
+        <Reveal className="mt-section border-t border-warm-grey-border pt-gutter-xl">
           <h2 className="font-headline text-headline-md">{copy.skills}</h2>
-          <ul className="mt-gutter-md flex flex-wrap gap-2">
+          <Stagger className="mt-gutter-md flex flex-wrap gap-2">
             {project.skills[locale].map((skill) => (
-              <li
-                key={skill}
-                className="border border-warm-grey-border bg-pure-white px-gutter-sm py-2 font-mono text-label-sm"
-              >
-                {skill}
-              </li>
+              <StaggerItem key={skill}>
+                <span className="inline-flex min-h-[36px] items-center border border-warm-grey-border bg-pure-white px-gutter-sm py-2 font-mono text-label-sm">
+                  {skill}
+                </span>
+              </StaggerItem>
             ))}
-          </ul>
-        </section>
+          </Stagger>
+        </Reveal>
 
-        <section className="mt-section border-t border-warm-grey-border pt-gutter-xl">
+        <Reveal className="mt-section border-t border-warm-grey-border pt-gutter-xl">
           <h2 className="font-headline text-headline-md">{copy.services}</h2>
-          <ul className="mt-gutter-md flex flex-wrap gap-gutter-sm">
+          <Stagger className="mt-gutter-md flex flex-wrap gap-gutter-sm">
             {relatedServices.map((service) => {
               const serviceDomain = DOMAINS.find(
                 (item) => item.id === service.domainId
               );
               return (
-                <li key={service.slug}>
+                <StaggerItem key={service.slug}>
+                  <div>
                   <LocalizedLink
                     href={`/services/${service.domainSlug}/${service.slug}`}
                     className="inline-flex min-h-[44px] items-center border border-warm-grey-border bg-pure-white px-gutter-sm font-label text-label-md hover:border-sky-cyan hover:text-primary-40"
@@ -229,22 +243,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {serviceDomain && (
                     <span className="sr-only">{serviceDomain.fullTitle[locale]}</span>
                   )}
-                </li>
+                  </div>
+                </StaggerItem>
               );
             })}
-          </ul>
-        </section>
+          </Stagger>
+        </Reveal>
 
         {nextProject && nextProject.slug !== project.slug && (
-          <section className="mt-section border-t border-warm-grey-border pt-gutter-xl">
+          <Reveal className="mt-section border-t border-warm-grey-border pt-gutter-xl">
             <p className="font-mono text-label-sm uppercase text-primary-40">{copy.nextProject}</p>
             <LocalizedLink
               href={`/works/${nextProject.slug}`}
-              className="mt-gutter-sm inline-flex items-center gap-gutter-sm font-display text-headline-lg-mobile hover:text-primary-40 lg:text-headline-lg"
+              className="group mt-gutter-sm inline-flex items-center gap-gutter-sm font-display text-headline-lg-mobile hover:text-primary-40 lg:text-headline-lg"
             >
+              <Icon
+                name="arrow_forward"
+                className="h-6 w-6 shrink-0 text-sky-cyan transition-transform duration-300 group-hover:translate-x-1"
+              />
               {nextProject.title[locale]}
             </LocalizedLink>
-          </section>
+          </Reveal>
         )}
       </article>
     </main>

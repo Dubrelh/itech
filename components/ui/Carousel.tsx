@@ -15,6 +15,8 @@ export interface CarouselProps {
   mode?: "scroll" | "crossfade";
   autoplay?: boolean;
   intervalMs?: number;
+  showControls?: boolean;
+  pauseOnInteraction?: boolean;
   className?: string;
   trackClassName?: string;
   slideClassName?: string;
@@ -27,6 +29,8 @@ export function Carousel({
   mode = "scroll",
   autoplay = false,
   intervalMs = 6000,
+  showControls = true,
+  pauseOnInteraction = true,
   className = "",
   trackClassName = "",
   slideClassName = "",
@@ -79,9 +83,7 @@ export function Carousel({
       !autoplay ||
       !playing ||
       reducedMotion ||
-      hovered ||
-      focused ||
-      touched ||
+      (pauseOnInteraction && (hovered || focused || touched)) ||
       !inViewport ||
       !tabVisible ||
       slides.length < 2
@@ -97,6 +99,7 @@ export function Carousel({
     focused,
     hovered,
     intervalMs,
+    pauseOnInteraction,
     playing,
     reducedMotion,
     slides.length,
@@ -167,8 +170,10 @@ export function Carousel({
         if (!event.currentTarget.contains(event.relatedTarget as Node)) setFocused(false);
       }}
       onTouchStart={() => {
-        setTouched(true);
-        setPlaying(false);
+        if (pauseOnInteraction) {
+          setTouched(true);
+          setPlaying(false);
+        }
       }}
       className={className}
     >
@@ -209,7 +214,7 @@ export function Carousel({
         ))}
       </div>
 
-      {slides.length > 1 && (
+      {showControls && slides.length > 1 && (
         <div className="carousel-controls absolute bottom-[calc(env(safe-area-inset-bottom)+16px)] left-1/2 z-30 flex -translate-x-1/2 items-center gap-gutter-xs">
           <button
             type="button"

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
-  Wix_Madefor_Display,
+  Sora,
   Instrument_Sans,
   Source_Code_Pro,
 } from "next/font/google";
@@ -11,6 +11,8 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CustomCursor } from "@/components/CustomCursor";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { BackToTop } from "@/components/BackToTop";
 import {
   MotionRoot,
   PageTransition,
@@ -24,10 +26,10 @@ import {
 import { isLang, SUPPORTED_LOCALES } from "@/data/types";
 import { SITE_URL } from "@/lib/metadata";
 
-const wixDisplay = Wix_Madefor_Display({
+const sora = Sora({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-wix-madefor-display",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sora",
 });
 
 const instrumentSans = Instrument_Sans({
@@ -101,7 +103,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       data-theme="light"
-      className={`scroll-smooth ${wixDisplay.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
+      className={`scroll-smooth ${sora.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
     >
       <body className="bg-light-surface text-light-on-surface font-body antialiased selection:bg-sky-cyan selection:text-obsidian-black overflow-x-clip">
         <MotionRoot>
@@ -114,6 +116,8 @@ export default async function RootLayout({
                   <SiteHeader />
                   <div className="flex-1 flex flex-col">{children}</div>
                   <SiteFooter />
+                  <FloatingWhatsApp />
+                  <BackToTop />
                 </div>
               </LanguageProvider>
             </ThemeProvider>

@@ -17,13 +17,18 @@ import {
   TextReveal,
 } from "@/components/motion";
 
+const PAGE_CLIENTS = CLIENTS.filter(
+  (client) =>
+    !["ma-es", "ste-shamsa-distribution", "dangote", "cte"].includes(client.id),
+);
+
 export default function ClientsPage() {
   const { lang, t } = useLanguage();
   const [filter, setFilter] = useState<"all" | DomainId>("all");
   const filteredClients =
     filter === "all"
-      ? CLIENTS
-      : CLIENTS.filter((client) => client.domainTags.includes(filter));
+      ? PAGE_CLIENTS
+      : PAGE_CLIENTS.filter((client) => client.domainTags.includes(filter));
 
   return (
     <main id="clients-top" className="flex-1 overflow-x-clip">

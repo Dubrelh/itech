@@ -59,7 +59,7 @@
   --spacing-section-mobile: 64px;
 
   /* Polices typographiques */
-  --font-display: var(--font-wix-madefor-display), sans-serif;
+  --font-display: var(--font-sora), sans-serif;
   --font-headline: var(--font-wix-madefor-display), sans-serif;
   --font-title: var(--font-instrument-sans), sans-serif;
   --font-body: var(--font-instrument-sans), sans-serif;
@@ -247,7 +247,7 @@
 }
 
 :root {
-  --hero-image-opacity: 0.35;
+  --hero-image-opacity: 0.78;
 }
 
 .hero-carousel-image {
@@ -261,7 +261,7 @@
 
 @media (max-width: 1023px) {
   :root {
-    --hero-image-opacity: 0.30;
+    --hero-image-opacity: 0.72;
   }
 }
 
@@ -382,12 +382,21 @@
   background:
     linear-gradient(
       90deg,
-      var(--color-light-surface) 0%,
-      color-mix(in srgb, var(--color-light-surface) 92%, transparent) 32%,
-      color-mix(in srgb, var(--color-light-surface) 56%, transparent) 65%,
+      color-mix(in srgb, var(--color-light-surface) 65%, transparent) 0%,
+      color-mix(in srgb, var(--color-light-surface) 50%, transparent) 32%,
+      color-mix(in srgb, var(--color-light-surface) 20%, transparent) 65%,
       transparent 100%
     ),
-    linear-gradient(0deg, var(--color-light-surface) 0%, transparent 38%);
+    linear-gradient(0deg, color-mix(in srgb, var(--color-light-surface) 50%, transparent) 0%, transparent 38%);
+}
+
+.hero-bottom-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-light-surface) 35%, transparent) 60%,
+    var(--color-light-surface) 100%
+  );
 }
 
 :root[data-theme="dark"] .hero-tech-image {
@@ -404,12 +413,12 @@
     background:
       linear-gradient(
         90deg,
-        var(--color-light-surface) 0%,
-        color-mix(in srgb, var(--color-light-surface) 88%, transparent) 35%,
-        color-mix(in srgb, var(--color-light-surface) 42%, transparent) 74%,
+        color-mix(in srgb, var(--color-light-surface) 58%, transparent) 0%,
+        color-mix(in srgb, var(--color-light-surface) 42%, transparent) 35%,
+        color-mix(in srgb, var(--color-light-surface) 16%, transparent) 74%,
         transparent 100%
       ),
-      linear-gradient(0deg, var(--color-light-surface) 0%, transparent 52%);
+      linear-gradient(0deg, color-mix(in srgb, var(--color-light-surface) 52%, transparent) 0%, transparent 52%);
   }
 }
 
@@ -447,6 +456,41 @@
 
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+.partner-carousel {
+  scrollbar-width: none;
+}
+
+.partner-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.floating-whatsapp {
+  isolation: isolate;
+}
+
+.floating-whatsapp::before {
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border: 2px solid rgb(37 211 102 / 70%);
+  border-radius: inherit;
+  content: "";
+  animation: whatsapp-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.9);
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
 }
 
 @keyframes marqueeScroll {
@@ -592,6 +636,19 @@
   .hero-blob-soft,
   .marquee-track {
     animation: none !important;
+  }
+
+  .partner-marquee-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .partner-marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .floating-whatsapp::before {
+    animation: none;
   }
 
   .btn-cyan-sweep::before,

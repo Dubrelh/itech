@@ -5,13 +5,13 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { LocalizedLink as Link } from "@/components/LocalizedLink";
-import { Magnetic, Reveal } from "@/components/motion";
+import { Magnetic } from "@/components/motion";
 import { Carousel } from "@/components/ui/Carousel";
 import { getProjectBySlug } from "@/data/projects";
 
 const heroSlides = [
   {
-    image: "/images/iteh%20background.png",
+    image: "/images/itech-background.png",
     alt: "",
     label: { en: "i-tech · Our approach", fr: "i-tech · Notre approche" },
     caption: {
@@ -87,16 +87,18 @@ const heroSlides = [
 ];
 
 export function HomeHero() {
-  const { t, lang } = useLanguage();
+  const { lang } = useLanguage();
   const prefersReduced = useReducedMotion();
   const [activeSlide, setActiveSlide] = useState(0);
 
   return (
-    <section className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden border-b border-warm-grey-border bg-light-surface py-gutter-xl sm:py-section-mobile lg:min-h-[calc(100svh-5rem)] lg:py-section">
+    <section className="relative flex h-[80svh] items-center overflow-hidden bg-light-surface py-gutter-md sm:py-gutter-md lg:py-gutter-lg">
       <Carousel
         mode="crossfade"
         autoplay
-        intervalMs={6000}
+        intervalMs={5000}
+        showControls={false}
+        pauseOnInteraction={false}
         ariaLabel={
           lang === "fr"
             ? "Présentation et interventions i-tech"
@@ -118,17 +120,18 @@ export function HomeHero() {
               />
             )}
             <div className="hero-tech-overlay absolute inset-0" />
+            <div className="hero-bottom-fade pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 sm:h-32 lg:h-40" />
             {slide.serviceHref ? (
               <Link
                 href={slide.serviceHref}
-                className="absolute bottom-[calc(env(safe-area-inset-bottom)+82px)] left-page-margin-mobile z-20 inline-flex min-h-[44px] items-center border border-warm-grey-border bg-pure-white/95 px-gutter-sm font-mono text-label-sm text-obsidian-black backdrop-blur-sm lg:bottom-gutter-lg lg:left-page-margin"
+                className="absolute bottom-[calc(env(safe-area-inset-bottom)+82px)] left-page-margin-mobile z-20 inline-flex min-h-[44px] items-center border border-warm-grey-border bg-pure-white/95 px-gutter-sm font-display text-label-sm text-obsidian-black backdrop-blur-sm lg:bottom-gutter-lg lg:left-page-margin"
               >
                 {slide.label[lang]}
               </Link>
             ) : (
               <Link
                 href={slide.href}
-                className="absolute bottom-[calc(env(safe-area-inset-bottom)+82px)] left-page-margin-mobile z-20 inline-flex min-h-[44px] items-center border border-warm-grey-border bg-pure-white/95 px-gutter-sm font-mono text-label-sm text-obsidian-black backdrop-blur-sm lg:bottom-gutter-lg lg:left-page-margin"
+                className="absolute bottom-[calc(env(safe-area-inset-bottom)+82px)] left-page-margin-mobile z-20 inline-flex min-h-[44px] items-center border border-warm-grey-border bg-pure-white/95 px-gutter-sm font-display text-label-sm text-obsidian-black backdrop-blur-sm lg:bottom-gutter-lg lg:left-page-margin"
               >
                 {slide.label[lang]}
               </Link>
@@ -147,88 +150,63 @@ export function HomeHero() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-        <div className="grid items-center gap-gutter-md lg:grid-cols-12 lg:gap-gutter-xl">
-          <div className="lg:col-span-7">
-            <Reveal immediate delay={0.05}>
-              <h1 className="mb-gutter-sm font-display text-display-xl-mobile text-balance text-light-on-surface sm:mb-gutter-md md:text-display-lg">
-                {t.home.heroH1Pre}{" "}
-                <span className="text-sky-cyan">{t.home.heroH1Accent}</span>{" "}
-                {t.home.heroH1Post}
-              </h1>
-              <p className="hidden max-w-prose text-pretty font-body text-body-md text-light-on-surface-variant sm:block sm:text-body-lg">
-                {t.home.heroSub}
-              </p>
-            </Reveal>
-
-            <Reveal
-              immediate
-              delay={0.15}
-              className="mt-gutter-sm flex flex-wrap items-center gap-2 sm:mt-gutter-md sm:gap-gutter-sm"
-            >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={activeSlide}
+            initial={
+              prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: 22, clipPath: "inset(0 0 15% 0)" }
+            }
+            animate={
+              prefersReduced
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }
+            }
+            exit={
+              prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: -12, clipPath: "inset(0 0 15% 0)" }
+            }
+            transition={{
+              duration: prefersReduced ? 0.15 : 0.55,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="max-w-3xl lg:w-7/12"
+          >
+            <h1 className="max-w-[16ch] font-display text-display-lg-mobile text-balance text-light-on-surface sm:text-display-md">
+              {heroSlides[activeSlide].caption[lang]}
+            </h1>
+            <p className="mt-gutter-xs max-w-prose text-pretty font-display text-body-md text-light-on-surface-variant">
+              {heroSlides[activeSlide].description[lang]}
+            </p>
+            <div className="mt-gutter-sm flex flex-wrap items-center gap-gutter-xs">
               <Magnetic>
-                <Link
-                  href="/contact"
-                  className="btn-cyan-sweep inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap bg-sky-cyan px-gutter-sm py-gutter-sm font-label text-label-lg text-obsidian-black transition-colors duration-hover-sweep ease-hover-sweep hover:bg-obsidian-black hover:text-pure-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-black active:scale-[0.97] sm:px-gutter-md"
-                >
-                  {t.nav.startProject}
-                </Link>
-              </Magnetic>
-              <Magnetic>
-                <Link
-                  href="/works"
-                  className="btn-cyan-sweep inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap border border-obsidian-black bg-pure-white px-gutter-sm py-gutter-sm font-label text-label-lg text-obsidian-black transition-colors duration-hover-sweep ease-hover-sweep hover:border-sky-cyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-cyan active:scale-[0.97] sm:px-gutter-md"
-                >
-                  {t.home.ctaWorks}
-                </Link>
-              </Magnetic>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-5 lg:justify-self-end">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={activeSlide}
-                initial={
-                  prefersReduced
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: 22, clipPath: "inset(0 0 15% 0)" }
-                }
-                animate={
-                  prefersReduced
-                    ? { opacity: 1 }
-                    : { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }
-                }
-                exit={
-                  prefersReduced
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: -12, clipPath: "inset(0 0 15% 0)" }
-                }
-                transition={{
-                  duration: prefersReduced ? 0.15 : 0.55,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mt-gutter-xs max-w-xl border border-warm-grey-border bg-pure-white/95 p-gutter-sm shadow-[0_16px_48px_rgba(10,10,10,.08)] backdrop-blur-sm sm:mt-gutter-sm sm:p-gutter-lg lg:mt-0 lg:w-[min(100%,520px)]"
-              >
-                <p className="font-mono text-label-sm uppercase text-primary-40">
-                  {String(activeSlide + 1).padStart(2, "0")} / 04
-                </p>
-                <h2 className="mt-1 font-display text-title-lg text-light-on-surface sm:mt-gutter-sm sm:text-headline-md">
-                  {heroSlides[activeSlide].caption[lang]}
-                </h2>
-                <p className="mt-gutter-xs text-body-md text-light-on-surface-variant">
-                  {heroSlides[activeSlide].description[lang]}
-                </p>
                 <Link
                   href={heroSlides[activeSlide].href}
-                  className="mt-1 inline-flex min-h-[44px] items-center gap-2 font-label text-label-lg text-light-on-surface sm:mt-gutter-sm"
+                  className="btn-cyan-sweep inline-flex min-h-[44px] items-center justify-center gap-2 bg-sky-cyan px-gutter-sm py-gutter-xs font-display text-label-lg text-obsidian-black transition-colors duration-hover-sweep ease-hover-sweep hover:bg-obsidian-black hover:text-pure-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian-black sm:px-gutter-md"
                 >
                   {heroSlides[activeSlide].link[lang]}
                   <span aria-hidden="true">→</span>
                 </Link>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  href={heroSlides[activeSlide].serviceHref ?? "/contact"}
+                  className="btn-cyan-sweep inline-flex min-h-[44px] items-center justify-center border border-obsidian-black bg-pure-white/75 px-gutter-sm py-gutter-xs font-display text-label-lg text-obsidian-black backdrop-blur-sm transition-colors duration-hover-sweep ease-hover-sweep hover:border-sky-cyan active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-cyan sm:px-gutter-md"
+                >
+                  {heroSlides[activeSlide].serviceHref
+                    ? lang === "fr"
+                      ? "Découvrir le service"
+                      : "Explore the service"
+                    : lang === "fr"
+                      ? "Nous contacter"
+                      : "Contact us"}
+                </Link>
+              </Magnetic>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

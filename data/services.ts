@@ -286,6 +286,8 @@ const projectsByService: Partial<Record<ServiceSlug, string[]>> = {
     "sci-sisso-cctv-network",
     "color-ceramica-security-network",
   ],
+  "software-design-development": ["shopitech-ecommerce-platform"],
+  "online-hardware-store": ["shopitech-ecommerce-platform"],
 };
 
 const domainAudience: Record<DomainId, LocalizedText[]> = {
@@ -346,7 +348,10 @@ function buildService(
   const steps: ServiceProcessStep[] = [
     {
       title: text("Understand", "Comprendre"),
-      description: seed.philosophy,
+      description: {
+        en: `We agree on the intended outcome, key users and constraints for ${base.title.en.toLowerCase()} before setting the next steps.`,
+        fr: `Nous précisons les résultats attendus, les utilisateurs concernés et les contraintes à prendre en compte pour « ${base.title.fr} » avant d’établir les prochaines étapes.`,
+      },
       questions: [
         {
           en: `What do you need from the ${base.title.en.toLowerCase()} service?`,
@@ -385,8 +390,8 @@ function buildService(
         fr: `Que comprend le service « ${base.title.fr.toLowerCase()} » ?`,
       },
       answer: {
-        en: `${base.oneLiner.en} The scope is clarified with you before a recommendation is made.`,
-        fr: `${base.oneLiner.fr} Le périmètre est précisé avec vous avant toute recommandation.`,
+        en: `We confirm the scope, priorities and budget with you before recommending an approach.`,
+        fr: `Nous précisons avec vous le périmètre, les priorités et le budget avant de recommander une approche.`,
       },
     },
     {
@@ -418,8 +423,8 @@ function buildService(
       {
         title: text("Understand before recommending", "Comprendre avant de recommander"),
         description: {
-          en: `We first understand how you plan to use ${base.title.en.toLowerCase()}. Then we assess your needs before recommending a scope that fits your activity and budget.`,
-          fr: `${seed.philosophy.fr} Nous évaluons ensuite vos besoins avant de recommander un périmètre adapté à votre activité et à votre budget.`,
+          en: `We define the intended uses for ${base.title.en.toLowerCase()}, then assess your needs and recommend a scope suited to your activity and budget.`,
+          fr: `Nous définissons les usages visés par « ${base.title.fr} » afin d’évaluer vos besoins et de recommander un périmètre adapté à votre activité et à votre budget.`,
         },
       },
       seed.specificReason,

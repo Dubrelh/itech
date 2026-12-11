@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { COMPANY_CONTACT } from "@/data/company";
+import { DOMAINS } from "@/data/domains";
 import { SERVICES } from "@/data/services";
 
 interface RequestSubmission {
@@ -11,6 +12,7 @@ interface RequestSubmission {
   message: string;
   budget: string;
   website: string;
+  requestType: string;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -42,7 +44,9 @@ export async function POST(request: Request) {
     message: readText(body.message),
     budget: readText(body.budget),
     website: readText(body.website),
+    requestType: readText(body.requestType) || "standard",
   };
+  const isSubscription = submission.requestType === "subscription";
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phonePattern = /^[+()\d\s.-]{7,40}$/;
   const selectedService = SERVICES.find(
@@ -50,62 +54,85 @@ export async function POST(request: Request) {
   );
   const validDomains = ["infrastructure", "software", "digital", "brand"];
   const serviceExists =
-    submission.service === "general"
-      ? !submission.domain || validDomains.includes(submission.domain)
-      : selectedService?.domainId === submission.domain;
+    isSubscription
+      ? submission.service === "general" &&
+        validDomains.includes(submission.domain)
+      : submission.service === "general"
+        ? !submission.domain || validDomains.includes(submission.domain)
+        : selectedService?.domainId === submission.domain;
+  const validRequestType =
+    submission.requestType === "standard" || isSubscription;
+  const validName = isSubscription
+    ? submission.name.length <= 120
+    : submission.name.length >= 2 && submission.name.length <= 120;
+  const validEmail = isSubscription
+    ? submission.email.length <= 254 &&
+      (!submission.email || emailPattern.test(submission.email))
+    : submission.email.length <= 254 && emailPattern.test(submission.email);
+  const validMessage = isSubscription
+    ? submission.message.length <= 5000
+    : submission.message.length >= 10 && submission.message.length <= 5000;
 
   if (
     submission.website ||
-    submission.name.length < 2 ||
-    submission.name.length > 120 ||
+    !validRequestType ||
+    !validName ||
     !phonePattern.test(submission.phone) ||
-    submission.email.length > 254 ||
-    !emailPattern.test(submission.email) ||
+    !validEmail ||
     !serviceExists ||
-    submission.message.length < 10 ||
-    submission.message.length > 5000 ||
+    !validMessage ||
     submission.budget.length > 100
   ) {
     return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const sender = process.env.RESEND_FROM_EMAIL;
-  if (!apiKey || !sender) {
+  const serverToken = process.env.POSTMARK_SERVER_TOKEN;
+  const sender = process.env.POSTMARK_FROM_EMAIL;
+  if (!serverToken || !sender) {
     return NextResponse.json(
       { error: "EMAIL_NOT_CONFIGURED" },
       { status: 503 }
     );
   }
 
+  const selectedDomain = DOMAINS.find(
+    (domain) => domain.id === submission.domain
+  );
   const serviceName = selectedService
     ? `${selectedService.title.en} / ${selectedService.title.fr}`
-    : "General inquiry";
+    : isSubscription && selectedDomain
+      ? `${selectedDomain.fullTitle.en} / ${selectedDomain.fullTitle.fr}`
+      : "General inquiry";
   const emailText = [
-    `Name: ${submission.name}`,
+    `Request type: ${isSubscription ? "Service subscription" : "Website request"}`,
+    `Name: ${submission.name || "Not provided"}`,
     `Phone or WhatsApp: ${submission.phone}`,
-    `Email: ${submission.email}`,
+    `Email: ${submission.email || "Not provided"}`,
     `Domain: ${selectedService?.domainSlug ?? submission.domain ?? "General inquiry"}`,
     `Service: ${serviceName}`,
     `Budget: ${submission.budget || "Not provided"}`,
     "",
-    submission.message,
+    submission.message || "No additional details provided.",
   ].join("\n");
 
   let response: Response;
   try {
-    response = await fetch("https://api.resend.com/emails", {
+    response = await fetch("https://api.postmarkapp.com/email", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        Accept: "application/json",
         "Content-Type": "application/json",
+        "X-Postmark-Server-Token": serverToken,
       },
       body: JSON.stringify({
-        from: sender,
-        to: [COMPANY_CONTACT.email],
-        reply_to: submission.email,
-        subject: `Website request: ${serviceName}`,
-        text: emailText,
+        From: sender,
+        To: COMPANY_CONTACT.email,
+        ...(submission.email ? { ReplyTo: submission.email } : {}),
+        Subject: isSubscription
+          ? `Website service subscription: ${serviceName}`
+          : `Website request: ${serviceName}`,
+        TextBody: emailText,
+        MessageStream: "outbound",
       }),
     });
   } catch (error) {
@@ -117,7 +144,7 @@ export async function POST(request: Request) {
   }
 
   if (!response.ok) {
-    console.error("Request email provider returned an unsuccessful status");
+    console.error("Postmark returned an unsuccessful status", response.status);
     return NextResponse.json(
       { error: "EMAIL_DELIVERY_FAILED" },
       { status: 502 }

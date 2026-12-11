@@ -22,6 +22,7 @@ import { PRODUCT_CATEGORIES } from "@/data/products";
 import { PROJECTS } from "@/lib/data";
 import { HOME_LOCATION, HOME_STORY_COPY } from "@/messages/home";
 import { RequestForm } from "@/components/RequestForm";
+import { ServiceOfferBadge } from "@/components/services/ServiceOfferBadge";
 import { Icon } from "@/components/Icon";
 import { useLanguage } from "@/components/LanguageProvider";
 import { LocalizedLink } from "@/components/LocalizedLink";
@@ -29,11 +30,11 @@ import { LocationMap } from "@/components/LocationMap";
 import { MOTION_EASE, Stagger, StaggerItem, TextReveal, useMediaQuery } from "@/components/motion";
 import { Carousel } from "@/components/ui/Carousel";
 import { WhyChoose } from "@/components/WhyChoose";
-import { getProjectBySlug } from "@/data/projects";
 
 function TrustedBySection() {
   const { lang } = useLanguage();
   const copy = HOME_STORY_COPY[lang];
+  const clientsWithLogo = CLIENTS.filter((client) => client.logo);
 
   return (
     <section className="overflow-hidden border-b border-warm-grey-border bg-light-surface py-gutter-xl">
@@ -48,27 +49,53 @@ function TrustedBySection() {
           {copy.seeClients}
         </LocalizedLink>
       </div>
-      <div className="marquee-track items-center gap-gutter-xl">
-        {[0, 1].map((duplicate) => (
-          <ul
-            key={duplicate}
-            aria-hidden={duplicate === 1}
-            className="flex shrink-0 items-center gap-gutter-xl pr-gutter-xl"
-          >
-            {CLIENTS.filter((client) => client.logo).map((client) => (
-              <li key={`${duplicate}-${client.id}`} className="w-36 shrink-0 sm:w-44">
-                <Image
-                  src={client.logo}
-                  alt={duplicate === 1 ? "" : client.name[lang]}
-                  width={240}
-                  height={120}
-                  sizes="176px"
-                  className="h-16 w-full object-contain grayscale transition-[filter] duration-300 hover:grayscale-0"
-                />
-              </li>
-            ))}
-          </ul>
-        ))}
+      <div className="partner-marquee-viewport overflow-hidden md:hidden">
+        <div className="marquee-track items-center">
+          {[0, 1].map((duplicate) => (
+            <ul
+              key={duplicate}
+              aria-hidden={duplicate === 1}
+              className="flex shrink-0 items-center gap-gutter-xl pr-gutter-xl"
+            >
+              {clientsWithLogo.map((client) => (
+                <li key={`${duplicate}-${client.id}`} className="w-36 shrink-0">
+                  <Image
+                    src={client.logo}
+                    alt={duplicate === 1 ? "" : client.name[lang]}
+                    width={240}
+                    height={120}
+                    sizes="176px"
+                    className="h-16 w-full object-contain"
+                  />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <div className="hidden md:block">
+        <div className="marquee-track items-center gap-gutter-xl">
+          {[0, 1].map((duplicate) => (
+            <ul
+              key={duplicate}
+              aria-hidden={duplicate === 1}
+              className="flex shrink-0 items-center gap-gutter-xl pr-gutter-xl"
+            >
+              {clientsWithLogo.map((client) => (
+                <li key={`${duplicate}-${client.id}`} className="w-36 shrink-0 sm:w-44">
+                  <Image
+                    src={client.logo}
+                    alt={duplicate === 1 ? "" : client.name[lang]}
+                    width={240}
+                    height={120}
+                    sizes="176px"
+                    className="h-16 w-full object-contain"
+                  />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -81,65 +108,15 @@ function PillarsSection() {
   const prefersReduced = useReducedMotion();
 
   function DomainVisual({ domain }: { domain: (typeof DOMAINS)[number] }) {
-    if (domain.id === "infrastructure") {
-      const photo = getProjectBySlug("the-yard-cctv-installation")?.images[0];
-      return photo ? (
-        <div className="pillar-media relative aspect-[4/3] overflow-hidden bg-dark-surface">
-          <Image
-            src={photo.src}
-            alt=""
-            fill
-            sizes="(max-width: 767px) 82vw, (max-width: 1279px) 50vw, 25vw"
-            className="object-cover"
-          />
-        </div>
-      ) : (
-        <div className="aspect-[4/3] bg-warm-grey-light" aria-label="TODO(content): real infrastructure photo" />
-      );
-    }
-    if (domain.id === "software") {
-      return (
-        <div className="pillar-media aspect-[4/3] bg-pure-white p-gutter-md" aria-label="Next.js, TypeScript and SEO preview">
-          <div className="h-full border border-warm-grey-border p-gutter-sm font-mono text-label-sm">
-            <div className="mb-gutter-sm flex gap-2 border-b border-warm-grey-border pb-2">
-              <span className="h-2 w-2 bg-sky-cyan" />
-              <span className="h-2 w-2 bg-warm-grey-border" />
-              <span className="h-2 w-2 bg-warm-grey-border" />
-            </div>
-            <p className="text-light-on-surface">
-              <span className="text-primary-40">stack</span>{" = "}
-              {`["Next.js", "TypeScript", "SEO"]`}
-            </p>
-            <div className="mt-gutter-md h-1 w-2/3 bg-sky-cyan" />
-          </div>
-        </div>
-      );
-    }
-    if (domain.id === "digital") {
-      return (
-        <svg className="pillar-media aspect-[4/3] w-full bg-warm-grey-light p-gutter-sm" viewBox="0 0 400 300" role="img" aria-label={lang === "fr" ? "Mosaïque de présence digitale" : "Digital presence mosaic"}>
-          <rect x="18" y="18" width="220" height="264" fill="#34C1FA" />
-          <rect x="254" y="18" width="128" height="120" fill="#0A0A0A" />
-          <rect x="254" y="154" width="128" height="128" fill="#D9DCDF" />
-          <line x1="38" y1="76" x2="218" y2="76" stroke="#FFFFFF" strokeWidth="8" />
-          <line x1="38" y1="112" x2="180" y2="112" stroke="#FFFFFF" strokeWidth="8" />
-          <circle cx="318" cy="78" r="28" fill="#34C1FA" />
-        </svg>
-      );
-    }
     return (
-      <div className="pillar-media aspect-[4/3] bg-warm-grey-light p-gutter-md" role="img" aria-label={lang === "fr" ? "Panneau d’identité de marque" : "Brand identity panel"}>
-        <div className="flex h-full items-center gap-gutter-md border border-obsidian-black bg-pure-white p-gutter-md">
-          <div className="flex h-20 w-20 items-center justify-center border border-sky-cyan font-display text-headline-md text-light-on-surface">i-tech</div>
-          <div className="min-w-0 flex-1">
-            <div className="flex gap-2">
-              <span className="h-8 w-8 bg-obsidian-black" />
-              <span className="h-8 w-8 bg-sky-cyan" />
-              <span className="h-8 w-8 border border-warm-grey-border bg-pure-white" />
-            </div>
-            <p className="mt-gutter-sm border-t border-warm-grey-border pt-2 font-headline text-title-md text-light-on-surface">Aa Bb Cc</p>
-          </div>
-        </div>
+      <div className="pillar-media relative aspect-[4/3] overflow-hidden bg-light-surface-dim">
+        <Image
+          src={domain.image}
+          alt=""
+          fill
+          sizes="(max-width: 767px) 82vw, (max-width: 1279px) 50vw, 25vw"
+          className="object-cover"
+        />
       </div>
     );
   }
@@ -147,24 +124,23 @@ function PillarsSection() {
   function PillarCard({ domain }: { domain: (typeof DOMAINS)[number] }) {
     const services = getServicesForDomain(domain.id);
     return (
-      <article className="domain-card flex h-full flex-col border border-warm-grey-border bg-pure-white p-gutter-sm">
+      <article className="domain-card flex h-full min-w-0 flex-col border border-warm-grey-border bg-pure-white p-gutter-sm">
         <DomainVisual domain={domain} />
-        <p className="mt-gutter-md font-mono text-label-sm uppercase text-light-on-surface-variant">
-          {domain.letter} / {String(DOMAINS.indexOf(domain) + 1).padStart(2, "0")}
-        </p>
-        <h3 className="mt-gutter-xs font-headline text-title-lg text-light-on-surface">
+        <h3 className="mt-gutter-md min-w-0 font-headline text-title-lg text-light-on-surface">
           {domain.fullTitle[lang]}
         </h3>
-        <p className="mt-gutter-sm line-clamp-3 min-h-[78px] text-body-md text-light-on-surface-variant">
+        <ServiceOfferBadge />
+        <p className="mt-gutter-sm min-h-[78px] text-body-sm text-light-on-surface-variant">
           {domain.description[lang]}
+          {" "}
+          <LocalizedLink
+            href={`/services#domain-${domain.letter.toLowerCase()}`}
+            className="inline-flex min-h-[40px] items-center gap-1 py-1 font-label text-body-sm text-primary-40 underline underline-offset-4 hover:text-sky-cyan"
+          >
+            {lang === "fr" ? "En savoir plus" : "Learn more"}
+            <Icon name="arrow_forward" className="h-4 w-4" />
+          </LocalizedLink>
         </p>
-        <LocalizedLink
-          href={`/services#domain-${domain.letter.toLowerCase()}`}
-          className="mt-gutter-md inline-flex min-h-[44px] items-center justify-between border border-obsidian-black px-gutter-sm font-label text-label-lg text-obsidian-black hover:border-sky-cyan"
-        >
-          {lang === "fr" ? "En savoir plus" : "Learn more"}
-          <Icon name="arrow_forward" className="h-4 w-4" />
-        </LocalizedLink>
         <button
           type="button"
           onClick={() => setRequestDomain(domain)}
@@ -193,9 +169,9 @@ function PillarsSection() {
           <Carousel
             mode="scroll"
             ariaLabel={lang === "fr" ? "Nos quatre domaines" : "Our four domains"}
-            className="relative pb-gutter-lg"
-            trackClassName="gap-gutter-md pr-[18vw]"
-            slideClassName="min-w-[82vw]"
+            className="pillars-carousel relative pb-[76px]"
+            trackClassName="gap-gutter-sm pr-gutter-md"
+            slideClassName="w-[74vw] max-w-[360px]"
           >
             {DOMAINS.map((domain) => (
               <motion.div
@@ -248,7 +224,11 @@ function PillarsSection() {
                 <Icon name="close" className="h-5 w-5" />
               </button>
             </div>
-            <RequestForm initialDomainId={requestDomain.id} compact />
+            <RequestForm
+              initialDomainId={requestDomain.id}
+              compact
+              subscription
+            />
           </div>
         </div>
       )}
@@ -524,20 +504,39 @@ function EquipmentSection() {
             ))}
           </div>
         </div>
-        <ul className="mt-section grid grid-cols-2 items-center gap-gutter-md border-t border-warm-grey-border pt-gutter-xl sm:grid-cols-3 lg:grid-cols-5">
-          {PARTNERS.map((partner) => (
-            <li key={partner.id} className="flex min-h-20 items-center justify-center">
-              <Image
-                src={partner.logo}
-                alt={partner.name}
-                width={180}
-                height={80}
-                sizes="180px"
-                className="max-h-14 w-auto max-w-[140px] object-contain"
-              />
-            </li>
-          ))}
-        </ul>
+        <div
+          className="partner-marquee-viewport mt-section border-t border-warm-grey-border pt-gutter-xl md:hidden"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={lang === "fr" ? "Marques partenaires" : "Partner brands"}
+          tabIndex={0}
+        >
+          <div className="marquee-track items-center">
+            {[0, 1].map((duplicate) => (
+              <ul
+                key={duplicate}
+                aria-hidden={duplicate === 1}
+                className="flex shrink-0 items-center gap-gutter-xl pr-gutter-xl"
+              >
+                {PARTNERS.map((partner) => (
+                  <li
+                    key={`${duplicate}-${partner.id}`}
+                    className="flex min-h-20 w-36 shrink-0 items-center justify-center"
+                  >
+                    <Image
+                      src={partner.logo}
+                      alt={duplicate === 1 ? "" : partner.name}
+                      width={180}
+                      height={80}
+                      sizes="140px"
+                      className="max-h-14 w-auto max-w-[140px] object-contain"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -574,19 +573,21 @@ function MetricsSection() {
   const copy = HOME_STORY_COPY[lang];
   const metrics = [
     {
-      id: "projects",
-      value: PROJECTS.length,
+      id: "clients",
+      value: 40,
+      suffix: "+",
       label: {
-        en: "Documented project case studies",
-        fr: "Études de cas documentées",
+        en: "Clients",
+        fr: "Clients",
       },
     },
     {
-      id: "clients",
-      value: new Set(PROJECTS.map((project) => project.client.en)).size,
+      id: "interventions",
+      value: 300,
+      suffix: "+",
       label: {
-        en: "Clients represented in case studies",
-        fr: "Clients présentés dans les études de cas",
+        en: "Interventions",
+        fr: "Interventions",
       },
     },
     {
@@ -599,14 +600,15 @@ function MetricsSection() {
   return (
     <section className="border-b border-warm-grey-border bg-light-surface py-section-mobile lg:py-section">
       <div className="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-        <h2 className="mb-gutter-xl font-headline text-headline-lg-mobile text-light-on-surface lg:text-headline-lg">
+        <h2 className="mb-gutter-xl text-center font-headline text-headline-lg-mobile text-light-on-surface md:text-left lg:text-headline-lg">
           {copy.metricsTitle}
         </h2>
         <Stagger className="grid grid-cols-1 divide-y divide-warm-grey-border border-y border-warm-grey-border md:grid-cols-3 md:divide-x md:divide-y-0">
           {metrics.map((metric) => (
-            <StaggerItem key={metric.id} className="py-gutter-xl md:px-gutter-lg">
+            <StaggerItem key={metric.id} className="py-gutter-xl text-center md:px-gutter-lg md:text-left">
               <p className="font-display text-display-lg-mobile tabular-nums text-sky-cyan lg:text-display-lg">
                 <CountUpMetric value={metric.value} />
+                {metric.suffix}
               </p>
               <p className="mt-gutter-xs text-body-md text-light-on-surface-variant">
                 {metric.label[lang]}
@@ -753,7 +755,7 @@ export function HomeStory() {
             </p>
             <LocalizedLink
               href="/contact"
-              className="btn-cyan-sweep mt-gutter-lg inline-flex min-h-[44px] items-center bg-sky-cyan px-gutter-md py-gutter-sm font-label text-label-lg text-obsidian-black hover:bg-pure-white"
+              className="btn-cyan-sweep mt-gutter-lg flex min-h-[44px] w-fit items-center bg-sky-cyan px-gutter-md py-gutter-sm font-label text-label-lg text-obsidian-black hover:bg-pure-white"
             >
               {copy.requestButton}
             </LocalizedLink>
@@ -761,7 +763,7 @@ export function HomeStory() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-gutter-sm inline-flex min-h-[44px] items-center font-label text-label-lg text-dark-on-surface hover:text-sky-cyan"
+              className="mt-gutter-sm flex min-h-[44px] w-fit items-center font-label text-label-lg text-dark-on-surface hover:text-sky-cyan"
             >
               {copy.whatsapp}
               <Icon name="north_east" className="ml-2 h-4 w-4" />

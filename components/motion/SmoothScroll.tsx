@@ -23,11 +23,13 @@ import { useMediaQuery } from "./primitives";
 interface SmoothScrollContextValue {
   stop: () => void;
   start: () => void;
+  scrollToTop: () => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   stop: () => {},
   start: () => {},
+  scrollToTop: () => {},
 });
 
 export function useSmoothScroll() {
@@ -76,8 +78,20 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     lenisRef.current?.start();
   }, []);
 
+  const scrollToTop = useCallback(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: prefersReduced ?? false });
+      return;
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReduced ? "auto" : "smooth",
+    });
+  }, [prefersReduced]);
+
   return (
-    <SmoothScrollContext.Provider value={{ stop, start }}>
+    <SmoothScrollContext.Provider value={{ stop, start, scrollToTop }}>
       <ScrollProgress />
       {children}
     </SmoothScrollContext.Provider>

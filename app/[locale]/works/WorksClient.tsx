@@ -25,7 +25,7 @@ export default function WorksClient() {
 
   return (
     <main className="flex-1 bg-dark-surface text-dark-on-surface">
-      <section className="border-b border-dark-outline py-section-mobile lg:py-section">
+      <section className="border-b border-dark-outline pb-gutter-md pt-gutter-xl lg:pb-gutter-lg lg:pt-gutter-xl">
         <div className="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
           <TextReveal
             as="h1"
@@ -60,7 +60,7 @@ export default function WorksClient() {
         </div>
       </section>
 
-      <section className="mx-auto min-h-[30vh] max-w-[1440px] px-page-margin-mobile py-section-mobile lg:px-page-margin lg:py-section">
+      <section className="mx-auto min-h-[30vh] max-w-[1440px] px-page-margin-mobile pb-section-mobile pt-gutter-lg lg:px-page-margin lg:pb-section lg:pt-gutter-xl">
         {filteredProjects.length === 0 ? (
           <p className="border-t border-dark-outline pt-gutter-md text-body-md text-dark-on-surface-variant">
             {t.works.empty}
@@ -75,7 +75,7 @@ export default function WorksClient() {
                   className="group flex h-full flex-col gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-cyan"
                 >
                   {project.image && (
-                    <ImageReveal className="relative aspect-[16/10] w-full overflow-hidden border border-dark-outline bg-dark-surface-container group-hover:border-sky-cyan">
+                    <ImageReveal className="relative aspect-[2/1] w-full overflow-hidden border border-dark-outline bg-dark-surface-container group-hover:border-sky-cyan">
                       <Image
                         src={project.image}
                         alt={project.imageAlt[lang]}
@@ -91,7 +91,7 @@ export default function WorksClient() {
                     <h2 className="font-headline text-title-lg group-hover:text-sky-cyan">
                       {project.title[lang]}
                     </h2>
-                    <p className="mt-1 text-body-md text-dark-on-surface-variant">
+                    <p className="mt-gutter-sm text-body-md text-dark-on-surface-variant">
                       {project.client[lang]} · {project.domainLabel[lang]}
                       {project.year?.[lang] && ` · ${project.year[lang]}`}
                     </p>

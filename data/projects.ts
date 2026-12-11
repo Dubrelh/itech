@@ -240,10 +240,10 @@ export const PROJECTS: Project[] = [
   {
     slug: "sci-sisso-cctv-network",
     title: {
-      en: "Camera and network services for SCI SISSO",
-      fr: "Vidéosurveillance et réseau pour SCI SISSO",
+      en: "Camera and network services for SISO Residence",
+      fr: "Vidéosurveillance et réseau pour la Résidence SISO",
     },
-    client: { en: "SCI SISSO", fr: "SCI SISSO" },
+    client: { en: "SISO Residence", fr: "Résidence SISO" },
     domain: "infrastructure",
     serviceSlugs: ["cctv-alarm-systems", "network-design-administration", "internet-packages"],
     summary: {
@@ -300,6 +300,68 @@ export const PROJECTS: Project[] = [
         "color-ceramica-camera-installation.jpeg",
         "Technician installing security equipment on a building",
         "Technicien installant du matériel de sécurité sur un bâtiment"
+      ),
+    ],
+  },
+  {
+    slug: "shopitech-ecommerce-platform",
+    title: {
+      en: "ShopiTech e-commerce platform",
+      fr: "Plateforme e-commerce ShopiTech",
+    },
+    client: { en: "ShopiTech", fr: "ShopiTech" },
+    domain: "software",
+    serviceSlugs: ["software-design-development", "online-hardware-store"],
+    summary: {
+      en: "An e-commerce platform for technology and other products, with a product catalogue, cart, local mobile payments and a management back office.",
+      fr: "Une plateforme e-commerce de produits technologiques et d’autres catégories, avec catalogue, panier, paiements mobiles locaux et back-office de gestion.",
+    },
+    challenge: {
+      en: "Integrate two payment aggregators and make their payment flows work seamlessly with the storefront and its management back office.",
+      fr: "Intégrer deux agrégateurs de paiement et faire fonctionner leurs parcours en harmonie avec la boutique et son back-office.",
+    },
+    solution: {
+      en: "Developed the ShopiTech storefront and its back-office platform for managing the shop. The customer journey includes product browsing, sign-in and cart flows, with payment integrations for MTN Mobile Money, Orange Money and other supported methods.",
+      fr: "Développement de la boutique ShopiTech et de son back-office de gestion. Le parcours client comprend la consultation des produits, la connexion et le panier, avec des intégrations de paiement pour MTN Mobile Money, Orange Money et d’autres moyens pris en charge.",
+    },
+    result: {
+      en: "The storefront, payment integrations and management back office work together as intended.",
+      fr: "La boutique, les intégrations de paiement et le back-office fonctionnent ensemble comme prévu.",
+    },
+    skills: {
+      en: [
+        "E-commerce platform development",
+        "Payment aggregator integration",
+        "MTN Mobile Money and Orange Money",
+        "Back-office development",
+      ],
+      fr: [
+        "Développement de plateforme e-commerce",
+        "Intégration d’agrégateurs de paiement",
+        "MTN Mobile Money et Orange Money",
+        "Développement de back-office",
+      ],
+    },
+    images: [
+      image(
+        "shpitech-accueil.png",
+        "ShopiTech e-commerce storefront homepage",
+        "Page d’accueil de la boutique e-commerce ShopiTech"
+      ),
+      image(
+        "shopitech-produits.png",
+        "ShopiTech product catalogue",
+        "Catalogue de produits ShopiTech"
+      ),
+      image(
+        "shopitech-panier.png",
+        "Shopping cart on the ShopiTech platform",
+        "Panier d’achat sur la plateforme ShopiTech"
+      ),
+      image(
+        "shopitech-connexion.png",
+        "Customer sign-in page for ShopiTech",
+        "Page de connexion client ShopiTech"
       ),
     ],
   },
