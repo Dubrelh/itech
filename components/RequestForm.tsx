@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { SERVICES } from "@/data/services";
 import { useLanguage } from "@/components/LanguageProvider";
 import { REQUEST_FORM_COPY } from "@/messages/request-form";
 
@@ -14,17 +13,11 @@ interface RequestFormProps {
 }
 
 export function RequestForm({
-  initialServiceSlug,
-  initialDomainId,
   compact = false,
   dark = false,
-  subscription = false,
 }: RequestFormProps) {
   const { lang } = useLanguage();
   const copy = REQUEST_FORM_COPY[lang];
-  const initialService = SERVICES.find(
-    (service) => service.slug === initialServiceSlug
-  );
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -46,11 +39,31 @@ export function RequestForm({
     const formData = new FormData(event.currentTarget);
     const payload = Object.fromEntries(formData.entries());
 
+    if (payload.website) {
+      setSubmitted(true);
+      setSending(false);
+      return;
+    }
+
     try {
-      const response = await fetch("/api/requests", {
+      const response = await fetch("https://formspree.io/f/meakgpwy", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, lang }),
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          _subject: "NOUVELLE DEMANDE DU SITE ITECH SERVICE",
+          "Nom du client": typeof payload.name === "string" && payload.name.trim()
+            ? payload.name.trim()
+            : "Non renseigné",
+          "Numéro de téléphone": typeof payload.phone === "string"
+            ? payload.phone.trim()
+            : "",
+          "Message": typeof payload.message === "string" && payload.message.trim()
+            ? payload.message.trim()
+            : "Aucun message",
+        }),
       });
       const result = (await response.json()) as { error?: string };
 
@@ -78,121 +91,40 @@ export function RequestForm({
     );
   }
 
-  const services = initialDomainId
-    ? SERVICES.filter((service) => service.domainId === initialDomainId)
-    : SERVICES;
-  const resolvedDomainId =
-    initialService?.domainId ?? initialDomainId ?? "";
-
   return (
     <form
       onSubmit={handleSubmit}
       className={`grid gap-gutter-md ${compact ? "md:grid-cols-2" : ""}`}
     >
-      <input type="hidden" name="domain" value={resolvedDomainId} />
-      <input
-        type="hidden"
-        name="requestType"
-        value={subscription ? "subscription" : "standard"}
-      />
-      {subscription ? (
-        <>
-          <label className={labelClass}>
-            {copy.name} ({lang === "fr" ? "facultatif" : "optional"})
-            <input name="name" autoComplete="name" maxLength={120} className={fieldClass} />
-          </label>
+      <label className={labelClass}>
+        {copy.name} ({lang === "fr" ? "facultatif" : "optional"})
+        <input name="name" autoComplete="name" maxLength={120} className={fieldClass} />
+      </label>
 
-          <label className={labelClass}>
-            <span>
-              {copy.phone} <span aria-hidden="true">*</span>
-            </span>
-            <input
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              required
-              maxLength={40}
-              className={fieldClass}
-            />
-          </label>
+      <label className={labelClass}>
+        <span>
+          {copy.phone} <span aria-hidden="true">*</span>
+        </span>
+        <input
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          required
+          maxLength={40}
+          className={fieldClass}
+        />
+      </label>
 
-          <input type="hidden" name="service" value="general" />
-          <label className={`${labelClass} ${compact ? "md:col-span-2" : ""}`}>
-            {copy.message} ({lang === "fr" ? "facultatif" : "optional"})
-            <textarea
-              name="message"
-              maxLength={5000}
-              rows={compact ? 3 : 5}
-              className={fieldClass}
-            />
-          </label>
-        </>
-      ) : (
-        <>
-          <label className={labelClass}>
-            {copy.name}
-            <input name="name" autoComplete="name" required maxLength={120} className={fieldClass} />
-          </label>
-
-          <label className={labelClass}>
-            {copy.phone}
-            <input
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              required
-              maxLength={40}
-              className={fieldClass}
-            />
-          </label>
-
-          <label className={labelClass}>
-            {copy.email}
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              maxLength={254}
-              className={fieldClass}
-            />
-          </label>
-
-          <label className={labelClass}>
-            {copy.service}
-            <select
-              name="service"
-              defaultValue={initialService?.slug ?? "general"}
-              className={fieldClass}
-            >
-              <option value="general">{copy.general}</option>
-              {services.map((service) => (
-                <option key={service.slug} value={service.slug}>
-                  {service.title[lang]}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className={`${labelClass} ${compact ? "md:col-span-2" : ""}`}>
-            {copy.message}
-            <textarea
-              name="message"
-              required
-              minLength={10}
-              maxLength={5000}
-              rows={compact ? 3 : 5}
-              className={fieldClass}
-            />
-          </label>
-
-          <label className={`${labelClass} ${compact ? "md:col-span-2" : ""}`}>
-            {copy.budget}
-            <input name="budget" maxLength={100} className={fieldClass} />
-          </label>
-        </>
-      )}
+      <label className={`${labelClass} ${compact ? "md:col-span-2" : ""}`}>
+        {copy.message} ({lang === "fr" ? "facultatif" : "optional"})
+        <textarea
+          name="message"
+          maxLength={5000}
+          rows={compact ? 3 : 5}
+          className={fieldClass}
+        />
+      </label>
 
       <div
         aria-hidden="true"

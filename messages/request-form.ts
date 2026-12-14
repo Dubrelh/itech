@@ -4,11 +4,7 @@ export const REQUEST_FORM_COPY = {
   en: {
     name: "Name",
     phone: "Phone or WhatsApp",
-    email: "Email",
-    service: "Service",
-    general: "General inquiry",
     message: "How can we help?",
-    budget: "Optional budget range",
     submit: "Send request",
     sending: "Sending…",
     success: "Your request has been sent. Thank you for contacting i-tech.",
@@ -21,11 +17,7 @@ export const REQUEST_FORM_COPY = {
   fr: {
     name: "Nom",
     phone: "Téléphone ou WhatsApp",
-    email: "E-mail",
-    service: "Service",
-    general: "Demande générale",
     message: "Comment pouvons-nous vous aider ?",
-    budget: "Fourchette de budget (facultatif)",
     submit: "Envoyer une demande",
     sending: "Envoi en cours…",
     success: "Votre demande a été envoyée. Merci d’avoir contacté i-tech.",

@@ -15,23 +15,54 @@ interface ServiceModalProps {
 export function ServiceModal({ open, domainLabel, serviceName, onClose }: ServiceModalProps) {
   const { t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const [fullName, setFullName] = useState("");
   const [contactInfo, setContactInfo] = useState("");
+  const [message, setMessage] = useState("");
 
   if (!open) return null;
 
   // Gere la fermeture et reinitialise le formulaire
   const handleClose = () => {
     setSubmitted(false);
+    setError("");
     setFullName("");
     setContactInfo("");
+    setMessage("");
     onClose();
   };
 
-  // Soumission du formulaire sans rechargement
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setError("");
+
+    try {
+      const response = await fetch("https://formspree.io/f/meakgpwy", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          _subject: "NOUVELLE DEMANDE DU SITE ITECH SERVICE",
+          "Nom du client": fullName.trim() || "Non renseigné",
+          "Numéro de téléphone": contactInfo.trim(),
+          "Message": message.trim() || "Aucun message",
+        }),
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        setError(t.services.modal.failed);
+      }
+    } catch {
+      setError(t.services.modal.failed);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -77,11 +108,10 @@ export function ServiceModal({ open, domainLabel, serviceName, onClose }: Servic
 
             <label className="flex flex-col gap-1.5">
               <span className="font-label text-label-lg text-light-on-surface">
-                {t.services.modal.fullName}
+                {t.services.modal.fullName} ({t.services.modal.optional})
               </span>
               <input
                 type="text"
-                required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder={t.services.modal.fullNamePlaceholder}
@@ -94,7 +124,8 @@ export function ServiceModal({ open, domainLabel, serviceName, onClose }: Servic
                 {t.services.modal.contactLabel}
               </span>
               <input
-                type="text"
+                type="tel"
+                inputMode="tel"
                 required
                 value={contactInfo}
                 onChange={(e) => setContactInfo(e.target.value)}
@@ -103,14 +134,33 @@ export function ServiceModal({ open, domainLabel, serviceName, onClose }: Servic
               />
             </label>
 
+            <label className="flex flex-col gap-1.5">
+              <span className="font-label text-label-lg text-light-on-surface">
+                {t.services.modal.message} ({t.services.modal.optional})
+              </span>
+              <textarea
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                maxLength={5000}
+                rows={4}
+                className="rounded-none bg-pure-white border border-warm-grey-border px-gutter-sm py-2.5 font-body text-body-md text-light-on-surface focus:border-sky-cyan focus:ring-1 focus:ring-sky-cyan focus:outline-none"
+              />
+            </label>
+
             <div className="pt-gutter-xs flex items-center justify-end gap-gutter-sm">
               <button
                 type="submit"
+                disabled={sending}
                 className="btn-cyan-sweep min-h-[44px] rounded-none bg-sky-cyan text-obsidian-black px-gutter-md py-gutter-sm font-label text-label-lg hover:bg-obsidian-black hover:text-pure-white active:scale-[0.97] transition-colors duration-hover-sweep cursor-pointer"
               >
-                {t.services.modal.submit}
+                {sending ? t.services.modal.sending : t.services.modal.submit}
               </button>
             </div>
+            {error && (
+              <p role="alert" className="font-body text-body-sm text-red-600">
+                {error}
+              </p>
+            )}
           </form>
         ) : (
           <p className="font-body text-body-md text-primary-40 border border-sky-cyan bg-primary-95 p-gutter-sm">

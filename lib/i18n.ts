@@ -98,7 +98,11 @@ export const UI_COPY: Record<Lang, {
       fullNamePlaceholder: string;
       contactLabel: string;
       contactPlaceholder: string;
+      message: string;
+      optional: string;
       submit: string;
+      sending: string;
+      failed: string;
       success: string;
     };
   };
@@ -306,9 +310,13 @@ export const UI_COPY: Record<Lang, {
         selectedService: "Selected service",
         fullName: "Full name & company",
         fullNamePlaceholder: "Your name",
-        contactLabel: "Work email or WhatsApp",
-        contactPlaceholder: "Your email or phone number",
+        contactLabel: "Phone or WhatsApp number",
+        contactPlaceholder: "Your phone number",
+        message: "Message",
+        optional: "optional",
         submit: "Send request",
+        sending: "Sending...",
+        failed: "We could not send your request. Please try again.",
         success: "Thank you. Your request has been received.",
       },
     },
@@ -557,9 +565,13 @@ export const UI_COPY: Record<Lang, {
         selectedService: "Service sélectionné",
         fullName: "Nom complet & entreprise",
         fullNamePlaceholder: "Votre nom",
-        contactLabel: "Email professionnel ou WhatsApp",
-        contactPlaceholder: "Votre email ou numéro de téléphone",
+        contactLabel: "Numéro de téléphone ou WhatsApp",
+        contactPlaceholder: "Votre numéro de téléphone",
+        message: "Message",
+        optional: "facultatif",
         submit: "Envoyer la demande",
+        sending: "Envoi en cours...",
+        failed: "Votre demande n’a pas pu être envoyée. Veuillez réessayer.",
         success: "Merci. Votre demande a bien été reçue.",
       },
     },
